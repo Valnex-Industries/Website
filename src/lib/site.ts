@@ -84,32 +84,38 @@ export const BUSINESS = {
   sameAs: [] as string[],
 } as const;
 
+export const CONTACT = {
+  legalName: "Valnex Industries Pvt. Ltd.",
+  domain: "www.valnexindustries.com",
+  email: "info@valnexindustries.com",
+  phones: ["+91 7574848748", "+91 94294 81086"],
+  servicePhone: "+91 91731 94131",
+  address: {
+    street: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road",
+    locality: "Dhamatvan, Ahmedabad",
+    region: "Gujarat",
+    postalCode: "382435",
+    country: "IN",
+    /** Single-line form, as printed in the footer. */
+    full: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road, Dhamatvan, Ahmedabad-382435, Gujarat, INDIA.",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435",
+  },
+} as const;
+
 /**
  * wa.me wants the number as digits only, country code first — it rejects the
- * "+", the spaces and the dashes that CONTACT.phones is formatted with, so the
- * two cannot share a string. This is the same line as CONTACT.phones[0].
+ * "+", the spaces and the dashes that CONTACT.phones is formatted with.
+ * Derived automatically from CONTACT.phones[0].
  */
 export const WHATSAPP = {
-  number: "917574848748",
+  number: CONTACT.phones[0].replace(/\D/g, ""),
   message:
     "Hello Valnex Industries, I would like to inquire about your equipment.",
 } as const;
 
 /**
  * Prefilled chat link, routed through this site so the click is recorded.
- *
- * It used to return the wa.me URL directly. The problem with that is that the
- * conversation then happens entirely inside Meta's app and the business has no
- * record that anyone ever asked -- WhatsApp inquiries were invisible in a way
- * form submissions never were. /go/whatsapp logs the intent and 307s on to the
- * same wa.me URL, so nothing changes for the visitor.
- *
- * `product` is a catalogue slug, and the outgoing message is composed from it
- * server-side rather than passed through, so a link cannot be crafted to send
- * arbitrary text to the company number.
- *
- * `from` is the page the button was on, which is what makes "which product
- * page produces inquiries" answerable.
  */
 export function whatsappHref(options?: { product?: string; from?: string }) {
   const params = new URLSearchParams();
@@ -125,17 +131,3 @@ export function whatsappHref(options?: { product?: string; from?: string }) {
 export function whatsappDirectHref(message: string = WHATSAPP.message) {
   return `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(message)}`;
 }
-
-export const CONTACT = {
-  email: "info@valnexindustries.com",
-  phones: ["+91 7574848748", "+91 94294 81086"],
-  address: {
-    street: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road",
-    locality: "Dhamatvan, Ahmedabad",
-    region: "Gujarat",
-    postalCode: "382435",
-    country: "IN",
-    /** Single-line form, as printed in the footer. */
-    full: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road, Dhamatvan, Ahmedabad-382435, Gujarat, INDIA.",
-  },
-} as const;

@@ -5,11 +5,11 @@ import path from "node:path";
 
 import {
   productLabel,
-  TIMELINES,
-  VOLUMES,
+  timelineLabel,
+  volumeLabel,
   type Inquiry,
 } from "@/lib/inquiry";
-import { siteUrl } from "@/lib/site";
+import { CONTACT, SITE_TAGLINE, siteUrl } from "@/lib/site";
 import { sendMail, type EmailAttachment } from "@/services/email";
 import { insertAdmin } from "@/services/supabase";
 
@@ -75,16 +75,6 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function volumeLabel(value: string): string {
-  if (!value) return "Not specified";
-  return VOLUMES.find((v) => v.value === value)?.label ?? value;
-}
-
-function timelineLabel(value: string): string {
-  if (!value) return "Not specified";
-  return TIMELINES.find((t) => t.value === value)?.label ?? value;
-}
-
 function formatDate(isoString: string): string {
   try {
     const d = new Date(isoString);
@@ -134,7 +124,7 @@ function buildHtml(inquiry: StoredInquiry): string {
                   <td>
                     <span style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#0055ff;">VALNEX INDUSTRIES</span>
                     <h1 style="margin:8px 0 4px;font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">New Customer Inquiry</h1>
-                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.65);">Precision That Powers Progress &bull; Website Inquiry Notification</p>
+                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.65);">${escapeHtml(SITE_TAGLINE)} &bull; Website Inquiry Notification</p>
                   </td>
                   <td align="right" valign="top">
                     <span style="display:inline-block;padding:6px 12px;background:rgba(0,85,255,0.18);border:1px solid rgba(0,85,255,0.4);border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#60a5fa;">${escapeHtml(inquiry.reference)}</span>
@@ -308,7 +298,7 @@ function buildHtml(inquiry: StoredInquiry): string {
           <tr>
             <td style="background-color:#f8fafc;padding:24px 32px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.6;">
               <p style="margin:0 0 6px;font-weight:600;color:#334155;">Valnex Industries &bull; Industrial Machinery & Cooling Systems</p>
-              <p style="margin:0 0 6px;"><a href="https://www.google.com/maps/search/?api=1&amp;query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435" target="_blank" rel="noopener noreferrer" style="color:#0047e1;text-decoration:none;">📍 3, Maruti Industrial Park-2, Dhamatvan Bakrol Road, Dhamatvan, Ahmedabad-382435, Gujarat, India (View on Maps &rarr;)</a></p>
+              <p style="margin:0 0 6px;"><a href="${CONTACT.address.mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#0047e1;text-decoration:none;">📍 ${escapeHtml(CONTACT.address.full)} (View on Maps &rarr;)</a></p>
               <p style="margin:0;color:#94a3b8;font-size:11px;">This inquiry was captured automatically by the Valnex Industries website form and delivered via Resend.</p>
             </td>
           </tr>
@@ -630,19 +620,19 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;">
                       <tr>
                         <td style="padding:5px 0;color:#64748b;" width="90" valign="top"><strong>Email:</strong></td>
-                        <td style="padding:5px 0;" valign="top"><a href="mailto:info@valnexindustries.com" style="color:#0047e1;font-weight:600;text-decoration:none;word-break:break-all;">info@valnexindustries.com</a></td>
+                        <td style="padding:5px 0;" valign="top"><a href="mailto:${CONTACT.email}" style="color:#0047e1;font-weight:600;text-decoration:none;word-break:break-all;">${CONTACT.email}</a></td>
                       </tr>
                       <tr>
                         <td style="padding:5px 0;color:#64748b;" width="90" valign="top"><strong>Phone:</strong></td>
-                        <td style="padding:5px 0;" valign="top"><a href="tel:+917574848748" style="color:#0047e1;font-weight:700;text-decoration:none;">+91 75748 48748</a></td>
+                        <td style="padding:5px 0;" valign="top"><a href="tel:${CONTACT.phones[0].replace(/\s+/g, "")}" style="color:#0047e1;font-weight:700;text-decoration:none;">${CONTACT.phones[0]}</a></td>
                       </tr>
                       <tr>
                         <td style="padding:5px 0;color:#64748b;" width="90" valign="top"><strong>Service:</strong></td>
-                        <td style="padding:5px 0;" valign="top"><a href="tel:+919173194131" style="color:#0047e1;font-weight:700;text-decoration:none;">+91 91731 94131</a></td>
+                        <td style="padding:5px 0;" valign="top"><a href="tel:${CONTACT.servicePhone.replace(/\s+/g, "")}" style="color:#0047e1;font-weight:700;text-decoration:none;">${CONTACT.servicePhone}</a></td>
                       </tr>
                       <tr>
                         <td style="padding:5px 0;color:#64748b;" width="90" valign="top"><strong>Website:</strong></td>
-                        <td style="padding:5px 0;" valign="top"><a href="https://www.valnexindustries.com" target="_blank" rel="noopener noreferrer" style="color:#0047e1;font-weight:600;text-decoration:none;">www.valnexindustries.com</a></td>
+                        <td style="padding:5px 0;" valign="top"><a href="${siteUrl()}" target="_blank" rel="noopener noreferrer" style="color:#0047e1;font-weight:600;text-decoration:none;">${CONTACT.domain}</a></td>
                       </tr>
                     </table>
                   </td>
@@ -653,14 +643,14 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
                 <tr>
                   <td style="padding:14px 16px;background:#f1f5f9;border-radius:8px;font-size:12px;line-height:1.55;color:#475569;">
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;display:block;">
+                    <a href="${CONTACT.address.mapsUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;display:block;">
                       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                         <tr>
                           <td>
                             <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#1e293b;margin-bottom:3px;">
-                              VALNEX INDUSTRIES PVT. LTD.
+                              ${CONTACT.legalName.toUpperCase()}
                             </div>
-                            <div style="color:#475569;">3, MARUTI INDUSTRIAL PARK-2, DHAMATVAN-BAKROL ROAD, DHAMATVAN, AHMEDABAD - 382435, GUJARAT, INDIA</div>
+                            <div style="color:#475569;">${CONTACT.address.full.toUpperCase()}</div>
                             <div style="margin-top:6px;font-size:11px;font-weight:700;color:#0047e1;">
                               📍 View Location on Google Maps &rarr;
                             </div>
@@ -737,16 +727,15 @@ function buildCustomerText(
     "• Dehumidifier (Refri)",
     "",
     "--- CONTACT & SUPPORT ---",
-    "• Email: info@valnexindustries.com",
-    "• Phone: +91 75748 48748",
-    "• Service: +91 91731 94131",
-    "• Website: https://www.valnexindustries.com",
+    `• Email: ${CONTACT.email}`,
+    `• Phone: ${CONTACT.phones[0]}`,
+    `• Service: ${CONTACT.servicePhone}`,
+    `• Website: ${siteUrl()}`,
     "",
     "--- PLANT & FACTORY ADDRESS ---",
-    "VALNEX INDUSTRIES PVT. LTD.",
-    "3, MARUTI INDUSTRIAL PARK-2, DHAMATVAN-BAKROL ROAD,",
-    "DHAMATVAN, AHMEDABAD - 382435, GUJARAT, INDIA",
-    "Google Maps: https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435",
+    CONTACT.legalName.toUpperCase(),
+    CONTACT.address.full.toUpperCase(),
+    `Google Maps: ${CONTACT.address.mapsUrl}`,
   ].join("\n");
 }
 
@@ -768,7 +757,7 @@ async function sendCustomerConfirmation(
   return sendMail({
     to: inquiry.email,
     fromName: "Valnex Industries",
-    replyTo: "info@valnexindustries.com",
+    replyTo: CONTACT.email,
     subject: `Your Inquiry Has Been Registered — Valnex Industries [${inquiry.reference}]`,
     text: buildCustomerText(inquiry, catalogUrl),
     html: buildCustomerHtml(inquiry, catalogUrl),

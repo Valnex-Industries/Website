@@ -13,6 +13,7 @@ import {
   FOUNDING_DATE,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
 import { productHref, type Product } from "@/lib/products";
@@ -42,7 +43,7 @@ export function organizationSchema() {
     name: SITE_NAME,
     url: siteUrl("/"),
     description: SITE_DESCRIPTION,
-    slogan: "Precision That Powers Progress",
+    slogan: SITE_TAGLINE,
     foundingDate: FOUNDING_DATE,
     email: CONTACT.email,
     telephone: CONTACT.phones[0],

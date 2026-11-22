@@ -85,7 +85,7 @@ export const INITIAL_INQUIRY_STATE: InquiryFormState = {
   errors: {},
 };
 
-export const MESSAGE_MIN = 20;
+const MESSAGE_MIN = 20;
 export const MESSAGE_MAX = 4000;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -190,4 +190,22 @@ export function makeReference(now: number = Date.now()): string {
 export function productLabel(value: InquiryProduct | ""): string {
   if (!value) return "—";
   return PRODUCT_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Human label for an inquiry's target volume, or fallback when none was chosen. */
+export function volumeLabel(
+  value: VolumeValue | string,
+  fallback = "Not specified",
+): string {
+  if (!value) return fallback;
+  return VOLUMES.find((v) => v.value === value)?.label ?? value;
+}
+
+/** Human label for an inquiry's timeline, or fallback when none was chosen. */
+export function timelineLabel(
+  value: TimelineValue | string,
+  fallback = "Not specified",
+): string {
+  if (!value) return fallback;
+  return TIMELINES.find((t) => t.value === value)?.label ?? value;
 }

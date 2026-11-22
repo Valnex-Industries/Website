@@ -125,7 +125,6 @@ export function Navbar() {
           "relative z-[130] mx-auto flex h-16 items-center justify-between gap-4 px-5 sm:px-6 lg:h-[65px] lg:gap-6 lg:px-10"
         )}
       >
-        {/* Wordmark */}
         <Link
           href="/"
           className={cn(
@@ -141,7 +140,6 @@ export function Navbar() {
                 : `text-white delay-0 ${tone}`
           )}
         >
-          {/* New 3D Emblem Logo */}
           <Image
             src="/assets/valnex-logo.webp"
             alt="Valnex Industries"
@@ -153,7 +151,6 @@ export function Navbar() {
           Valnex Industries
         </Link>
 
-        {/* Desktop links */}
         <nav className="hidden items-center gap-1 xl:flex h-full">
           {NAV_ITEMS.map((link) => (
             <div
@@ -190,7 +187,6 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop actions */}
         <div className="hidden items-center gap-2 xl:flex">
           <Link
             href="/inquiry"
@@ -307,7 +303,6 @@ function BurgerIcon({ open }: { open: boolean }) {
 
   return (
     <span aria-hidden="true" className="relative block h-[14px] w-[22px]">
-      {/* Top bar */}
       <motion.span
         style={{ ...shared, top: 0 }}
         animate={
@@ -321,7 +316,6 @@ function BurgerIcon({ open }: { open: boolean }) {
         }}
       />
 
-      {/* Middle bar */}
       <motion.span
         style={{ ...shared, top: 6 }}
         animate={
@@ -336,7 +330,6 @@ function BurgerIcon({ open }: { open: boolean }) {
         }}
       />
 
-      {/* Bottom bar */}
       <motion.span
         style={{ ...shared, top: 12 }}
         animate={

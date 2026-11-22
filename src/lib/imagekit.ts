@@ -1,4 +1,5 @@
 import type { ImageLoaderProps } from "next/image";
+import { siteUrl } from "@/lib/site";
 
 /**
  * ImageKit delivery for the public site.
@@ -85,7 +86,7 @@ export function imagekitLoader({ src, width, quality }: ImageLoaderProps): strin
 
 /** A URL built by hand, for the few places that are not a Next <Image>:
  *  OpenGraph images, structured data and the newsletter. */
-export function imagekitUrl(
+function imagekitUrl(
   path: string,
   options: { w?: number; h?: number; q?: number } = {},
 ): string {
@@ -134,8 +135,5 @@ export function absoluteImageUrl(
 
   if (/^https?:\/\//i.test(path)) return path;
 
-  const origin = (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.valnexindustries.com"
-  ).replace(/\/$/, "");
-  return `${origin}${path.startsWith("/") ? path : `/${path}`}`;
+  return siteUrl(path);
 }

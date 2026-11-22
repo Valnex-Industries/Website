@@ -47,10 +47,8 @@ export function Preloader() {
       return () => clearTimeout(timer);
     }
 
-    // Lock scrolling while preloader is active
     document.body.style.overflow = "hidden";
 
-    // Animate 0→100 over the logo duration
     const controls = animate(0, 100, {
       duration: LOGO_SECONDS - 0.1,
       ease: "easeOut",
@@ -104,7 +102,6 @@ export function Preloader() {
                 />
               </div>
 
-              {/* Valnex over Industries, stacked */}
               {/* A <p>, not an <h1>: as a heading it gave the page a second H1
                   ahead of its real one. */}
               <motion.p
@@ -118,7 +115,6 @@ export function Preloader() {
                 Industries
               </motion.p>
 
-              {/* Progress counter */}
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -128,7 +124,6 @@ export function Preloader() {
                 {progress}%
               </motion.p>
 
-              {/* Sleek loading line */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

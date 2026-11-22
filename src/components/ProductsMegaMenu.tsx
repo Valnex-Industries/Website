@@ -56,7 +56,6 @@ export function ProductsMegaMenu({
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 py-10 lg:px-10">
         <div className="grid grid-cols-12 gap-8 xl:gap-10">
-          {/* Sidebar */}
           <motion.div variants={itemVariants} className="col-span-3 border-r border-black/5 pr-8">
             <h2 className="text-2xl font-black tracking-tight text-[color:var(--brand-ink)]">
               Products

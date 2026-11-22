@@ -1,6 +1,6 @@
 import "server-only";
 
-import { CONTACT, SITE_ORIGIN } from "@/lib/site";
+import { CONTACT, siteUrl } from "@/lib/site";
 import { hashIp } from "@/lib/visitor";
 import { sendMail } from "@/services/email";
 import { insertAdmin, patchAdmin, queryAdmin } from "@/services/supabase";
@@ -120,7 +120,7 @@ export async function unsubscribe(token: string): Promise<boolean> {
  * queued.
  */
 async function sendConfirmation(email: string, token: string): Promise<void> {
-  const confirmUrl = `${SITE_ORIGIN}/newsletter/confirm?token=${token}`;
+  const confirmUrl = siteUrl(`/newsletter/confirm?token=${token}`);
 
   const result = await sendMail({
     to: email,

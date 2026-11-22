@@ -372,9 +372,15 @@ export function productHref(slug: ProductSlug): string {
   return `/products/${slug}`;
 }
 
+/** Map legacy or alias slugs to their canonical catalogue slug. */
+export function canonicalProductSlug(slug: string): string {
+  if (slug === "hot-air-hopper-loader") return "hot-air-dryer";
+  return slug;
+}
+
 /** Takes a raw route param, so it has to accept any string. */
 export function getProduct(slug: string): Product | undefined {
-  const canonical = slug === "hot-air-hopper-loader" ? "hot-air-dryer" : slug;
+  const canonical = canonicalProductSlug(slug);
   return PRODUCTS.find((product) => product.slug === canonical);
 }
 

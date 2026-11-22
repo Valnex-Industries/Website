@@ -917,7 +917,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
         <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           <article className="flex flex-col justify-between lg:col-span-5">
             <div>
-              {/* Eyebrow Tag: visible on both mobile and desktop */}
               <div className="flex items-center gap-2.5">
                 <span className="h-0.5 w-6 rounded-full bg-[#f97316] sm:w-7" />
                 <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.24em] text-[#02102e] sm:text-xs">
@@ -926,7 +925,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
               </div>
 
               <div ref={copyRef} aria-live="polite" aria-atomic="true">
-                {/* Product Title: visible on both mobile and desktop */}
                 <div className="relative mt-2 min-h-[38px] xs:min-h-[44px] sm:min-h-[54px] lg:mt-3 lg:min-h-[58px] xl:mt-4 xl:min-h-[72px]">
                   <h2
                     id="product-showcase-title"
@@ -937,7 +935,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                   </h2>
                 </div>
 
-                {/* One-Liner Subtitle: visible on both mobile and desktop */}
                 <div className="relative mt-1 min-h-[32px] sm:min-h-[38px] lg:mt-2 lg:min-h-[42px] xl:min-h-[48px]">
                   <p
                     data-product-copy
@@ -953,7 +950,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                   </span>
                 </div>
 
-                {/* The Four Technical Characteristics (TCs) */}
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:mt-3 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-1 lg:mt-2.5 lg:gap-2 xl:mt-3.5 xl:gap-2.5">
                   {activeProduct.specs.map((spec) => {
                     const Icon = spec.icon;
@@ -981,7 +977,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
               </div>
             </div>
 
-            {/* Counter and Specifications Link */}
             <div className="mt-2.5 flex flex-col gap-1 sm:mt-3 sm:gap-1.5 lg:mt-3 lg:flex-row lg:items-center lg:justify-between lg:border-t lg:border-slate-200/80 lg:pt-3 xl:mt-5 xl:pt-4 2xl:mt-7 2xl:pt-5">
               <div className="flex items-center gap-3">
                 <span className="font-orbitron text-xs font-bold tabular-nums tracking-wider text-slate-800">

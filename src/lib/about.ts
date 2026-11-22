@@ -9,7 +9,7 @@
  * it is filled in, so an unnamed photo reads as a photo, never as a guess.
  */
 
-export interface AboutPhoto {
+interface AboutPhoto {
   src: string;
   /** Describe the people and the place, e.g. "Valnex founders on the assembly
    *  floor in Dhamatvan". Empty only for a purely decorative image. */
@@ -22,22 +22,8 @@ export interface AboutPhoto {
   height?: number;
 }
 
-/**
- * `group` is the real team photograph and the climax of `PeopleCollage`: it
- * pops in last, largest and in the middle. `machines` frame it, popping in
- * first around the edges, so the section reads as the people at the centre
- * of the machines.
- *
- * TODO(photos): most of `machines` are still STAND-INS from the existing
- * site artwork (renders, not photographs of the Valnex floor). Swap in real
- * shop-floor photos when they exist, in public/assets/about/: four shots of
- * the plant and the machines, the first two portrait-cropped (4:5), the last
- * two landscape (4:3).
- */
 export const ABOUT_PHOTOS: {
   hero: AboutPhoto;
-  group: AboutPhoto;
-  machines: AboutPhoto[];
 } = {
   /* The real team photograph, shown whole (3:2, never cropped). */
   hero: {
@@ -46,28 +32,6 @@ export const ABOUT_PHOTOS: {
     width: 1600,
     height: 1062,
   },
-  group: {
-    src: "/assets/about/team-group.webp",
-    alt: "The Valnex Industries team standing together outdoors, most in Valnex polo shirts",
-  },
-  machines: [
-    {
-      src: "/catalog/brand/valnex-machines.jpg",
-      alt: "Valnex machines lined up on the shop floor",
-    },
-    {
-      src: "/strength-section/strength-4.webp",
-      alt: "An engineer marking up a machine drawing",
-    },
-    {
-      src: "/strength-section/strength-3.webp",
-      alt: "The Valnex product range on the factory floor",
-    },
-    {
-      src: "/strength-section/strength-2.webp",
-      alt: "A technician fitting the pipework on a chiller",
-    },
-  ],
 };
 
 export const ABOUT_HERO = {
@@ -103,11 +67,6 @@ export const ABOUT_LINES_LEDE =
  *  not marked up as FAQPage: Google no longer shows FAQ rich results, and the
  *  value here is the text itself. */
 export const ABOUT_QUESTIONS_HEADING = "Valnex Industries at a glance.";
-
-export const ABOUT_PEOPLE = {
-  heading: "The people behind the machines.",
-  lede: "The founders and the crew who design, build and test every Valnex machine.",
-};
 
 export const ABOUT_VISION = {
   /* DRAFT: the owner to confirm or rewrite this sentence before merge. */

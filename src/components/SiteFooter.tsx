@@ -56,7 +56,6 @@ export function SiteFooter() {
             125px wide, which broke the postal address over a dozen lines --
             1024px simply is not enough for five columns and a gap. */}
         <div className="grid grid-cols-2 gap-x-5 sm:gap-x-8 md:grid-cols-3 md:gap-y-12 xl:grid-cols-12 xl:gap-x-10 xl:gap-y-12">
-          {/* Brand Column */}
           <div className="col-span-2 min-w-0 pb-7 md:col-span-3 md:pb-0 xl:col-span-3">
             <div className="flex items-center gap-3">
               <Image
@@ -76,7 +75,6 @@ export function SiteFooter() {
             </p>
           </div>
 
-          {/* Links Columns */}
           {FOOTER_COLUMNS.map((column) => (
             <div key={column.title} className={cn(BLOCK, "min-w-0", column.span)}>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue)]/80">
@@ -99,7 +97,6 @@ export function SiteFooter() {
             </div>
           ))}
 
-          {/* Contact Column */}
           {/* Three columns at xl, not two: it carries a full postal address and
               a 28-character email, the widest content in the footer. */}
           <div className={cn(BLOCK, "col-span-2 min-w-0 md:col-span-3 xl:col-span-3")}>

@@ -13,6 +13,7 @@ import {
   type InquiryErrors,
 } from "@/lib/inquiry";
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from "@/lib/countries";
+import { CONTACT, whatsappDirectHref } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /** The form sits on a milk white card, so everything here is ink-on-white with
@@ -130,9 +131,8 @@ function CopyReferenceButton({ reference }: { reference: string }) {
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+    } catch (err) {
+      console.warn("[clipboard] Could not copy reference:", err);
     }
   };
 
@@ -190,10 +190,8 @@ export function InquiryForm() {
     const customerEmail = state.values?.email;
     const customerName = state.values?.name;
     const ref = state.reference ?? "";
-    const waText = encodeURIComponent(
-      `Hello Valnex Industries, I submitted an inquiry (Reference: ${ref}). I would like to discuss specifications.`
-    );
-    const waUrl = `https://wa.me/917574848748?text=${waText}`;
+    const waText = `Hello Valnex Industries, I submitted an inquiry (Reference: ${ref}). I would like to discuss specifications.`;
+    const waUrl = whatsappDirectHref(waText);
 
     return (
       <div className="py-2 flex flex-col gap-6">
@@ -215,7 +213,6 @@ export function InquiryForm() {
           )}
         </p>
 
-        {/* Reference ID card with 1-click Copy */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[color:var(--brand-blue)]/25 bg-white p-4 shadow-sm">
           <div>
             <span className="eyebrow text-[color:var(--brand-blue)]/80 text-[10px]">
@@ -228,7 +225,6 @@ export function InquiryForm() {
           {ref && <CopyReferenceButton reference={ref} />}
         </div>
 
-        {/* Instant Access & Support Actions */}
         <div className="border border-[color:var(--brand-ink)]/10 bg-[#f1f5f9] p-4 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="eyebrow text-[color:var(--brand-blue)] text-[10px]">
@@ -265,37 +261,38 @@ export function InquiryForm() {
           <div className="mt-1 pt-3 border-t border-[color:var(--brand-ink)]/10 text-xs text-[color:var(--brand-ink)]/75 space-y-1.5">
             <p>
               <strong>Email:</strong>{" "}
-              <a href="mailto:info@valnexindustries.com" className="text-[color:var(--brand-blue)] underline">
-                info@valnexindustries.com
+              <a href={`mailto:${CONTACT.email}`} className="text-[color:var(--brand-blue)] underline">
+                {CONTACT.email}
               </a>
             </p>
             <p>
               <strong>Phone:</strong>{" "}
-              <a href="tel:+917574848748" className="font-bold text-[color:var(--brand-blue)]">
-                +91 75748 48748
+              <a href={`tel:${CONTACT.phones[0].replace(/\s+/g, "")}`} className="font-bold text-[color:var(--brand-blue)]">
+                {CONTACT.phones[0]}
               </a>
             </p>
             <p>
               <strong>Service:</strong>{" "}
-              <a href="tel:+919173194131" className="font-bold text-[color:var(--brand-blue)]">
-                +91 91731 94131
+              <a href={`tel:${CONTACT.servicePhone.replace(/\s+/g, "")}`} className="font-bold text-[color:var(--brand-blue)]">
+                {CONTACT.servicePhone}
               </a>
             </p>
             <p>
               <strong>Location:</strong>{" "}
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435"
+                href={CONTACT.address.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[color:var(--brand-blue)] underline inline-flex items-center gap-1"
               >
-                <span>3, Maruti Industrial Park-2, Dhamatvan, Ahmedabad (Open in Maps &rarr;)</span>
+                <span>
+                  {CONTACT.address.street}, {CONTACT.address.locality} (Open in Maps &rarr;)
+                </span>
               </a>
             </p>
           </div>
         </div>
 
-        {/* Reset button to submit another requirement */}
         <button
           type="button"
           onClick={() => window.location.reload()}

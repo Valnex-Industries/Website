@@ -19,7 +19,7 @@ export interface SmtpSettings {
   from: string;
 }
 
-export function smtpSettings(): SmtpSettings | null {
+function smtpSettings(): SmtpSettings | null {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;

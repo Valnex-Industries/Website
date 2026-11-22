@@ -5,6 +5,7 @@ import {
   parseInquiry,
   type InquiryFormState,
 } from "@/lib/inquiry";
+import { CONTACT } from "@/lib/site";
 import { deliverInquiry, type StoredInquiry } from "@/services/inquiries";
 
 export async function submitInquiry(
@@ -49,8 +50,7 @@ export async function submitInquiry(
   if (configured && !delivered) {
     return {
       status: "error",
-      message:
-        "We could not record that inquiry. Try again, or email info@valnexindustries.com directly.",
+      message: `We could not record that inquiry. Try again, or email ${CONTACT.email} directly.`,
       errors: {},
       values,
     };

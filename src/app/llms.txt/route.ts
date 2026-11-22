@@ -1,5 +1,5 @@
 import { llmsIndex, LLMS_HEADERS } from "@/lib/llms";
-import { getNews, getProducts } from "@/services/content";
+import { getProducts } from "@/services/content";
 
 /**
  * /llms.txt — the llmstxt.org convention: the site as short, unambiguous
@@ -13,6 +13,6 @@ import { getNews, getProducts } from "@/services/content";
 export const revalidate = 300;
 
 export async function GET() {
-  const [products, news] = await Promise.all([getProducts(), getNews(1)]);
-  return new Response(llmsIndex(products, news), { headers: LLMS_HEADERS });
+  const products = await getProducts();
+  return new Response(llmsIndex(products), { headers: LLMS_HEADERS });
 }

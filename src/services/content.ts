@@ -1,6 +1,11 @@
 import "server-only";
 
-import { PRODUCTS, type Product, type ProductSlug } from "@/lib/products";
+import {
+  canonicalProductSlug,
+  PRODUCTS,
+  type Product,
+  type ProductSlug,
+} from "@/lib/products";
 import { queryPublic } from "@/services/supabase";
 
 /**
@@ -108,7 +113,7 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
   const products = await getProducts();
-  const canonical = slug === 'hot-air-hopper-loader' ? 'hot-air-dryer' : slug;
+  const canonical = canonicalProductSlug(slug);
   return products.find((product) => product.slug === canonical);
 }
 

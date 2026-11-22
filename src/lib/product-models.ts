@@ -38,7 +38,7 @@ export interface ModelTable {
 
 const BSP = ['1"', '1"', '1"', '1"', '1½"', '1½"', '1½"', '1½"', '1½"', '1½"'];
 
-export const PRODUCT_MODELS: Partial<Record<ProductSlug, readonly ModelTable[]>> = {
+const PRODUCT_MODELS: Partial<Record<ProductSlug, readonly ModelTable[]>> = {
   chillers: [
     {
       title: "Air-cooled series",

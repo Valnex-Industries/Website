@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { InquiryForm } from "@/components/InquiryForm";
+import { CONTACT } from "@/lib/site";
 
 const TITLE = "Request a Quote | Valnex Industries, Ahmedabad";
 
@@ -49,18 +50,18 @@ const STEPS = [
 const DIRECT = [
   {
     label: "Email",
-    value: "info@valnexindustries.com",
-    href: "mailto:info@valnexindustries.com",
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
   },
   {
     label: "Phone",
-    value: "+91 7574848748, +91 94294 81086",
-    href: "tel:+917574848748",
+    value: CONTACT.phones.join(", "),
+    href: `tel:${CONTACT.phones[0].replace(/\s+/g, "")}`,
   },
   {
     label: "Address",
-    value: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road, Dhamatvan, Ahmedabad-382435, Gujarat, INDIA.",
-    href: "https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435",
+    value: CONTACT.address.full,
+    href: CONTACT.address.mapsUrl,
   },
 ];
 

@@ -2,7 +2,6 @@ import { inquiryHref, productHref, type Product } from "@/lib/products";
 import { getModelTables, type ModelTable } from "@/lib/product-models";
 import { PROCESSES, SECTORS } from "@/lib/industries";
 import { CONTACT, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
-import type { NewsPost } from "@/services/content";
 
 /**
  * The text behind /llms.txt and /llms-full.txt (the llmstxt.org convention).
@@ -66,7 +65,7 @@ function industryLines(products: Product[]): string[] {
   ];
 }
 
-export function llmsIndex(products: Product[], news: NewsPost[]): string {
+export function llmsIndex(products: Product[]): string {
   const lines: string[] = [
     `# ${SITE_NAME}`,
     "",
