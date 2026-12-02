@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { PRODUCTS, getProduct } from "@/lib/products";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 const size = { width: 1200, height: 630 };
 
@@ -65,14 +65,14 @@ export default async function ProductOpengraphImage({
         <div
           style={{
             display: "flex",
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: 800,
-            letterSpacing: 5,
+            letterSpacing: 4,
             textTransform: "uppercase",
             color: "rgba(255,255,255,0.85)",
           }}
         >
-          {SITE_NAME}
+          {`${SITE_NAME} · ${SITE_TAGLINE}`}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

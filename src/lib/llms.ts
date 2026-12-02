@@ -6,6 +6,7 @@ import {
   CONTACT,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
 
@@ -76,6 +77,7 @@ export function llmsIndex(products: Product[]): string {
     `# ${SITE_NAME}`,
     "",
     `> ${SITE_DESCRIPTION}`,
+    `> Slogan: ${SITE_TAGLINE}`,
     "",
     "## Products",
     "",
@@ -103,7 +105,8 @@ export function llmsIndex(products: Product[]): string {
     "",
     `- Product pages are static HTML at /products/<slug>; the slugs are: ${products.map((p) => p.slug).join(", ")}.`,
     "- An inquiry can be pre-filled for a specific product with /inquiry#product=<slug> (or /inquiry?product=<slug>), using the same slugs.",
-    "- Every page carries schema.org JSON-LD (Organization, WebSite, Product, BreadcrumbList).",
+    "- Every page carries schema.org JSON-LD (Organization, WebSite, ItemPage, Service, AboutPage, BreadcrumbList).",
+    `- Brand slogan: ${SITE_TAGLINE}.`,
     ...specCoverageLines(products),
     "",
   ];
@@ -179,6 +182,7 @@ export function llmsFull(products: Product[]): string {
     `# ${SITE_NAME}: full product catalogue`,
     "",
     `> ${SITE_DESCRIPTION}`,
+    `> Slogan: ${SITE_TAGLINE}`,
     "",
     `This file collects everything ${siteUrl("/")} publishes about each product, as plain text. The short index is at ${siteUrl("/llms.txt")}.`,
     "",

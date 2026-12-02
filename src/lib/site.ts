@@ -37,7 +37,7 @@ export const SITE_NAME = "Valnex Industries Private Limited";
  *  company record; the owner confirms 2021 as the year the company started. */
 export const FOUNDING_DATE = "2021-08-05";
 
-export const SITE_TAGLINE = "Precision That Powers Progress";
+export const SITE_TAGLINE = "QUALITY - EXCELLENCE - COMMITMENT";
 
 export const CATALOG_PDF = {
   href: "/Valnex-Industries-Catalog.pdf",

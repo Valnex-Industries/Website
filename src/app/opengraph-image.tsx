@@ -49,10 +49,10 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 92,
+              fontSize: 64,
               fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: -2,
+              lineHeight: 1.08,
+              letterSpacing: 1,
               color: "#ffffff",
             }}
           >

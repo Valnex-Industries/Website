@@ -15,6 +15,7 @@ import {
   SITE_META_DESCRIPTION,
   SITE_NAME,
   SITE_ORIGIN,
+  SITE_TAGLINE,
 } from "@/lib/site";
 
 const exo2 = Exo_2({
@@ -59,6 +60,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   keywords: [
+    SITE_TAGLINE,
+    "Quality Excellence Commitment",
     "industrial chillers",
     "air cooled chiller",
     "water cooled chiller",
@@ -76,14 +79,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_HEADLINE} | ${SITE_NAME}`,
+    title: `${SITE_HEADLINE} | ${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_META_DESCRIPTION,
     url: "/",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_HEADLINE} | ${SITE_NAME}`,
+    title: `${SITE_HEADLINE} | ${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_META_DESCRIPTION,
   },
   /* Ownership proof for Google Search Console and Bing Webmaster Tools, which

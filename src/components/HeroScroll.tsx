@@ -11,11 +11,11 @@ import {
   useTransform,
 } from "framer-motion";
 import { Marquee } from "@/components/Marquee";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /** Headline that scrolls behind (and inside) the video window. */
-const MARQUEE_TEXT = SITE_TAGLINE;
+const MARQUEE_TEXT = "Precision That Powers Progress";
 /** Seconds for one full copy of the marquee to pass. */
 const MARQUEE_CYCLE_MS = 22000;
 

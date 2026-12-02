@@ -16,7 +16,7 @@ import {
   SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
-import { productHref, type Product } from "@/lib/products";
+import { inquiryHref, productHref, type Product } from "@/lib/products";
 import { absoluteImageUrl } from "@/lib/imagekit";
 
 /** Stable @id so Product and Breadcrumb nodes can reference the same company. */
@@ -117,6 +117,7 @@ export function webSiteSchema() {
  */
 export function productSchema(product: Product) {
   const pageUrl = siteUrl(productHref(product.slug));
+  const quoteUrl = siteUrl(inquiryHref(product.slug));
   const imageUrl = absoluteImageUrl(product.image);
 
   return {
@@ -127,6 +128,7 @@ export function productSchema(product: Product) {
     name: product.title,
     description: product.description || product.summary,
     isPartOf: { "@id": siteUrl("/#website") },
+    significantLink: quoteUrl,
     ...(imageUrl
       ? {
           primaryImageOfPage: {
@@ -142,11 +144,23 @@ export function productSchema(product: Product) {
       name: product.title,
       serviceType: "Custom Industrial Equipment Manufacturing",
       category: "Industrial Equipment",
+      slogan: SITE_TAGLINE,
       description: product.description || product.summary,
       url: pageUrl,
       ...(imageUrl ? { image: imageUrl } : {}),
       provider: { "@id": ORGANIZATION_ID },
       areaServed: "Worldwide",
+      termsOfService: siteUrl("/terms-of-use"),
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: quoteUrl,
+        servicePhone: CONTACT.phones[0],
+        availableLanguage: ["English", "Hindi", "Gujarati"],
+      },
+      potentialAction: {
+        "@type": "CommunicateAction",
+        target: quoteUrl,
+      },
     },
   };
 }
