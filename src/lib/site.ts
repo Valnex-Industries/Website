@@ -31,7 +31,7 @@ export function siteUrl(path = "/"): string {
   return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export const SITE_NAME = "Valnex Industries";
+export const SITE_NAME = "Valnex Industries Private Limited";
 
 /** Incorporation date of Valnex Industries Private Limited, from the public
  *  company record; the owner confirms 2021 as the year the company started. */
@@ -39,13 +39,21 @@ export const FOUNDING_DATE = "2021-08-05";
 
 export const SITE_TAGLINE = "Precision That Powers Progress";
 
+export const CATALOG_PDF = {
+  href: "/Valnex-Industries-Catalog.pdf",
+  filename: "Valnex-Industries-Catalog.pdf",
+} as const;
+
+export const PRIVACY_SUMMARY =
+  "We use cookieless first-party analytics (daily-rotating hashes, no tracking cookies or ad profiling) and use inquiry, WhatsApp click, or double opt-in newsletter details strictly to respond to you. We do not sell your data or engage in unlawful practices today; if our data practices or tools evolve in the future, we will disclose those changes here transparently before or as they take effect.";
+
 /** The entity statement: who, what, where, in one quotable sentence. It feeds
  *  the Organization/WebSite JSON-LD, llms.txt and the web manifest, so it names
  *  every product line and the place they are made rather than a slogan.
  *  "Manufactures" is owner-confirmed for all eight lines, and the owner wants
  *  both "flake cutter" and "granulator" used. */
 export const SITE_DESCRIPTION =
-  "Valnex Industries manufactures air and water cooled industrial chillers, mould temperature controllers, hot air dryers, flake cutters and granulators, hopper loaders, volumetric feeders, dehumidifiers and laser marking machines in Ahmedabad, Gujarat, India, for plastics processing and production lines.";
+  "Valnex Industries Private Limited manufactures air and water cooled industrial chillers, mould temperature controllers, hot air dryers, flake cutters and granulators, hopper loaders, volumetric feeders, dehumidifiers and laser marking machines in Ahmedabad, Gujarat, India, for plastics processing and production lines.";
 
 /** What the home page is, in the words a buyer searches with. The search
  *  result title, ahead of the brand. The tagline says nothing a search
@@ -55,7 +63,7 @@ export const SITE_HEADLINE = "Industrial Chiller Manufacturer in Ahmedabad";
 /** The home page's search snippet. Kept under ~155 characters, where Google
  *  truncates; the long SITE_DESCRIPTION was cut off mid-list. */
 export const SITE_META_DESCRIPTION =
-  "Air and water cooled chillers, mould temperature controllers, dryers and plastics auxiliary equipment, made by Valnex Industries in Ahmedabad, Gujarat.";
+  "Air and water cooled chillers, mould temperature controllers, dryers and plastics auxiliary equipment, made by Valnex Industries Private Limited in Ahmedabad, Gujarat.";
 
 /**
  * Facts that tie the website to the Google Business Profile / Maps listing.
@@ -85,7 +93,7 @@ export const BUSINESS = {
 } as const;
 
 export const CONTACT = {
-  legalName: "Valnex Industries Pvt. Ltd.",
+  legalName: "Valnex Industries Private Limited",
   domain: "www.valnexindustries.com",
   email: "info@valnexindustries.com",
   phones: ["+91 7574848748", "+91 94294 81086"],
@@ -99,7 +107,7 @@ export const CONTACT = {
     /** Single-line form, as printed in the footer. */
     full: "3, Maruti Industrial Park-2, Dhamatvan Bakrol Road, Dhamatvan, Ahmedabad-382435, Gujarat, INDIA.",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Pvt.+Ltd.+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435",
+      "https://www.google.com/maps/search/?api=1&query=Valnex+Industries+Private+Limited+3+Maruti+Industrial+Park-2+Dhamatvan+Bakrol+Road+Dhamatvan+Ahmedabad+382435",
   },
 } as const;
 
@@ -111,7 +119,7 @@ export const CONTACT = {
 export const WHATSAPP = {
   number: CONTACT.phones[0].replace(/\D/g, ""),
   message:
-    "Hello Valnex Industries, I would like to inquire about your equipment.",
+    "Hello Valnex Industries Private Limited, I would like to inquire about your equipment.",
 } as const;
 
 /**

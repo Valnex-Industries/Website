@@ -12,13 +12,13 @@ import { getNews, isExpired, type NewsPost } from "@/services/content";
 export const metadata: Metadata = {
   title: "News & Offers",
   description:
-    "Product launches, offers and announcements from Valnex Industries.",
+    "Product launches, offers and announcements from Valnex Industries Private Limited.",
   alternates: { canonical: "/news" },
   openGraph: {
     type: "website",
     title: "News & Offers",
     description:
-      "Product launches, offers and announcements from Valnex Industries.",
+      "Product launches, offers and announcements from Valnex Industries Private Limited.",
     url: "/news",
   },
 };

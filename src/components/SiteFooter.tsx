@@ -3,18 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { COMPANY_LINKS, PRODUCT_LINKS } from "@/lib/nav";
+import { COMPANY_LINKS, PRODUCT_LINKS, UTILITY_LINKS } from "@/lib/nav";
 import { useHashNav } from "@/lib/use-hash-nav";
 import { BUSINESS, CONTACT, SITE_NAME } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
-/** The verified listing once it exists; a name+address search until then, which
- *  resolves to the same place without hardcoding a guessed pin. */
-const MAPS_SEARCH_URL =
-  BUSINESS.mapUrl ??
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${SITE_NAME}, ${CONTACT.address.full}`,
-  )}`;
+/** The verified listing once it exists; the canonical search URL until then. */
+const MAPS_SEARCH_URL = BUSINESS.mapUrl ?? CONTACT.address.mapsUrl;
 
 /* Products takes the full width on phones and splits its own list into two
    balanced columns, so the right half is used rather than left empty. The two
@@ -60,13 +55,16 @@ export function SiteFooter() {
             <div className="flex items-center gap-3">
               <Image
                 src="/assets/valnex-logo.webp"
-                alt="Valnex Industries"
+                alt={SITE_NAME}
                 width={128}
                 height={128}
                 className="h-10 w-10 shrink-0 object-contain transition-transform duration-300 hover:scale-105"
               />
-              <span className="font-orbitron text-sm font-extrabold uppercase tracking-[0.2em] text-[color:var(--brand-blue)]">
-                Valnex Industries
+              <span className="font-orbitron flex flex-col items-center text-center text-sm font-extrabold uppercase leading-tight tracking-[0.18em] text-[color:var(--brand-blue)]">
+                <span className="pl-[0.18em]">Valnex Industries</span>
+                <span className="mt-1 pl-[0.2em] text-[10px] font-bold tracking-[0.2em] opacity-80">
+                  Private Limited
+                </span>
               </span>
             </div>
             <p className="mt-5 max-w-xs text-sm font-medium leading-relaxed text-[color:var(--brand-ink)]/70">
@@ -123,27 +121,24 @@ export function SiteFooter() {
               <li className="flex items-start gap-3">
                 <Phone size={16} className="shrink-0 text-[#f97316] mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <a
-                    href="tel:+917574848748"
-                    className="transition-colors hover:text-[#f97316]"
-                  >
-                    +91 7574848748
-                  </a>
-                  <a
-                    href="tel:+919429481086"
-                    className="transition-colors hover:text-[#f97316]"
-                  >
-                    +91 94294 81086
-                  </a>
+                  {CONTACT.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      className="transition-colors hover:text-[#f97316]"
+                    >
+                      {phone}
+                    </a>
+                  ))}
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <Mail size={16} className="mt-0.5 shrink-0 text-[#f97316]" />
                 <a
-                  href="mailto:info@valnexindustries.com"
+                  href={`mailto:${CONTACT.email}`}
                   className="[overflow-wrap:anywhere] transition-colors hover:text-[#f97316]"
                 >
-                  info@valnexindustries.com
+                  {CONTACT.email}
                 </a>
               </li>
             </ul>
@@ -155,19 +150,22 @@ export function SiteFooter() {
             one line. */}
         <div className="mt-10 flex flex-col-reverse gap-5 border-t border-[color:var(--brand-blue)]/10 pt-7 text-[11px] font-medium tracking-wide text-[color:var(--brand-ink)]/50 md:mt-16 md:flex-row md:items-center md:justify-between md:gap-4 md:pt-8">
           <span className="text-[#0055ff]">
-            © {new Date().getFullYear()} Valnex Industries. All rights reserved.
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
-            <a href="#" className="py-1 transition-colors hover:text-[#f97316]">
-              Privacy policy
-            </a>
-            <a href="#" className="py-1 transition-colors hover:text-[#f97316]">
-              Terms of use
-            </a>
-            <a href="#" className="py-1 transition-colors hover:text-[#f97316]">
-              Site map
-            </a>
-          </div>
+          <nav
+            aria-label="Legal and site directory"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6"
+          >
+            {UTILITY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="py-1 transition-colors hover:text-[#f97316]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

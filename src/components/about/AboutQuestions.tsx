@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
 import { ABOUT_QUESTIONS_HEADING } from "@/lib/about";
 import type { Product } from "@/lib/products";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, SITE_NAME } from "@/lib/site";
 
 /** "a, b and c" — the list read aloud, for answers built from data. */
 function listOf(items: string[]): string {
@@ -22,16 +21,16 @@ export function AboutQuestions({ products }: { products: Product[] }) {
 
   const items = [
     {
-      question: "Where is Valnex Industries based?",
+      question: `Where is ${SITE_NAME} based?`,
       answer: `Our plant and office are at ${CONTACT.address.full.replace(/\.$/, "")}.`,
     },
     {
-      question: "When was Valnex Industries founded?",
+      question: `When was ${SITE_NAME} founded?`,
       answer:
         "Valnex Industries Private Limited was incorporated in Ahmedabad on 5 August 2021.",
     },
     {
-      question: "What does Valnex Industries manufacture?",
+      question: `What does ${SITE_NAME} manufacture?`,
       answer: `Process equipment for plastics plants: ${listOf(titles)}.`,
     },
     {
@@ -44,11 +43,11 @@ export function AboutQuestions({ products }: { products: Product[] }) {
   return (
     <section
       aria-labelledby="questions-heading"
-      className="relative bg-[color:var(--brand-ink)] pb-20 md:pb-28"
+      className="relative pb-20 md:pb-28"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
+      <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-10 border-t border-white/10 pt-16 md:pt-20 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <h2
               id="questions-heading"
               className="text-[clamp(1.7rem,3.4vw,2.5rem)] font-black leading-[1.05] tracking-tight text-white"
@@ -67,9 +66,9 @@ export function AboutQuestions({ products }: { products: Product[] }) {
                 />
               </Link>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.08} className="lg:col-span-8">
+          <div className="lg:col-span-8">
             <dl className="grid gap-x-10 gap-y-10 md:grid-cols-2">
               {items.map((item) => (
                 <div key={item.question}>
@@ -100,7 +99,7 @@ export function AboutQuestions({ products }: { products: Product[] }) {
                 </dd>
               </div>
             </dl>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

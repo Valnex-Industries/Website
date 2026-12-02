@@ -9,7 +9,13 @@ import {
   volumeLabel,
   type Inquiry,
 } from "@/lib/inquiry";
-import { CONTACT, SITE_TAGLINE, siteUrl } from "@/lib/site";
+import {
+  CATALOG_PDF,
+  CONTACT,
+  SITE_NAME,
+  SITE_TAGLINE,
+  siteUrl,
+} from "@/lib/site";
 import { sendMail, type EmailAttachment } from "@/services/email";
 import { insertAdmin } from "@/services/supabase";
 
@@ -98,7 +104,7 @@ function buildHtml(inquiry: StoredInquiry): string {
   const dateFormatted = formatDate(inquiry.submittedAt);
   const cleanPhone = inquiry.phone ? inquiry.phone.replace(/\D/g, "") : "";
   const mailtoUrl = `mailto:${encodeURIComponent(inquiry.email)}?subject=${encodeURIComponent(
-    `Re: Inquiry ${inquiry.reference} - Valnex Industries`,
+    `Re: Inquiry ${inquiry.reference} - ${SITE_NAME}`,
   )}`;
   const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}` : "";
 
@@ -122,7 +128,7 @@ function buildHtml(inquiry: StoredInquiry): string {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td>
-                    <span style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#0055ff;">VALNEX INDUSTRIES</span>
+                    <span style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#0055ff;">${SITE_NAME.toUpperCase()}</span>
                     <h1 style="margin:8px 0 4px;font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">New Customer Inquiry</h1>
                     <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.65);">${escapeHtml(SITE_TAGLINE)} &bull; Website Inquiry Notification</p>
                   </td>
@@ -297,9 +303,9 @@ function buildHtml(inquiry: StoredInquiry): string {
           <!-- Footer -->
           <tr>
             <td style="background-color:#f8fafc;padding:24px 32px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.6;">
-              <p style="margin:0 0 6px;font-weight:600;color:#334155;">Valnex Industries &bull; Industrial Machinery & Cooling Systems</p>
+              <p style="margin:0 0 6px;font-weight:600;color:#334155;">${SITE_NAME} &bull; Industrial Machinery & Cooling Systems</p>
               <p style="margin:0 0 6px;"><a href="${CONTACT.address.mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#0047e1;text-decoration:none;">📍 ${escapeHtml(CONTACT.address.full)} (View on Maps &rarr;)</a></p>
-              <p style="margin:0;color:#94a3b8;font-size:11px;">This inquiry was captured automatically by the Valnex Industries website form and delivered via Resend.</p>
+              <p style="margin:0;color:#94a3b8;font-size:11px;">This inquiry was captured automatically by the ${SITE_NAME} website form and delivered via Resend.</p>
             </td>
           </tr>
 
@@ -339,7 +345,7 @@ function buildText(inquiry: StoredInquiry): string {
     inquiry.message,
     "",
     "--------------------------------------------------",
-    "Valnex Industries, Ahmedabad, Gujarat, India",
+    `${SITE_NAME}, Ahmedabad, Gujarat, India`,
     "Delivered via Valnex Web Portal & Resend",
   ]
     .filter(Boolean)
@@ -351,7 +357,7 @@ async function notify(inquiry: StoredInquiry): Promise<DeliveryResult> {
 
   return sendMail({
     to,
-    fromName: "Valnex Industries Portal",
+    fromName: `${SITE_NAME} Portal`,
     replyTo: inquiry.email,
     subject: `New Inquiry [${inquiry.reference}] — ${inquiry.company} (${inquiry.name})`,
     text: buildText(inquiry),
@@ -366,13 +372,13 @@ function getCatalogAttachments(): EmailAttachment[] | undefined {
     const catalogPath = path.join(
       process.cwd(),
       "public",
-      "Valnex-Industries-Catalog.pdf",
+      CATALOG_PDF.filename,
     );
     if (fs.existsSync(catalogPath)) {
       const buffer = fs.readFileSync(catalogPath);
       return [
         {
-          filename: "Valnex-Industries-Catalog.pdf",
+          filename: CATALOG_PDF.filename,
           content: buffer,
           contentType: "application/pdf",
         },
@@ -397,7 +403,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
-  <title>Your Inquiry Has Been Registered — Valnex Industries</title>
+  <title>Your Inquiry Has Been Registered — ${SITE_NAME}</title>
   <style>
     @media only screen and (max-width: 600px) {
       .email-wrapper {
@@ -453,7 +459,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                 <tr>
                   <td>
                     <div style="font-size:18px;font-weight:900;letter-spacing:0.04em;color:#ffffff;text-transform:uppercase;line-height:1.2;">
-                      VALNEX <span style="font-weight:400;color:#93c5fd;">INDUSTRIES PVT. LTD.</span>
+                      VALNEX <span style="font-weight:400;color:#93c5fd;">INDUSTRIES PRIVATE LIMITED</span>
                     </div>
                     <div style="margin-top:6px;font-size:11px;font-weight:800;letter-spacing:0.18em;color:#f97316;text-transform:uppercase;">
                       QUALITY &bull; EXCELLENCE &bull; COMMITMENT
@@ -480,7 +486,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                   </td>
                   <td valign="middle">
                     <h2 class="mobile-title" style="margin:0 0 6px;font-size:17px;font-weight:800;color:#14532d;line-height:1.35;">
-                      Your inquiry has been registered. Thank you for choosing us, Valnex Industries.
+                      Your inquiry has been registered. Thank you for choosing us, ${SITE_NAME}.
                     </h2>
                     <p style="margin:0;font-size:13px;color:#166534;line-height:1.5;">
                       Dear <strong>${escapeHtml(inquiry.name)}</strong>, our technical sales and engineering team has received your requirement for <strong>${escapeHtml(prod)}</strong> and is reviewing your specifications.
@@ -671,7 +677,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
               <div style="font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#f97316;margin-bottom:6px;">
                 QUALITY &bull; EXCELLENCE &bull; COMMITMENT
               </div>
-              <p style="margin:0 0 5px;color:#cbd5e1;">&copy; 2026 Valnex Industries Pvt. Ltd. All rights reserved.</p>
+              <p style="margin:0 0 5px;color:#cbd5e1;">&copy; 2026 ${SITE_NAME}. All rights reserved.</p>
               <p style="margin:0;font-size:11px;color:#64748b;">This automated confirmation was sent because an inquiry was submitted on valnexindustries.com with this email address.</p>
             </td>
           </tr>
@@ -692,13 +698,13 @@ function buildCustomerText(
   const dateFormatted = formatDate(inquiry.submittedAt);
 
   return [
-    "=== VALNEX INDUSTRIES PVT. LTD. ===",
+    `=== ${SITE_NAME.toUpperCase()} ===`,
     "QUALITY · EXCELLENCE · COMMITMENT",
     "MANUFACTURER OF PLASTIC AUXILIARIES",
     "",
     `Dear ${inquiry.name},`,
     "",
-    "Your inquiry has been registered. Thank you for choosing us, Valnex Industries.",
+    `Your inquiry has been registered. Thank you for choosing us, ${SITE_NAME}.`,
     "",
     `Our engineering team has received your inquiry for ${prod} and is reviewing your application requirements. We will connect with you shortly with detailed technical specs and pricing.`,
     "",
@@ -751,14 +757,14 @@ async function sendCustomerConfirmation(
     };
   }
 
-  const catalogUrl = siteUrl("/Valnex-Industries-Catalog.pdf");
+  const catalogUrl = siteUrl(CATALOG_PDF.href);
   const attachments = getCatalogAttachments();
 
   return sendMail({
     to: inquiry.email,
-    fromName: "Valnex Industries",
+    fromName: SITE_NAME,
     replyTo: CONTACT.email,
-    subject: `Your Inquiry Has Been Registered — Valnex Industries [${inquiry.reference}]`,
+    subject: `Your Inquiry Has Been Registered — ${SITE_NAME} [${inquiry.reference}]`,
     text: buildCustomerText(inquiry, catalogUrl),
     html: buildCustomerHtml(inquiry, catalogUrl),
     attachments,

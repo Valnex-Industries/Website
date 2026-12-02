@@ -13,7 +13,7 @@ export function CtaBand() {
   const whatsapp = useWhatsAppHref();
 
   return (
-    <section id="contact" className="relative overflow-hidden">
+    <section id="cta" className="relative overflow-hidden">
       <div className="absolute inset-0">
         {/* The machines run down the right of this image and the left is
             empty floor for the headline. On a phone the band is taller than

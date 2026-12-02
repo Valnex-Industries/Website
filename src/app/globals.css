@@ -118,26 +118,33 @@ h1, h2, h3, h4, h5, h6, .display-type {
 
 /* One blueprint grid, one cell size, used by every section of the site. */
 .blueprint-grid {
+  --blueprint-cell: 96px;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.9) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 1px, transparent 1px);
-  background-size: 96px 96px;
-  background-position: center center;
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--blueprint-cell) / 2 - 1px),
+      rgba(255, 255, 255, 0.9) calc(var(--blueprint-cell) / 2 - 1px),
+      rgba(255, 255, 255, 0.9) calc(var(--blueprint-cell) / 2),
+      transparent calc(var(--blueprint-cell) / 2)
+    );
+  background-size: var(--blueprint-cell) var(--blueprint-cell);
+  background-position: center top;
 }
 
 .product-orbit-grid {
-  background-position: 0 0;
+  background-position: center top;
 }
 
 .product-orbit-grid-stage {
-  background-position: var(--product-grid-x, 0) var(--product-grid-y, 0);
+  background-position: var(--product-grid-x, center) var(--product-grid-y, 0);
 }
 
 /* A 96px cell only draws two and a half columns on a phone, which reads as
    empty panels rather than as a drawing. */
 @media (max-width: 639px) {
   .blueprint-grid {
-    background-size: 48px 48px;
+    --blueprint-cell: 48px;
   }
 }
 

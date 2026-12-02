@@ -16,10 +16,11 @@ import { getProducts } from "@/services/content";
    portal, so a product published there appears here within five minutes. */
 export const revalidate = 300;
 
-const TITLE = "About Valnex Industries | Manufacturer in Ahmedabad Since 2021";
+const TITLE =
+  "About Valnex Industries Private Limited | Manufacturer in Ahmedabad Since 2021";
 
 const DESCRIPTION =
-  "Valnex Industries designs and manufactures process equipment for plastics plants in Ahmedabad, Gujarat since 2021. Thermal management, materials processing and automation under one roof.";
+  "Valnex Industries Private Limited designs and manufactures process equipment for plastics plants in Ahmedabad, Gujarat since 2021. Thermal management, materials processing and automation under one roof.";
 
 /* The team photo, whole, on brand-ink side panels. Set explicitly because a
    page-level openGraph object replaces the root one rather than merging
@@ -28,7 +29,7 @@ const SHARE_IMAGE = {
   url: "/assets/about/og-team.jpg",
   width: 1200,
   height: 630,
-  alt: "The Valnex Industries team in Ahmedabad",
+  alt: "The Valnex Industries Private Limited team in Ahmedabad",
 };
 
 export const metadata: Metadata = {
@@ -68,11 +69,23 @@ export default async function AboutPage() {
           and the page body already clips sideways overflow. */}
       <main>
         <AboutHero />
-        <AboutStory productCount={products.length} />
-        <AboutProcesses products={products} />
+        <div className="relative overflow-hidden bg-linear-to-b from-[#02102e] via-[#071c52] to-[color:var(--brand-ink)]">
+          <div
+            aria-hidden="true"
+            className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.07]"
+          />
+          <AboutStory productCount={products.length} />
+          <AboutProcesses products={products} />
+        </div>
         <AboutVision />
-        <AboutLines products={products} />
-        <AboutQuestions products={products} />
+        <div className="relative overflow-hidden bg-[color:var(--brand-ink)]">
+          <div
+            aria-hidden="true"
+            className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.07]"
+          />
+          <AboutLines products={products} />
+          <AboutQuestions products={products} />
+        </div>
         <CtaBand />
       </main>
 

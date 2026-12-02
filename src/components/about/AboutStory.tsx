@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
 import { ABOUT_STORY } from "@/lib/about";
 
 /**
  * Where the company comes from, set as an editorial spread: the founding year
  * drawn large on the left with the plain facts under it, the story on the
- * right. Server-rendered; only the Reveal wrappers are client code.
+ * right. Server-rendered and completely static for crisp scrolling.
  */
 export function AboutStory({ productCount }: { productCount: number }) {
   const facts = [
@@ -19,10 +18,10 @@ export function AboutStory({ productCount }: { productCount: number }) {
   return (
     <section
       id="story"
-      className="relative overflow-hidden bg-linear-to-b from-[#02102e] to-[#071c52] py-20 md:py-28 lg:py-36"
+      className="relative py-20 md:py-28 lg:py-36"
     >
       <div className="relative mx-auto grid w-full max-w-[1280px] gap-12 px-5 sm:px-6 md:gap-16 lg:grid-cols-12 lg:px-10">
-        <Reveal className="lg:col-span-5">
+        <div className="lg:col-span-5">
           {/* Outlined rather than filled, so a numeral this size reads as a
               mark on the drawing and not as a headline competing with h2. */}
           <span
@@ -55,9 +54,9 @@ export function AboutStory({ productCount }: { productCount: number }) {
               />
             </Link>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pt-6">
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-6">
           <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] font-black leading-[1.02] tracking-tight text-white">
             {ABOUT_STORY.heading}
           </h2>
@@ -71,7 +70,7 @@ export function AboutStory({ productCount }: { productCount: number }) {
               </p>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

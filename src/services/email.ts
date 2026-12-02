@@ -2,6 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 import nodemailer, { type Transporter } from "nodemailer";
+import { SITE_NAME } from "@/lib/site";
 
 /**
  * The unified email delivery engine for the website.
@@ -105,7 +106,7 @@ export async function sendMail(options: MailOptions): Promise<MailResult> {
   if (resend) {
     try {
       const configuredFrom = process.env.RESEND_FROM_EMAIL;
-      const defaultFrom = "Valnex Industries <inquiry@valnexindustries.com>";
+      const defaultFrom = `${SITE_NAME} <inquiry@valnexindustries.com>`;
       const fromAddress = configuredFrom || defaultFrom;
 
       const toList = Array.isArray(options.to)
@@ -146,7 +147,7 @@ export async function sendMail(options: MailOptions): Promise<MailResult> {
         );
 
         const sandboxResult = await resend.emails.send({
-          from: "Valnex Industries <onboarding@resend.dev>",
+          from: `${SITE_NAME} <onboarding@resend.dev>`,
           to: ["valnexindustries@gmail.com"],
           replyTo: options.replyTo,
           subject: `[INQUIRY] ${options.subject}`,
@@ -189,7 +190,7 @@ export async function sendMail(options: MailOptions): Promise<MailResult> {
     try {
       await getTransporter(settings).sendMail({
         from: {
-          name: options.fromName ?? "Valnex Industries",
+          name: options.fromName ?? SITE_NAME,
           address: settings.from,
         },
         to: Array.isArray(options.to) ? options.to.join(", ") : options.to,

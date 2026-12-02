@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { recordEvent, recordWhatsAppClick } from "@/services/analytics";
-import { SITE_ORIGIN, WHATSAPP } from "@/lib/site";
+import { SITE_NAME, SITE_ORIGIN, WHATSAPP } from "@/lib/site";
 import {
   clientIp,
   isBot,
@@ -104,5 +104,5 @@ export async function GET(request: NextRequest) {
 
 function messageFor(product: string | null): string {
   if (!product) return WHATSAPP.message;
-  return `Hello Valnex Industries, I would like to inquire about your ${product.replace(/-/g, " ")}.`;
+  return `Hello ${SITE_NAME}, I would like to inquire about your ${product.replace(/-/g, " ")}.`;
 }

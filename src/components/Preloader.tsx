@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, animate } from "framer-motion";
-import LogoAnimation from "@/components/LogoAnimation";
+import { CURTAIN_EASE, PreloaderStage } from "@/components/PreloaderStage";
+import { isBrandLogoReady } from "@/lib/brand-logo";
 
 /**
  * The intro runs only on a full load of the home page, once per browser
@@ -36,7 +37,10 @@ export function Preloader() {
   /* Decided once, on the first render: the layout persists across client-side
      navigation, so a later click through to "/" must not replay the intro. */
   const [isLoading, setIsLoading] = useState(() => pathname === INTRO_PATH);
+  const [logoReady, setLogoReady] = useState(isBrandLogoReady);
   const [progress, setProgress] = useState(0);
+
+  const handleLogoReady = useCallback(() => setLogoReady(true), []);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -48,6 +52,12 @@ export function Preloader() {
     }
 
     document.body.style.overflow = "hidden";
+
+    if (!logoReady) {
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
 
     const controls = animate(0, 100, {
       duration: LOGO_SECONDS - 0.1,
@@ -62,7 +72,7 @@ export function Preloader() {
       clearTimeout(timer);
       document.body.style.overflow = "";
     };
-  }, [isLoading]);
+  }, [isLoading, logoReady]);
 
   return (
     <>
@@ -82,62 +92,16 @@ export function Preloader() {
             key="preloader"
             exit={{
               y: "-100%",
-              transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
+              transition: { duration: 0.6, ease: CURTAIN_EASE },
             }}
             className="vx-preloader fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0B32C4] overflow-hidden"
           >
-            {/* One column in normal flow: mark, gap, wordmark, counter, bar.
-                The logo used to be an inset-0 overlay with a 260px spacer under
-                it, which meant the gap was guesswork and the text overlapped the
-                mark on short screens. Stacking them makes the spacing real. */}
-            <div className="flex flex-col items-center pointer-events-none">
-              <div className="w-[min(52vw,220px)] aspect-square">
-                <LogoAnimation
-                  logoColor="#F6F7F9"
-                  background="#0B32C4"
-                  duration={LOGO_SECONDS}
-                  loop={false}
-                  showHint={false}
-                  size="100%"
-                />
-              </div>
-
-              {/* A <p>, not an <h1>: as a heading it gave the page a second H1
-                  ahead of its real one. */}
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
-                className="mt-7 font-orbitron text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black leading-[1.25] text-white uppercase tracking-[0.2em] text-center sm:mt-9"
-              >
-                Valnex
-                <br />
-                Industries
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="mt-5 font-orbitron text-sm md:text-base font-bold text-white/60 tracking-widest"
-              >
-                {progress}%
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="mt-4 w-[min(60vw,240px)] md:w-[280px] h-[2px] bg-white/10 relative overflow-hidden rounded-full"
-              >
-                <motion.div
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "200%" }}
-                  transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
-                  className="absolute inset-y-0 left-0 w-1/2 bg-white/50 rounded-full"
-                />
-              </motion.div>
-            </div>
+            <PreloaderStage
+              progress={progress}
+              logoDuration={LOGO_SECONDS}
+              animateReady={logoReady}
+              onLogoReady={handleLogoReady}
+            />
           </motion.div>
         )}
       </AnimatePresence>

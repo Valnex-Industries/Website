@@ -3,6 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { ScrollTrigger } from "@/lib/gsap";
 import { HEADER_OFFSET } from "@/lib/nav";
 
 const useIsomorphicLayoutEffect =
@@ -57,13 +58,13 @@ function ScrollReset() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
-      if (!hash) return;
-      const target = document.querySelector(hash);
+      if (!hash || hash.includes("=")) return;
+      const target = document.getElementById(hash.slice(1));
       if (target && lenis) {
         lenis.start();
         lenis.scrollTo(target as HTMLElement, {
           offset: -HEADER_OFFSET,
-          duration: 0.85,
+          duration: 0.7,
         });
       }
     };
@@ -87,12 +88,12 @@ function ScrollReset() {
 
     const hash = window.location.hash;
 
-    if (hash) {
+    if (hash && !hash.includes("=")) {
       let attempts = 0;
       const maxAttempts = 15;
 
       const scrollToTarget = () => {
-        const target = document.querySelector(hash);
+        const target = document.getElementById(hash.slice(1));
         if (target) {
           if (lenis) {
             lenis.start();
@@ -121,6 +122,7 @@ function ScrollReset() {
         lenis.scrollTo(0, { immediate: true });
         requestAnimationFrame(() => {
           lenis.resize();
+          ScrollTrigger.refresh();
         });
       }
       window.scrollTo(0, 0);
@@ -132,7 +134,10 @@ function ScrollReset() {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
+    <ReactLenis
+      root
+      options={{ lerp: 0.14, wheelMultiplier: 1, smoothWheel: true }}
+    >
       <ScrollReset />
       {children}
     </ReactLenis>

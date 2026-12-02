@@ -61,7 +61,7 @@ export function useHashNav() {
 
       // One frame of slack so any drawer close / scroll unlock has landed.
       requestAnimationFrame(() => {
-        const target = document.querySelector(hash);
+        const target = document.getElementById(hash.slice(1));
         if (!target) return;
 
         window.history.pushState(null, "", hash);
@@ -70,7 +70,7 @@ export function useHashNav() {
           lenis.start();
           lenis.scrollTo(target as HTMLElement, {
             offset: -HEADER_OFFSET,
-            duration: 0.85,
+            duration: 0.7,
           });
         } else {
           target.scrollIntoView({ behavior: "smooth" });

@@ -74,7 +74,7 @@ export async function generateMetadata({
 const META_LIMIT = 155;
 function metaDescription(summary: string): string {
   return [
-    "From Valnex Industries, Ahmedabad, Gujarat.",
+    "From Valnex Industries Private Limited, Ahmedabad, Gujarat.",
     "Send an inquiry or chat on WhatsApp.",
   ].reduce(
     (text, clause) =>

@@ -195,7 +195,7 @@ export function aboutPageSchema() {
       url: siteUrl("/assets/about/team-group.webp"),
       width: 1600,
       height: 1062,
-      caption: "The Valnex Industries team in Ahmedabad",
+      caption: `The ${SITE_NAME} team in Ahmedabad`,
     },
   };
 }

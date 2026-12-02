@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useCallback, useRef, type RefObject } from "react";
+import React, { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
+import {
+  BRAND_LOGO_SRC,
+  isBrandLogoReady,
+  preloadBrandLogo,
+} from "@/lib/brand-logo";
 
 export interface LogoAnimationProps {
   /** Stroke + fill color of the mark (preserved for API compatibility). */
@@ -17,12 +22,14 @@ export interface LogoAnimationProps {
   /** Width of the mark. Defaults to the full-screen sizing; pass "100%" to let
    *  it fill a parent that has its own dimensions. */
   size?: string;
+  /** Invoked once the emblem WebP has finished downloading and decoding. */
+  onReady?: () => void;
 }
 
 /**
  * Animated 3D Valnex Emblem loading animation —
  * Scales up smoothly with an ambient back-glow and metallic light shine reflection.
- * Click anywhere on the stage to replay.
+ * Waits for the logo asset to decode before starting the animation cycle.
  */
 export default function LogoAnimation({
   background = "#0B32C4",
@@ -30,14 +37,33 @@ export default function LogoAnimation({
   loop = true,
   showHint = false,
   size = "min(52vh, 46vw)",
+  onReady,
 }: LogoAnimationProps) {
+  const [ready, setReady] = useState(isBrandLogoReady);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const shineRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (ready) {
+      onReady?.();
+      return;
+    }
+    let cancelled = false;
+    void preloadBrandLogo().then(() => {
+      if (cancelled) return;
+      setReady(true);
+      onReady?.();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, onReady]);
+
   const replay = useCallback(() => {
+    if (!ready) return;
     const refs: RefObject<HTMLElement | null>[] = [
       containerRef,
       imageRef,
@@ -53,10 +79,10 @@ export default function LogoAnimation({
       el.getBoundingClientRect(); // force reflow
       el.style.animation = orig;
     });
-  }, []);
+  }, [ready]);
 
   const anim = (name: string, ease: string): string =>
-    `${name} ${duration}s ${ease} ${loop ? "infinite" : "1"} both`;
+    ready ? `${name} ${duration}s ${ease} ${loop ? "infinite" : "1"} both` : "none";
 
   return (
     <div
@@ -100,6 +126,7 @@ export default function LogoAnimation({
               "radial-gradient(circle, rgba(0, 162, 255, 0.45) 0%, rgba(0, 71, 225, 0.2) 48%, transparent 72%)",
             filter: "blur(22px)",
             pointerEvents: "none",
+            opacity: ready ? undefined : 0,
             animation: anim("vAura", "ease-in-out"),
           }}
         />
@@ -111,15 +138,17 @@ export default function LogoAnimation({
             position: "relative",
             width: "100%",
             height: "100%",
+            opacity: ready ? undefined : 0,
             animation: anim("vScaleIn", "cubic-bezier(0.16, 1, 0.3, 1)"),
           }}
         >
           <Image
-            src="/assets/valnex-logo.webp"
+            src={BRAND_LOGO_SRC}
             alt="Valnex Emblem"
             fill
             sizes="300px"
             priority
+            unoptimized
             className="object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
           />
 

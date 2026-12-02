@@ -24,6 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl("/") },
     { url: siteUrl("/about") },
     { url: siteUrl("/inquiry") },
+    { url: siteUrl("/privacy-policy") },
+    { url: siteUrl("/terms-of-use") },
+    { url: siteUrl("/sitemap") },
     ...products.map((product) => {
       const imageUrl = absoluteImageUrl(product.image);
       return {

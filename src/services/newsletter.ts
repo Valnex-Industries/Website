@@ -1,6 +1,6 @@
 import "server-only";
 
-import { CONTACT, siteUrl } from "@/lib/site";
+import { CONTACT, SITE_NAME, siteUrl } from "@/lib/site";
 import { hashIp } from "@/lib/visitor";
 import { sendMail } from "@/services/email";
 import { insertAdmin, patchAdmin, queryAdmin } from "@/services/supabase";
@@ -124,15 +124,15 @@ async function sendConfirmation(email: string, token: string): Promise<void> {
 
   const result = await sendMail({
     to: email,
-    subject: "Confirm your Valnex Industries subscription",
+    subject: `Confirm your ${SITE_NAME} subscription`,
     text: [
-      "Please confirm you want news and offers from Valnex Industries.",
+      `Please confirm you want news and offers from ${SITE_NAME}.`,
       "",
       confirmUrl,
       "",
       "If you did not sign up, ignore this email — nothing will be sent to you.",
       "",
-      `Valnex Industries · ${CONTACT.address.full}`,
+      `${SITE_NAME} · ${CONTACT.address.full}`,
     ].join("\n"),
     html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f6f8fc;font-family:Segoe UI,Arial,sans-serif;color:#02102e;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
@@ -141,7 +141,7 @@ async function sendConfirmation(email: string, token: string): Promise<void> {
         <p style="margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:1px;">VALNEX<span style="color:#0047e1;">.</span></p>
         <h1 style="margin:0 0 12px;font-size:20px;">Confirm your subscription</h1>
         <p style="margin:0 0 20px;font-size:15px;line-height:1.6;">
-          Click below to start receiving news and offers from Valnex Industries.
+          Click below to start receiving news and offers from ${SITE_NAME}.
         </p>
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
           <td style="background:#0047e1;border-radius:8px;">
@@ -150,7 +150,7 @@ async function sendConfirmation(email: string, token: string): Promise<void> {
         </tr></table>
         <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#5b6885;">
           If you did not sign up, ignore this email — nothing will be sent to you.<br />
-          Valnex Industries · ${CONTACT.address.full}
+          ${SITE_NAME} · ${CONTACT.address.full}
         </p>
       </td></tr>
     </table>

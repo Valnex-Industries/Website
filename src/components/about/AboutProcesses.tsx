@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
 import { productHref, type Product } from "@/lib/products";
 
 /** The processes worth a row, in the order a plastics plant would name them.
@@ -43,14 +42,10 @@ export function AboutProcesses({ products }: { products: Product[] }) {
     <section
       id="processes"
       aria-labelledby="processes-heading"
-      className="relative bg-[color:var(--brand-blue-deep)] py-20 md:py-28"
+      className="relative py-20 md:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.06]"
-      />
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
-        <Reveal>
+        <div>
           <h2
             id="processes-heading"
             className="max-w-3xl text-[clamp(1.9rem,4.2vw,3.25rem)] font-black leading-[1.02] tracking-tight text-white"
@@ -62,15 +57,11 @@ export function AboutProcesses({ products }: { products: Product[] }) {
             the processes each machine is built for, as listed on its own
             product page.
           </p>
-        </Reveal>
+        </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:mt-16 md:grid-cols-2">
-          {rows.map((row, i) => (
-            <Reveal
-              key={row.name}
-              delay={i * 0.06}
-              className="bg-[color:var(--brand-blue-deep)]"
-            >
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:mt-16 md:grid-cols-2">
+          {rows.map((row) => (
+            <div key={row.name} className="bg-[#061a4a]">
               <div className="flex h-full flex-col gap-5 p-6 md:p-8">
                 <h3 className="text-xl font-black tracking-tight text-white md:text-2xl">
                   {row.name}
@@ -91,7 +82,7 @@ export function AboutProcesses({ products }: { products: Product[] }) {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

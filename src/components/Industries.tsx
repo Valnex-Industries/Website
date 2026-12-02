@@ -22,13 +22,8 @@ export function Industries({ products = PRODUCTS }: { products?: Product[] }) {
   return (
     <section
       id="industries"
-      className="relative overflow-hidden bg-linear-to-b from-[#0a2472] to-[color:var(--brand-ink)] py-20 md:py-28 lg:py-32"
+      className="relative py-20 md:py-28 lg:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.07]"
-      />
-
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">

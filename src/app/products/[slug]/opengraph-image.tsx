@@ -65,9 +65,9 @@ export default async function ProductOpengraphImage({
         <div
           style={{
             display: "flex",
-            fontSize: 26,
+            fontSize: 22,
             fontWeight: 800,
-            letterSpacing: 8,
+            letterSpacing: 5,
             textTransform: "uppercase",
             color: "rgba(255,255,255,0.85)",
           }}

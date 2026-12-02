@@ -47,6 +47,12 @@ function headers(key: string, extra: Record<string, string> = {}) {
   };
 }
 
+/** True when the database is reachable at all. Callers use this to decide
+ *  between a real failure and the "not provisioned yet" local case. */
+export function isSupabaseConfigured(): boolean {
+  return credentials("SUPABASE_ANON_KEY") !== null;
+}
+
 /**
  * Logs a failed response with the body PostgREST sent back.
  *

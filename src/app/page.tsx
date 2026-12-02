@@ -32,8 +32,14 @@ export default async function Home() {
             them can render empty. */}
         <ProductOrbitShowcase products={products} />
         <Strengths productCount={products.length} />
-        <Manifesto productCount={products.length} />
-        <Industries products={products} />
+        <div className="relative overflow-hidden bg-linear-to-b from-[#02102e] via-[#071c52] to-[color:var(--brand-ink)]">
+          <div
+            aria-hidden="true"
+            className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.07]"
+          />
+          <Manifesto productCount={products.length} />
+          <Industries products={products} />
+        </div>
         <CtaBand />
       </main>
       <SiteFooter />

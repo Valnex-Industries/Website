@@ -6,10 +6,10 @@ import { Reveal } from "@/components/Reveal";
 import { InquiryForm } from "@/components/InquiryForm";
 import { CONTACT } from "@/lib/site";
 
-const TITLE = "Request a Quote | Valnex Industries, Ahmedabad";
+const TITLE = "Request a Quote | Valnex Industries Private Limited, Ahmedabad";
 
 const DESCRIPTION =
-  "Request a quote from Valnex Industries, Ahmedabad. Send a drawing, a duty cycle or just the problem: an engineer reads every inquiry that arrives.";
+  "Request a quote from Valnex Industries Private Limited, Ahmedabad. Send a drawing, a duty cycle or just the problem: an engineer reads every inquiry that arrives.";
 
 export const metadata: Metadata = {
   /* "Request a quote" is what a buyer searches for; "Inquiry" names nothing. */

@@ -16,5 +16,5 @@ export const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
 export const DRAWER_TRANSITION = { duration: 0.5, ease: PANEL_EASE };
 
 /** The desktop mega menu, and the header turning white to meet it. */
-export const MENU_IN = { duration: 0.3, ease: "easeOut" } as const;
-export const MENU_OUT = { duration: 0.2, ease: "easeIn" } as const;
+export const MENU_IN = { duration: 0.38, ease: PANEL_EASE } as const;
+export const MENU_OUT = { duration: 0.24, ease: PANEL_EASE } as const;

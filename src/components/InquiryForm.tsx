@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useState } from "react";
+import { useActionState, useEffect, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, ChevronDown, Copy, Download, MessageCircle } from "lucide-react";
 import { submitInquiry } from "@/app/inquiry/actions";
@@ -13,7 +13,7 @@ import {
   type InquiryErrors,
 } from "@/lib/inquiry";
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from "@/lib/countries";
-import { CONTACT, whatsappDirectHref } from "@/lib/site";
+import { CATALOG_PDF, CONTACT, SITE_NAME, whatsappDirectHref } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /** The form sits on a milk white card, so everything here is ink-on-white with
@@ -172,15 +172,34 @@ export function InquiryForm() {
   const uid = useId();
   const [count, setCount] = useState(0);
 
-  /* Arriving from a product page: /inquiry?product=chillers. Held in state
-     rather than as a defaultChecked radio, because a native radio group cannot
-     be cleared once a choice is made and this one is optional. The component
-     survives a failed submit, so the state is also what preserves the pick. */
+  /* Arriving from a product page: /inquiry#product=chillers (or legacy ?product=).
+     Held in state rather than as a defaultChecked radio, because a native radio
+     group cannot be cleared once a choice is made and this one is optional. The
+     component survives a failed submit, so the state preserves the pick. */
   const searchParams = useSearchParams();
   const requested = searchParams.get("product");
   const [product, setProduct] = useState<string>(
     PRODUCT_OPTIONS.some((o) => o.value === requested) ? requested! : "",
   );
+
+  useEffect(() => {
+    if (requested) return;
+    const readHashProduct = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#product=")) return;
+      const candidate = decodeURIComponent(hash.slice("#product=".length));
+      if (PRODUCT_OPTIONS.some((o) => o.value === candidate)) {
+        setProduct(candidate);
+      }
+    };
+
+    const frame = window.requestAnimationFrame(readHashProduct);
+    window.addEventListener("hashchange", readHashProduct);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", readHashProduct);
+    };
+  }, [requested]);
 
   const errors = state.errors;
   const values = state.values;
@@ -190,7 +209,7 @@ export function InquiryForm() {
     const customerEmail = state.values?.email;
     const customerName = state.values?.name;
     const ref = state.reference ?? "";
-    const waText = `Hello Valnex Industries, I submitted an inquiry (Reference: ${ref}). I would like to discuss specifications.`;
+    const waText = `Hello ${SITE_NAME}, I submitted an inquiry (Reference: ${ref}). I would like to discuss specifications.`;
     const waUrl = whatsappDirectHref(waText);
 
     return (
@@ -237,8 +256,8 @@ export function InquiryForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <a
-              href="/Valnex-Industries-Catalog.pdf"
-              download="Valnex-Industries-Catalog.pdf"
+              href={CATALOG_PDF.href}
+              download={CATALOG_PDF.filename}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 border border-[color:var(--brand-blue)] bg-[color:var(--brand-blue)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[color:var(--brand-blue-hover)] shadow-sm"
@@ -559,8 +578,16 @@ export function InquiryForm() {
             />
           </span>
           <span className="text-xs font-medium leading-relaxed text-[color:var(--brand-ink)]/70">
-            Valnex may store these details and contact me about this inquiry. We
-            do not sell or share them.
+            {SITE_NAME} may store these details and contact me about this inquiry. We
+            do not sell or share them.{" "}
+            <a
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[color:var(--brand-blue)] underline underline-offset-2"
+            >
+              Privacy Policy
+            </a>
           </span>
         </label>
         <FieldError id={`${field("consent")}-error`} message={errors.consent} />

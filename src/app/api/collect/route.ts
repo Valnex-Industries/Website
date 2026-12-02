@@ -105,7 +105,14 @@ export async function POST(request: NextRequest) {
     return NO_CONTENT;
   }
 
-  const allowed = ["pageview", "pageleave", "inquiry_submitted", "subscribe", "outbound"];
+  const allowed = [
+    "pageview",
+    "pageleave",
+    "route_transition",
+    "inquiry_submitted",
+    "subscribe",
+    "outbound",
+  ];
   const event = allowed.includes(body.type ?? "") ? body.type! : "pageview";
 
   /* UTM values come off the path the client reported rather than being sent as
@@ -143,8 +150,26 @@ export async function POST(request: NextRequest) {
       typeof body.durationMs === "number" && body.durationMs > 0
         ? Math.min(Math.round(body.durationMs), 3_600_000)
         : null,
-    props: body.props ?? {},
+    props: sanitizeProps(body.props),
   });
 
   return NO_CONTENT;
+}
+
+function sanitizeProps(raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(
+    raw as Record<string, unknown>,
+  ).slice(0, 16)) {
+    const cleanKey = key.slice(0, 64);
+    if (typeof value === "string") {
+      out[cleanKey] = value.slice(0, 256);
+    } else if (typeof value === "number" && Number.isFinite(value)) {
+      out[cleanKey] = value;
+    } else if (typeof value === "boolean" || value === null) {
+      out[cleanKey] = value;
+    }
+  }
+  return out;
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
+import { sendCollect } from "@/lib/collect";
 
 /**
  * The first-party analytics beacon.
@@ -21,39 +22,9 @@ import { useReportWebVitals } from "next/web-vitals";
  *   vitals     LCP, CLS, INP, FCP and TTFB from real visitors
  *
  * Nothing is written to the visitor's device: no cookie, no localStorage. The
- * session id lives in a module variable for the life of the tab, and the
+ * session id lives in a shared module variable for the life of the tab, and the
  * visitor identity is derived server-side from a daily-rotating hash.
  */
-
-const ENDPOINT = "/api/collect";
-
-/* One id per tab, per load. Not persisted anywhere, so closing the tab ends the
-   session -- which is what a session means. */
-const SESSION_ID =
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : Math.random().toString(36).slice(2);
-
-function send(payload: Record<string, unknown>, useBeacon = false): void {
-  const body = JSON.stringify({ ...payload, sessionId: SESSION_ID });
-
-  /* sendBeacon survives the page being torn down, which a fetch does not --
-     an unload-time fetch is routinely cancelled before it leaves. It is only
-     used on the way out, because it gives no way to know whether it worked. */
-  if (useBeacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
-    navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" }));
-    return;
-  }
-
-  void fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body,
-    keepalive: true,
-  }).catch(() => {
-    /* Analytics failing must be invisible to the visitor. */
-  });
-}
 
 export function Analytics() {
   const pathname = usePathname();
@@ -83,14 +54,14 @@ export function Analytics() {
     /* Close out the previous page before opening the next one, so a session's
        durations add up to the time actually spent. */
     if (currentPath.current && enteredAt.current > 0) {
-      send({
+      sendCollect({
         type: "pageleave",
         path: currentPath.current,
         durationMs: Date.now() - enteredAt.current,
       });
     }
 
-    send({
+    sendCollect({
       type: "pageview",
       path: fullPath,
       title: document.title,
@@ -116,7 +87,7 @@ export function Analytics() {
       ) {
         return;
       }
-      send(
+      sendCollect(
         {
           type: "pageleave",
           path: currentPath.current,
@@ -142,7 +113,7 @@ function WebVitals() {
   useReportWebVitals((metric) => {
     if (!["LCP", "CLS", "INP", "FCP", "TTFB"].includes(metric.name)) return;
 
-    send({
+    sendCollect({
       type: "vitals",
       path: pathname,
       vitals: [

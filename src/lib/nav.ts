@@ -3,6 +3,7 @@
  *  links are derived from the catalogue in `lib/products.ts`. */
 
 import { PRODUCTS, productHref } from "@/lib/products";
+import { CATALOG_PDF } from "@/lib/site";
 
 export type NavChild = {
   label: string;
@@ -16,7 +17,11 @@ export type ProductLink = NavChild & { image: string };
 
 export type NavItem = {
   label: string;
+  /** Shorter label for the single-row desktop bar when the drawer label is wider. */
+  shortLabel?: string;
   href: string;
+  /** File name for direct asset downloads; renders <a download> instead of <Link>. */
+  download?: string;
   children?: NavChild[];
 };
 
@@ -36,6 +41,7 @@ export const COMPANY_LINKS: NavChild[] = [
   { label: "Our story", href: "/about#story" },
   { label: "Processes & applications", href: "/about#processes" },
   { label: "Vision", href: "/about#vision" },
+  { label: "Request a Quote", href: "/inquiry" },
 ];
 
 export const NAV_ITEMS: NavItem[] = [
@@ -44,12 +50,18 @@ export const NAV_ITEMS: NavItem[] = [
      every page a text link to the root. */
   { label: "Home", href: "/" },
   { label: "Products", href: "/#products", children: PRODUCT_LINKS },
-  { label: "Industries", href: "/#industries" },
   { label: "Company Profile", href: "/#company" },
   { label: "About", href: "/about" },
+  {
+    label: "Download Portfolio",
+    shortLabel: "Catalog",
+    href: CATALOG_PDF.href,
+    download: CATALOG_PDF.filename,
+  },
 ];
 
 export const UTILITY_LINKS: NavChild[] = [
-  { label: "Site map", href: "/#top" },
-  { label: "Privacy policy", href: "/#top" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-of-use" },
+  { label: "Sitemap", href: "/sitemap" },
 ];

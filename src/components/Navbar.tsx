@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/utils/cn";
 import { NAV_ITEMS } from "@/lib/nav";
+import { SITE_NAME } from "@/lib/site";
 import { useHashNav } from "@/lib/use-hash-nav";
 import { DRAWER_TRANSITION, MENU_IN, MENU_OUT, PANEL_EASE } from "@/lib/motion";
 import { ProductsMegaMenu } from "./ProductsMegaMenu";
@@ -46,16 +47,16 @@ export function Navbar() {
     };
   }, []);
 
-  /* Idle, so eight thumbnails never compete with the page's own first paint.
-     Safari has no requestIdleCallback; a timeout stands in. */
+  /* Pre-mount after a short paint breath so thumbnails are warm and decoded
+     well before hover without blocking initial LCP. */
   useEffect(() => {
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(() => setMenuMounted(true), {
-        timeout: 3000,
+        timeout: 400,
       });
       return () => window.cancelIdleCallback(id);
     }
-    const id = window.setTimeout(() => setMenuMounted(true), 1500);
+    const id = window.setTimeout(() => setMenuMounted(true), 250);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -68,9 +69,11 @@ export function Navbar() {
   }, []);
 
   const isLightMode = activeDropdown !== null;
-  /* Text and icons change colour on the same clock as the white layer behind
-     them, so ink never lands on the dark glass or white on the white sheet. */
-  const tone = isLightMode ? "duration-300 ease-out" : "duration-200 ease-in";
+  /* Text, icons, white bar, and dropdown sheet all share MENU_IN (380ms) and
+     MENU_OUT (240ms) on PANEL_EASE so nothing flashes white ahead of the menu. */
+  const tone = isLightMode
+    ? "duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+    : "duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
     <header
@@ -122,7 +125,7 @@ export function Navbar() {
              may resize this bar: a header that changes height mid-scroll drags
              the whole page with it. `condensed` still drives the background,
              which is the part that should react to scrolling. */
-          "relative z-[130] mx-auto flex h-16 items-center justify-between gap-4 px-5 sm:px-6 lg:h-[65px] lg:gap-6 lg:px-10"
+          "relative z-[130] mx-auto flex h-[74px] items-center justify-between gap-4 px-5 sm:h-[78px] sm:px-6 lg:h-[82px] lg:gap-6 lg:px-10"
         )}
       >
         <Link
@@ -142,56 +145,86 @@ export function Navbar() {
         >
           <Image
             src="/assets/valnex-logo.webp"
-            alt="Valnex Industries"
+            alt={SITE_NAME}
             width={128}
             height={128}
             priority
-            className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9 md:h-10 md:w-10 transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
+            className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12 md:h-[52px] md:w-[52px] transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
           />
-          Valnex Industries
+          <span className="flex flex-col items-center text-center leading-none">
+            <span className="pl-[0.14em] sm:pl-[0.2em]">Valnex Industries</span>
+            <span className="mt-1 pl-[0.18em] text-[7.5px] font-bold tracking-[0.18em] opacity-80 sm:pl-[0.22em] sm:text-[9px] sm:tracking-[0.22em]">
+              Private Limited
+            </span>
+            <span className="mt-1 pl-[0.06em] text-[6.5px] font-bold tracking-[0.06em] text-[#f97316] sm:pl-[0.08em] sm:text-[7.5px] sm:tracking-[0.08em]">
+              Quality &middot; Excellence &middot; Commitment
+            </span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex h-full">
-          {NAV_ITEMS.map((link) => (
-            <div
-              key={link.label}
-              className="h-full flex items-center"
-              onMouseEnter={() => {
-                if (!canHover) return;
-                setActiveDropdown(link.children ? link.label : null);
-              }}
-            >
-              <Link
-                href={link.href}
-                onClick={(e) =>
-                  navigate(e, link.href, () => setActiveDropdown(null))
-                }
-                className={cn(
-                  "group flex items-center gap-1 whitespace-nowrap px-3 py-6 text-xs font-bold tracking-wide transition-colors",
-                  tone,
-                  isLightMode
-                    ? "text-[color:var(--brand-ink)]/70 hover:text-[#f97316]"
-                    : "text-white/80 hover:text-white"
-                )}
+          {NAV_ITEMS.map((link) => {
+            const linkClass = cn(
+              "group flex items-center gap-1.5 whitespace-nowrap px-3.5 py-7 text-[13.5px] 2xl:text-sm font-bold tracking-wide transition-colors",
+              tone,
+              isLightMode
+                ? "text-[color:var(--brand-ink)]/70 hover:text-[#f97316]"
+                : "text-white/85 hover:text-white",
+            );
+
+            return (
+              <div
+                key={link.label}
+                className="h-full flex items-center"
+                onMouseEnter={() => {
+                  if (!canHover) return;
+                  setActiveDropdown(link.children ? link.label : null);
+                }}
               >
-                {link.label}
-                {link.children && (
-                  <ChevronDown
-                    size={12}
-                    strokeWidth={2.2}
-                    className="opacity-60 transition-transform group-hover:translate-y-0.5"
-                  />
+                {link.download ? (
+                  <a
+                    href={link.href}
+                    download={link.download}
+                    aria-label={link.label}
+                    title={link.label}
+                    onClick={() => setActiveDropdown(null)}
+                    className={linkClass}
+                  >
+                    {link.shortLabel ?? link.label}
+                    <Download
+                      size={14}
+                      strokeWidth={2.2}
+                      className="opacity-70 transition-transform group-hover:translate-y-0.5"
+                    />
+                  </a>
+                ) : (
+                  <Link
+                    href={link.href}
+                    onClick={(e) =>
+                      navigate(e, link.href, () => setActiveDropdown(null))
+                    }
+                    className={linkClass}
+                  >
+                    {link.shortLabel ?? link.label}
+                    {link.children && (
+                      <ChevronDown
+                        size={14}
+                        strokeWidth={2.2}
+                        className="opacity-65 transition-transform group-hover:translate-y-0.5"
+                      />
+                    )}
+                  </Link>
                 )}
-              </Link>
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden items-center gap-2.5 xl:flex">
           <Link
             href="/inquiry"
             className={cn(
-              "group flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors",
+              "group flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-[13.5px] 2xl:text-sm font-semibold transition-colors",
               tone,
               isLightMode
                 ? "border-[color:var(--brand-ink)]/20 text-[color:var(--brand-ink)] hover:bg-black/5"
@@ -200,8 +233,8 @@ export function Navbar() {
           >
             Inquiry
             <ArrowRight
-              size={12}
-              strokeWidth={2.5}
+              size={14}
+              strokeWidth={2.4}
               className="transition-transform duration-300 group-hover:translate-x-0.5"
             />
           </Link>
@@ -212,7 +245,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "group flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-[transform,background-color,color] hover:-translate-y-0.5",
+              "group flex items-center gap-2.5 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] 2xl:text-sm font-bold transition-[transform,background-color,color] hover:-translate-y-0.5",
               tone,
               /* Inverted in light mode: the bar turns white behind a mega
                  menu, so a white pill would vanish into it. */
@@ -224,13 +257,13 @@ export function Navbar() {
             WhatsApp inquiry
             <span
               className={cn(
-                "flex h-4 w-4 items-center justify-center rounded-full transition-colors",
+                "flex h-5 w-5 items-center justify-center rounded-full transition-colors",
                 tone,
                 isLightMode ? "bg-white" : "bg-[#25D366]"
               )}
             >
               <WhatsAppIcon
-                size={10}
+                size={11}
                 className={isLightMode ? "text-[#25D366]" : "text-white"}
               />
             </span>

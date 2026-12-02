@@ -7,6 +7,7 @@ import "./globals.css";
 import { Analytics as PortalAnalytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Preloader } from "@/components/Preloader";
+import { RouteTransition } from "@/components/RouteTransition";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, webSiteSchema } from "@/lib/schema";
 import {
@@ -134,15 +135,19 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="preload" as="image" href="/assets/valnex-logo.webp" type="image/webp" />
         <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://ik.imagekit.io" />
       </head>
-      <body className="min-h-full flex flex-col">
+      {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) may inject
+          data-* attributes onto <body> before React hydrates. */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {/* Site-wide identity, carried on every route so any page can be the
             one a crawler or answer engine lands on first. */}
         <JsonLd data={organizationSchema()} />
         <JsonLd data={webSiteSchema()} />
         <Preloader />
+        <RouteTransition />
         <SmoothScroll>{children}</SmoothScroll>
         {/* Both inject nothing in dev and no-op off Vercel, so they are safe to
             leave mounted everywhere. Speed Insights reports field Core Web

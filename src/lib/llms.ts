@@ -1,7 +1,13 @@
 import { inquiryHref, productHref, type Product } from "@/lib/products";
 import { getModelTables, type ModelTable } from "@/lib/product-models";
 import { PROCESSES, SECTORS } from "@/lib/industries";
-import { CONTACT, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+import {
+  CATALOG_PDF,
+  CONTACT,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  siteUrl,
+} from "@/lib/site";
 
 /**
  * The text behind /llms.txt and /llms-full.txt (the llmstxt.org convention).
@@ -83,7 +89,11 @@ export function llmsIndex(products: Product[]): string {
     `- [Home](${siteUrl("/")}): Company overview and full product range.`,
     `- [About](${siteUrl("/about")}): Company background, plant location in Ahmedabad, manufacturing standards and team.`,
     `- [Inquiry](${siteUrl("/inquiry")}): Technical inquiry form. Accepts a drawing link, duty cycle, target volume and timeline.`,
+    `- [Download Portfolio (PDF)](${siteUrl(CATALOG_PDF.href)}): Full equipment showcase and catalog PDF.`,
     `- [Full catalogue as text](${siteUrl("/llms-full.txt")}): Every product's description, specifications and applications in one file.`,
+    `- [Privacy Policy](${siteUrl("/privacy-policy")}): Data handling, cookieless analytics, and privacy disclosures.`,
+    `- [Terms of Use](${siteUrl("/terms-of-use")}): Website terms and specification disclaimers.`,
+    `- [Sitemap](${siteUrl("/sitemap")}): HTML directory of all pages and resources.`,
     "",
     "## Contact",
     "",
@@ -92,7 +102,7 @@ export function llmsIndex(products: Product[]): string {
     "## Notes",
     "",
     `- Product pages are static HTML at /products/<slug>; the slugs are: ${products.map((p) => p.slug).join(", ")}.`,
-    "- An inquiry can be pre-filled for a specific product with /inquiry?product=<slug>, using the same slugs.",
+    "- An inquiry can be pre-filled for a specific product with /inquiry#product=<slug> (or /inquiry?product=<slug>), using the same slugs.",
     "- Every page carries schema.org JSON-LD (Organization, WebSite, Product, BreadcrumbList).",
     ...specCoverageLines(products),
     "",

@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import {
   Thermometer,
@@ -289,12 +296,6 @@ interface OrbitGeometry {
   ry: number;
 }
 
-interface ProductTransition {
-  from: number;
-  to: number;
-  direction: 1 | -1;
-}
-
 interface Point {
   x: number;
   y: number;
@@ -330,9 +331,24 @@ const ORBIT_COS = Math.cos(ORBIT_TILT_RAD);
 const ORBIT_SIN = Math.sin(ORBIT_TILT_RAD);
 const SHOWCASE_HOLD_SECONDS = 4.4;
 const SWAP_DURATION_SECONDS = 1.15;
-const SWAP_MOTION_DELAY_SECONDS = 0.04;
 const ORBIT_REVOLUTION_SECONDS = 58;
 const ORBIT_LENGTH_STEPS = 360;
+const CENTER_IMAGE_SIZES =
+  "(max-width: 640px) 150px, (max-width: 1280px) 240px, 310px";
+const ORBIT_POD_SIZE_CLASSES =
+  "h-[140px] w-[140px] xs:h-[155px] xs:w-[155px] sm:h-[190px] sm:w-[190px] md:h-[230px] md:w-[230px] lg:h-[240px] lg:w-[240px] xl:h-[290px] xl:w-[290px] 2xl:h-[340px] 2xl:w-[340px]";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function setPodProduct(pod: HTMLElement | null, activeProdIndex: number) {
+  if (!pod) return;
+  const layers = pod.querySelectorAll<HTMLElement>("[data-pod-index]");
+  layers.forEach((layer) => {
+    layer.style.opacity =
+      Number(layer.dataset.podIndex) === activeProdIndex ? "1" : "0";
+  });
+}
 
 function buildOrbitLengthLookup(rx: number, ry: number): OrbitLengthLookup {
   const cumulative = new Float64Array(ORBIT_LENGTH_STEPS + 1);
@@ -468,7 +484,6 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
   }, [products]);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [transition, setTransition] = useState<ProductTransition | null>(null);
   const [isInView, setIsInView] = useState(false);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -489,12 +504,21 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
   const outgoingPodRef = useRef<HTMLDivElement>(null);
   const orbitAngleRef = useRef({ angle: 0 });
   const orbitTweenRef = useRef<gsap.core.Tween | null>(null);
+  const swapTimelineRef = useRef<gsap.core.Timeline | null>(null);
+  const progressTweenRef = useRef<gsap.core.Tween | null>(null);
+  const copyTweenRef = useRef<gsap.core.Tween | null>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const geometryRef = useRef(geometry);
   const orbitLengthRef = useRef(buildOrbitLengthLookup(geometry.rx, geometry.ry));
   const slotByProductRef = useRef(items.map((_, index) => (index === 0 ? 0 : index - 1)));
   const activeIndexRef = useRef(0);
+  const committedActiveIndexRef = useRef(0);
+  const transitionTargetRef = useRef<number | null>(null);
+  const queuedTargetRef = useRef<number | null>(null);
+  const pendingHandoffRef = useRef<{ from: number; to: number } | null>(null);
   const isTransitioningRef = useRef(false);
+  const isInViewRef = useRef(false);
+  const isFocusWithinRef = useRef(false);
   const reduceMotionRef = useRef(false);
   const hasAnimatedCopyRef = useRef(false);
 
@@ -537,7 +561,9 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
       if (section) {
         const sectionRect = section.getBoundingClientRect();
         const stageRect = stage.getBoundingClientRect();
-        stage.style.setProperty("--product-grid-x", `${sectionRect.left - stageRect.left}px`);
+        const cell = window.innerWidth < 640 ? 48 : 96;
+        const gridX = sectionRect.left + sectionRect.width / 2 - stageRect.left - cell / 2;
+        stage.style.setProperty("--product-grid-x", `${gridX}px`);
         stage.style.setProperty("--product-grid-y", `${sectionRect.top - stageRect.top}px`);
       }
 
@@ -620,6 +646,7 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
         setIsInView(entry.isIntersecting);
       },
       { threshold: 0.12 }
@@ -658,41 +685,101 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
     else orbit.pause();
   }, [isInView, reduceMotion]);
 
+  const requestTransitionRef = useRef<(index: number) => void>(() => {});
+
+  const startProgressTimer = useCallback(() => {
+    const progress = progressRef.current;
+    progressTweenRef.current?.kill();
+    progressTweenRef.current = null;
+    if (!progress) return;
+
+    gsap.set(progress, { scaleX: 0, transformOrigin: "left center" });
+    if (
+      !isInViewRef.current ||
+      isFocusWithinRef.current ||
+      isTransitioningRef.current ||
+      reduceMotionRef.current
+    ) {
+      return;
+    }
+
+    progressTweenRef.current = gsap.to(progress, {
+      duration: SHOWCASE_HOLD_SECONDS,
+      ease: "none",
+      scaleX: 1,
+      onComplete: () => requestTransitionRef.current(activeIndexRef.current + 1),
+    });
+  }, []);
+
+  const completeVisualHandoff = useCallback(
+    (from: number, to: number, restoreCopy: boolean) => {
+      gsap.set(centerRef.current, { autoAlpha: 1 });
+      gsap.set([nodeRefs.current[from], nodeRefs.current[to]], {
+        clearProps: "opacity,visibility",
+      });
+      gsap.set([incomingPodRef.current, outgoingPodRef.current], {
+        autoAlpha: 0,
+      });
+      if (restoreCopy && copyRef.current) {
+        copyTweenRef.current?.kill();
+        copyTweenRef.current = gsap.to(copyRef.current, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          pointerEvents: "auto",
+          overwrite: "auto",
+        });
+      }
+      startProgressTimer();
+
+      const queued = queuedTargetRef.current;
+      if (queued !== null) {
+        queuedTargetRef.current = null;
+        if (queued !== activeIndexRef.current) {
+          requestAnimationFrame(() => requestTransitionRef.current(queued));
+        }
+      }
+    },
+    [startProgressTimer],
+  );
+
   const requestTransition = useCallback(
     (index: number) => {
-      if (items.length === 0 || isTransitioningRef.current) return;
+      if (items.length === 0) return;
       const targetIndex = (index + items.length) % items.length;
       const currentIndex = activeIndexRef.current;
+
+      if (isTransitioningRef.current) {
+        if (targetIndex === transitionTargetRef.current) {
+          queuedTargetRef.current = null;
+          return;
+        }
+        queuedTargetRef.current = targetIndex;
+        swapTimelineRef.current?.timeScale(2.2);
+        return;
+      }
+
       if (targetIndex === currentIndex) return;
 
       if (reduceMotionRef.current) {
         const slots = slotByProductRef.current;
-        [slots[currentIndex], slots[targetIndex]] = [slots[targetIndex], slots[currentIndex]];
+        [slots[currentIndex], slots[targetIndex]] = [
+          slots[targetIndex],
+          slots[currentIndex],
+        ];
         activeIndexRef.current = targetIndex;
         setActiveIndex(targetIndex);
-        requestAnimationFrame(() => updateNodePositions(orbitAngleRef.current.angle));
+        requestAnimationFrame(() =>
+          updateNodePositions(orbitAngleRef.current.angle),
+        );
         return;
       }
-
-      const clockwiseDistance = (targetIndex - currentIndex + items.length) % items.length;
-      isTransitioningRef.current = true;
-      setTransition({
-        from: currentIndex,
-        to: targetIndex,
-        direction: clockwiseDistance <= items.length / 2 ? 1 : -1,
-      });
-    },
-    [items.length, updateNodePositions]
-  );
-
-  useGSAP(
-    () => {
-      if (!transition) return;
 
       const stage = stageRef.current;
       const center = centerRef.current;
       const copy = copyRef.current;
-      const source = nodeRefs.current[transition.to];
+      const source = nodeRefs.current[targetIndex];
       const incomingPod = incomingPodRef.current;
       const outgoingPod = outgoingPodRef.current;
 
@@ -704,11 +791,22 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
         !incomingPod ||
         !outgoingPod
       ) {
-        activeIndexRef.current = transition.to;
-        setActiveIndex(transition.to);
-        setTransition(null);
-        isTransitioningRef.current = false;
+        activeIndexRef.current = targetIndex;
+        setActiveIndex(targetIndex);
         return;
+      }
+
+      const clockwiseDistance =
+        (targetIndex - currentIndex + items.length) % items.length;
+      const direction: 1 | -1 =
+        clockwiseDistance <= items.length / 2 ? 1 : -1;
+
+      isTransitioningRef.current = true;
+      transitionTargetRef.current = targetIndex;
+      progressTweenRef.current?.kill();
+      progressTweenRef.current = null;
+      if (progressRef.current) {
+        gsap.set(progressRef.current, { scaleX: 0 });
       }
 
       const stageRect = stage.getBoundingClientRect();
@@ -725,22 +823,20 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
       const podRadius = centerRect.width / 2;
       const satelliteScale = sourceRect.width / centerRect.width;
       const visibleSlots = Math.max(items.length - 1, 1);
-      const targetSlot = slotByProductRef.current[transition.to] ?? 0;
+      const targetSlot = slotByProductRef.current[targetIndex] ?? 0;
       const startingAngle = orbitAngleRef.current.angle;
       const arrivalAngle =
         startingAngle +
-        ((SWAP_DURATION_SECONDS + SWAP_MOTION_DELAY_SECONDS) /
-          ORBIT_REVOLUTION_SECONDS) *
-          360;
+        (SWAP_DURATION_SECONDS / ORBIT_REVOLUTION_SECONDS) * 360;
       const startingPlacement = orbitPlacementAtProgress(
         startingAngle / 360 + targetSlot / visibleSlots,
         geometryRef.current,
-        orbitLengthRef.current
+        orbitLengthRef.current,
       );
       const arrivalPlacement = orbitPlacementAtProgress(
         arrivalAngle / 360 + targetSlot / visibleSlots,
         geometryRef.current,
-        orbitLengthRef.current
+        orbitLengthRef.current,
       );
       const targetEndPoint = {
         x: centerPoint.x + arrivalPlacement.x,
@@ -752,15 +848,19 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
       const incomingRoute = makeCubicRoute(
         sourcePoint,
         centerPoint,
-        (side * transition.direction) as 1 | -1,
-        { start: startingPlacement.tangent }
+        (side * direction) as 1 | -1,
+        { start: startingPlacement.tangent },
       );
       const outgoingRoute = makeCubicRoute(
         centerPoint,
         targetEndPoint,
-        (-side * transition.direction) as 1 | -1,
-        { end: arrivalPlacement.tangent }
+        (-side * direction) as 1 | -1,
+        { end: arrivalPlacement.tangent },
       );
+
+      setPodProduct(incomingPod, targetIndex);
+      setPodProduct(outgoingPod, currentIndex);
+
       gsap.set(incomingPod, {
         autoAlpha: 1,
         scale: satelliteScale,
@@ -776,26 +876,45 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
         y: centerPoint.y - podRadius,
       });
       gsap.set([source, center], { autoAlpha: 0 });
+      copyTweenRef.current?.kill();
+      copyTweenRef.current = null;
+      gsap.killTweensOf(copy);
       gsap.set(copy, { pointerEvents: "none" });
 
+      swapTimelineRef.current?.kill();
       const timeline = gsap.timeline({
         defaults: { ease: "power3.inOut" },
         onComplete: () => {
+          swapTimelineRef.current = null;
           const slots = slotByProductRef.current;
-          [slots[transition.from], slots[transition.to]] = [
-            slots[transition.to],
-            slots[transition.from],
+          [slots[currentIndex], slots[targetIndex]] = [
+            slots[targetIndex],
+            slots[currentIndex],
           ];
           updateNodePositions(orbitAngleRef.current.angle);
-          activeIndexRef.current = transition.to;
-          setActiveIndex(transition.to);
-          setTransition(null);
+          activeIndexRef.current = targetIndex;
+          transitionTargetRef.current = null;
           isTransitioningRef.current = false;
+
+          if (committedActiveIndexRef.current === targetIndex) {
+            completeVisualHandoff(currentIndex, targetIndex, true);
+          } else {
+            pendingHandoffRef.current = {
+              from: currentIndex,
+              to: targetIndex,
+            };
+            setActiveIndex(targetIndex);
+          }
         },
       });
+      swapTimelineRef.current = timeline;
 
       timeline
-        .to(copy, { autoAlpha: 0, duration: 0.2, y: -8, ease: "power2.in" }, 0.9)
+        .to(
+          copy,
+          { autoAlpha: 0, duration: 0.28, y: -6, ease: "power2.inOut" },
+          0.72,
+        )
         .to(
           incomingPod,
           {
@@ -804,7 +923,7 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
             motionPath: { path: routePath(incomingRoute, podRadius) },
             scale: 1,
           },
-          SWAP_MOTION_DELAY_SECONDS
+          0,
         )
         .to(
           outgoingPod,
@@ -814,71 +933,75 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
             motionPath: { path: routePath(outgoingRoute, podRadius) },
             scale: endingSatelliteScale,
           },
-          SWAP_MOTION_DELAY_SECONDS
+          0,
         );
-
-      return () => timeline.kill();
     },
-    {
-      dependencies: [transition],
-      scope: stageRef,
-      revertOnUpdate: true,
-    }
+    [completeVisualHandoff, items.length, updateNodePositions],
   );
 
-  useGSAP(
-    () => {
-      if (!copyRef.current) return;
-      if (!hasAnimatedCopyRef.current) {
-        hasAnimatedCopyRef.current = true;
-        return;
-      }
-      if (reduceMotion) return;
+  useEffect(() => {
+    requestTransitionRef.current = requestTransition;
+  }, [requestTransition]);
 
-      const targets = copyRef.current.querySelectorAll<HTMLElement>("[data-product-copy]");
-      gsap.set(copyRef.current, { autoAlpha: 1, y: 0, pointerEvents: "auto" });
-      gsap.fromTo(
-        targets,
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          duration: 0.48,
-          ease: "power3.out",
-          stagger: 0.055,
-          y: 0,
-        }
-      );
-    },
-    {
-      dependencies: [activeIndex, reduceMotion],
-      scope: copyRef,
-      revertOnUpdate: true,
+  useEffect(() => {
+    return () => {
+      swapTimelineRef.current?.kill();
+      progressTweenRef.current?.kill();
+      copyTweenRef.current?.kill();
+    };
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    committedActiveIndexRef.current = activeIndex;
+    const pending = pendingHandoffRef.current;
+    if (pending && pending.to === activeIndex && !isTransitioningRef.current) {
+      pendingHandoffRef.current = null;
+      completeVisualHandoff(pending.from, pending.to, false);
     }
-  );
+  }, [activeIndex, completeVisualHandoff]);
 
-  useGSAP(
-    () => {
-      const progress = progressRef.current;
-      if (!progress) return;
+  /* Animate product copy synchronously before paint on activeIndex switches
+     (without GSAP revertOnUpdate stripping styles mid-transition) so the column
+     never flashes or jitters between items. */
+  useIsomorphicLayoutEffect(() => {
+    const copy = copyRef.current;
+    if (!copy) return;
 
-      gsap.set(progress, { scaleX: 0, transformOrigin: "left center" });
-      if (!isInView || isFocusWithin || transition || reduceMotion) return;
-
-      const timer = gsap.to(progress, {
-        duration: SHOWCASE_HOLD_SECONDS,
-        ease: "none",
-        scaleX: 1,
-        onComplete: () => requestTransition(activeIndexRef.current + 1),
-      });
-
-      return () => timer.kill();
-    },
-    {
-      dependencies: [activeIndex, isFocusWithin, isInView, reduceMotion, transition],
-      scope: sectionRef,
-      revertOnUpdate: true,
+    if (!hasAnimatedCopyRef.current) {
+      hasAnimatedCopyRef.current = true;
+      return;
     }
-  );
+
+    const targets = copy.querySelectorAll<HTMLElement>("[data-product-copy]");
+    copyTweenRef.current?.kill();
+    copyTweenRef.current = null;
+    gsap.killTweensOf([copy, targets]);
+
+    if (reduceMotion) {
+      gsap.set(targets, { clearProps: "opacity,visibility,transform" });
+      gsap.set(copy, { autoAlpha: 1, y: 0, pointerEvents: "auto" });
+      return;
+    }
+
+    gsap.set(targets, { autoAlpha: 0, y: 8 });
+    gsap.set(copy, { autoAlpha: 1, y: 0, pointerEvents: "auto" });
+    copyTweenRef.current = gsap.to(targets, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.42,
+      ease: "power2.out",
+      stagger: 0.032,
+      overwrite: "auto",
+    });
+  }, [activeIndex, reduceMotion]);
+
+  useEffect(() => {
+    startProgressTimer();
+    return () => {
+      progressTweenRef.current?.kill();
+      progressTweenRef.current = null;
+    };
+  }, [activeIndex, isFocusWithin, isInView, reduceMotion, startProgressTimer]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight") {
@@ -891,8 +1014,19 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
     }
   };
 
+  const handleFocusCapture = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (
+      event.target instanceof HTMLElement &&
+      event.target.matches(":focus-visible")
+    ) {
+      isFocusWithinRef.current = true;
+      setIsFocusWithin(true);
+    }
+  };
+
   const handleBlurCapture = (event: React.FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      isFocusWithinRef.current = false;
       setIsFocusWithin(false);
     }
   };
@@ -925,20 +1059,20 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
               </div>
 
               <div ref={copyRef} aria-live="polite" aria-atomic="true">
-                <div className="relative mt-2 min-h-[38px] xs:min-h-[44px] sm:min-h-[54px] lg:mt-3 lg:min-h-[58px] xl:mt-4 xl:min-h-[72px]">
+                <div className="relative mt-2 flex min-h-[3.8rem] items-start xs:min-h-[4.2rem] sm:min-h-[4.8rem] lg:mt-3 lg:min-h-[4.6rem] xl:mt-4 xl:min-h-[5.4rem] 2xl:min-h-[6.2rem]">
                   <h2
                     id="product-showcase-title"
                     data-product-copy
-                    className="font-orbitron max-w-[15ch] text-[1.65rem] xs:text-[1.85rem] sm:text-[2.2rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[2.8rem] font-black leading-[1.06] tracking-[-0.035em] text-[#02102e]"
+                    className="font-orbitron max-w-[18ch] text-[1.65rem] xs:text-[1.85rem] sm:text-[2.2rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[2.8rem] font-black leading-[1.06] tracking-[-0.035em] text-[#02102e]"
                   >
                     {activeProduct.title}
                   </h2>
                 </div>
 
-                <div className="relative mt-1 min-h-[32px] sm:min-h-[38px] lg:mt-2 lg:min-h-[42px] xl:min-h-[48px]">
+                <div className="relative mt-1 flex min-h-[2.6rem] items-start sm:min-h-[2.8rem] lg:mt-2 lg:min-h-[2.8rem] xl:min-h-[3.1rem]">
                   <p
                     data-product-copy
-                    className="max-w-[58ch] text-[11.5px] xs:text-xs sm:text-sm font-normal leading-relaxed text-slate-600 line-clamp-2 sm:line-clamp-none lg:text-[13px] xl:text-[14.5px]"
+                    className="max-w-[58ch] text-[11.5px] xs:text-xs sm:text-sm font-normal leading-relaxed text-slate-600 line-clamp-2 lg:text-[13px] xl:text-[14.5px]"
                   >
                     {activeProduct.subtitle}
                   </p>
@@ -951,13 +1085,13 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                 </div>
 
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:mt-3 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-1 lg:mt-2.5 lg:gap-2 xl:mt-3.5 xl:gap-2.5">
-                  {activeProduct.specs.map((spec) => {
+                  {activeProduct.specs.map((spec, idx) => {
                     const Icon = spec.icon;
                     return (
                       <div
-                        key={spec.label}
+                        key={idx}
                         data-product-copy
-                        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/75 bg-white/95 px-3 py-2 shadow-[0_2px_8px_rgba(2,16,46,0.05)] backdrop-blur-sm transition-all duration-300 hover:border-slate-300 hover:bg-white hover:shadow-md sm:px-3.5 sm:py-2.5 lg:grid lg:grid-cols-[38px_1fr] lg:p-2 xl:p-2.5 xl:grid-cols-[42px_1fr] 2xl:p-3 xl:min-h-[58px] 2xl:min-h-[64px]"
+                        className="group relative flex min-h-[56px] items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/75 bg-white px-3 py-2 shadow-[0_2px_8px_rgba(2,16,46,0.05)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-slate-300 hover:bg-white hover:shadow-md sm:min-h-[60px] sm:px-3.5 sm:py-2.5 lg:grid lg:min-h-[58px] lg:grid-cols-[38px_1fr] lg:p-2 xl:min-h-[62px] xl:grid-cols-[42px_1fr] xl:p-2.5 2xl:min-h-[64px] 2xl:p-3"
                       >
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-[#f8fafc] text-[#233557] shadow-sm transition-colors duration-300 group-hover:border-orange-200 group-hover:text-[#f97316] sm:h-10 sm:w-10 lg:h-9 lg:w-9 xl:h-10 xl:w-10 xl:rounded-[0.7rem] xl:border-slate-200">
                           <Icon size={18} strokeWidth={2.1} className="sm:h-[19px] sm:w-[19px]" />
@@ -1013,7 +1147,7 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
             tabIndex={0}
             aria-label="Interactive clockwise product orbit. Use left and right arrow keys to change the showcased product."
             onKeyDown={handleKeyDown}
-            onFocusCapture={() => setIsFocusWithin(true)}
+            onFocusCapture={handleFocusCapture}
             onBlurCapture={handleBlurCapture}
             className="relative isolate flex h-[350px] xs:h-[380px] sm:h-[440px] md:h-[480px] lg:col-span-7 lg:h-[min(500px,60vh)] xl:h-[min(580px,68vh)] 2xl:h-[660px] w-full select-none items-center justify-center overflow-hidden rounded-[1.75rem] sm:rounded-3xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.98)_0%,rgba(246,248,252,0.94)_46%,rgba(238,243,250,0.9)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-4"
           >
@@ -1059,17 +1193,31 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
             <div
               ref={centerRef}
               data-orbit-center
-              className="relative z-30 flex h-[140px] w-[140px] xs:h-[155px] xs:w-[155px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_5px_rgba(255,255,255,0.72)] sm:h-[190px] sm:w-[190px] sm:shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_6px_rgba(255,255,255,0.72)] md:h-[230px] md:w-[230px] lg:h-[240px] lg:w-[240px] xl:h-[290px] xl:w-[290px] 2xl:h-[340px] 2xl:w-[340px]"
+              className={cn(
+                "relative z-30 flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_5px_rgba(255,255,255,0.72)] sm:shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_6px_rgba(255,255,255,0.72)]",
+                ORBIT_POD_SIZE_CLASSES,
+              )}
             >
               <div className="relative h-full w-full">
-                <CdnImage
-                  src={activeProduct.image}
-                  alt={`${activeProduct.title} product view`}
-                  fill
-                  sizes="(max-width: 640px) 150px, (max-width: 1280px) 240px, 310px"
-                  priority
-                  className="object-cover"
-                />
+                {items.map((prod, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <CdnImage
+                      key={prod.slug}
+                      src={prod.image}
+                      alt={isActive ? `${prod.title} product view` : ""}
+                      aria-hidden={!isActive}
+                      fill
+                      sizes={CENTER_IMAGE_SIZES}
+                      priority={idx === 0}
+                      loading={idx === 0 ? undefined : "eager"}
+                      className={cn(
+                        "object-cover",
+                        isActive ? "opacity-100" : "pointer-events-none opacity-0",
+                      )}
+                    />
+                  );
+                })}
               </div>
             </div>
 
@@ -1093,7 +1241,7 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                     aria-pressed={isSelected}
                     tabIndex={isSelected ? -1 : 0}
                     className={cn(
-                      "group pointer-events-auto absolute left-1/2 top-1/2 flex h-10 w-10 xs:h-11 xs:w-11 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent p-0 shadow-[0_6px_18px_-5px_rgba(2,16,46,0.42)] transition-[box-shadow,opacity] duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2 sm:h-12 sm:w-12 lg:h-11 lg:w-11 xl:h-13 xl:w-13 2xl:h-15 2xl:w-15",
+                      "group pointer-events-auto absolute left-1/2 top-1/2 flex h-10 w-10 xs:h-11 xs:w-11 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent p-0 shadow-[0_6px_18px_-5px_rgba(2,16,46,0.42)] transition-shadow duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2 sm:h-12 sm:w-12 lg:h-11 lg:w-11 xl:h-13 xl:w-13 2xl:h-15 2xl:w-15",
                       isSelected
                         ? "pointer-events-none opacity-0"
                         : "opacity-100 hover:shadow-[0_0_0_2px_rgba(249,115,22,0.72),0_10px_24px_-7px_rgba(2,16,46,0.45)]"
@@ -1104,6 +1252,7 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                         src={prod.image}
                         alt={prod.title}
                         fill
+                        loading="eager"
                         sizes="80px"
                         className="object-cover drop-shadow-[0_2px_4px_rgba(2,16,46,0.1)]"
                       />
@@ -1113,38 +1262,52 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
               })}
             </div>
 
-            {transition ? (
-              <div className="pointer-events-none absolute inset-0 z-50" aria-hidden="true">
-                <div
-                  ref={outgoingPodRef}
-                  className="invisible absolute left-0 top-0 flex h-[140px] w-[140px] xs:h-[155px] xs:w-[155px] items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white opacity-0 shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_5px_rgba(255,255,255,0.72)] will-change-transform sm:h-[190px] sm:w-[190px] sm:shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_6px_rgba(255,255,255,0.72)] md:h-[230px] md:w-[230px] lg:h-[240px] lg:w-[240px] xl:h-[290px] xl:w-[290px] 2xl:h-[340px] 2xl:w-[340px]"
-                >
-                  <div className="relative h-full w-full">
+            <div className="pointer-events-none absolute inset-0 z-50" aria-hidden="true">
+              <div
+                ref={outgoingPodRef}
+                className={cn(
+                  "invisible absolute left-0 top-0 flex items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white opacity-0 shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_5px_rgba(255,255,255,0.72)] will-change-transform sm:shadow-[0_26px_70px_-22px_rgba(2,16,46,0.3),0_0_0_6px_rgba(255,255,255,0.72)]",
+                  ORBIT_POD_SIZE_CLASSES,
+                )}
+              >
+                <div className="relative h-full w-full">
+                  {items.map((prod, idx) => (
                     <CdnImage
-                      src={items[transition.from].image}
+                      key={prod.slug}
+                      data-pod-index={idx}
+                      src={prod.image}
                       alt=""
                       fill
-                      sizes="(max-width: 640px) 150px, (max-width: 1280px) 240px, 310px"
-                      className="object-cover"
+                      loading="eager"
+                      sizes={CENTER_IMAGE_SIZES}
+                      className="object-cover opacity-0"
                     />
-                  </div>
-                </div>
-                <div
-                  ref={incomingPodRef}
-                  className="invisible absolute left-0 top-0 flex h-[140px] w-[140px] xs:h-[155px] xs:w-[155px] items-center justify-center overflow-hidden rounded-full border border-[#f97316] bg-white opacity-0 shadow-[0_26px_70px_-22px_rgba(249,115,22,0.38),0_0_0_5px_rgba(249,115,22,0.12)] will-change-transform sm:h-[190px] sm:w-[190px] md:h-[230px] md:w-[230px] lg:h-[240px] lg:w-[240px] xl:h-[290px] xl:w-[290px] 2xl:h-[340px] 2xl:w-[340px]"
-                >
-                  <div className="relative h-full w-full">
-                    <CdnImage
-                      src={items[transition.to].image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 150px, (max-width: 1280px) 240px, 310px"
-                      className="object-cover"
-                    />
-                  </div>
+                  ))}
                 </div>
               </div>
-            ) : null}
+              <div
+                ref={incomingPodRef}
+                className={cn(
+                  "invisible absolute left-0 top-0 flex items-center justify-center overflow-hidden rounded-full border border-[#f97316] bg-white opacity-0 shadow-[0_26px_70px_-22px_rgba(249,115,22,0.38),0_0_0_5px_rgba(249,115,22,0.12)] will-change-transform",
+                  ORBIT_POD_SIZE_CLASSES,
+                )}
+              >
+                <div className="relative h-full w-full">
+                  {items.map((prod, idx) => (
+                    <CdnImage
+                      key={prod.slug}
+                      data-pod-index={idx}
+                      src={prod.image}
+                      alt=""
+                      fill
+                      loading="eager"
+                      sizes={CENTER_IMAGE_SIZES}
+                      className="object-cover opacity-0"
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
 
             <div className="absolute bottom-3 right-3 z-40 flex items-center gap-2 sm:bottom-4 sm:right-4 sm:gap-2.5 xl:bottom-6 xl:right-6">
               <button

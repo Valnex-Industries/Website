@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Marquee } from "@/components/Marquee";
-import { SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /** Headline that scrolls behind (and inside) the video window. */
@@ -213,7 +213,7 @@ export function HeroScroll() {
             as it opens, which is the whole point of it being the layer above. */}
         <div
           className={cn(
-            "pointer-events-none absolute left-[clamp(24px,4vw,64px)] top-[clamp(72px,10vh,150px)] md:top-[clamp(100px,15vh,200px)] z-[4]",
+            "pointer-events-none absolute left-[clamp(24px,4vw,64px)] top-[clamp(88px,11vh,150px)] md:top-[clamp(108px,15vh,200px)] z-[4]",
             cornerBox,
           )}
         >
@@ -308,7 +308,7 @@ export function HeroScroll() {
           style={{ opacity: payoffOpacity, y: payoffY }}
         >
           <span className="eyebrow font-orbitron text-white/60">
-            Valnex Industries
+            {SITE_NAME}
           </span>
           {/* h2, not h1: the descriptive line in the opening corner is the
               page's H1, because this one is invisible until the scroll ends. */}

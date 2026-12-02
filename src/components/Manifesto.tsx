@@ -30,13 +30,8 @@ export function Manifesto({
   return (
     <section
       id="company"
-      className="relative overflow-hidden bg-linear-to-b from-[#02102e] via-[#071c52] to-[#0a2472] py-20 md:py-28 lg:py-32"
+      className="relative py-20 md:py-28 lg:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.07]"
-      />
-
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
@@ -52,7 +47,7 @@ export function Manifesto({
                 2021 incorporation date, the second is a durability claim no
                 document supports. The voice is unchanged. */}
             <p className="text-base font-light leading-relaxed text-white/75 sm:text-lg md:text-xl">
-              Valnex Industries engineers the equipment a production line cannot
+              Valnex Industries Private Limited engineers the equipment a production line cannot
               afford to lose: the chillers that hold tolerance under thermal
               load, the volumetric feeders that cannot drift, and the flake
               cutters that have to keep cycling.

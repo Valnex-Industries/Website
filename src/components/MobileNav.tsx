@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CdnImage } from "@/components/CdnImage";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowRight, ChevronRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronRight, Download, Minus, Plus } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { NAV_ITEMS, UTILITY_LINKS, type NavItem } from "@/lib/nav";
 import { useHashNav } from "@/lib/use-hash-nav";
@@ -182,9 +182,9 @@ export function MobileNav({ open, onClose, triggerRef }: MobileNavProps) {
                 the wordmark and the close control, so repeating either here
                 would double them up. Height matches the header bar. */}
             {/* Must track the header bar's height at every breakpoint
-                (h-16 / lg:h-[65px]) or the first menu row slides
+                (h-[74px] / sm:h-[78px] / lg:h-[82px]) or the first menu row slides
                 under it. */}
-            <div aria-hidden="true" className="h-16 shrink-0 lg:h-[65px]" />
+            <div aria-hidden="true" className="h-[74px] shrink-0 sm:h-[78px] lg:h-[82px]" />
 
             {/* Scrollable body: long product lists must not trap the drawer */}
             <motion.div
@@ -197,6 +197,10 @@ export function MobileNav({ open, onClose, triggerRef }: MobileNavProps) {
               <DrawerAccordion
                 rowVariants={rowVariants}
                 onLink={handleLink}
+                onDownload={() => {
+                  onClose();
+                  releaseScroll();
+                }}
                 reduceMotion={Boolean(reduceMotion)}
               />
 
@@ -233,7 +237,7 @@ export function MobileNav({ open, onClose, triggerRef }: MobileNavProps) {
 
               <motion.div
                 variants={rowVariants}
-                className="mt-8 flex items-center justify-center gap-8"
+                className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
               >
                 {UTILITY_LINKS.map((link) => (
                   <Link
@@ -259,10 +263,12 @@ export function MobileNav({ open, onClose, triggerRef }: MobileNavProps) {
 function DrawerAccordion({
   rowVariants,
   onLink,
+  onDownload,
   reduceMotion,
 }: {
   rowVariants: Variants;
   onLink: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  onDownload: () => void;
   reduceMotion: boolean;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -280,6 +286,7 @@ function DrawerAccordion({
               )
             }
             onLink={onLink}
+            onDownload={onDownload}
             reduceMotion={reduceMotion}
           />
         </motion.div>
@@ -293,15 +300,36 @@ function DrawerRow({
   isOpen,
   onToggle,
   onLink,
+  onDownload,
   reduceMotion,
 }: {
   item: NavItem;
   isOpen: boolean;
   onToggle: () => void;
   onLink: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  onDownload: () => void;
   reduceMotion: boolean;
 }) {
   const panelId = `drawer-${item.label.replace(/\s+/g, "-").toLowerCase()}`;
+
+  if (item.download) {
+    return (
+      <a
+        href={item.href}
+        download={item.download}
+        onClick={onDownload}
+        className="flex min-h-[64px] items-center justify-between gap-4 border-b border-[color:var(--brand-ink)]/12 py-5 text-base font-bold tracking-wide text-[color:var(--brand-ink)] transition-colors hover:text-[#f97316]"
+      >
+        <span>{item.label}</span>
+        <span className="flex shrink-0 items-center gap-2 text-[color:var(--brand-ink)]/55">
+          <span className="rounded border border-[color:var(--brand-ink)]/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+            PDF
+          </span>
+          <Download size={18} strokeWidth={1.8} />
+        </span>
+      </a>
+    );
+  }
 
   if (!item.children) {
     return (

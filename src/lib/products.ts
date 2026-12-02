@@ -327,44 +327,44 @@ export const PRODUCT_SEO: Partial<
   Record<ProductSlug, { title: string; description: string }>
 > = {
   chillers: {
-    title: "Industrial Chiller Manufacturer, Ahmedabad (2–65.5 TR) | Valnex",
+    title: "Industrial Chiller Manufacturer, Ahmedabad (2–65.5 TR) | Valnex Industries Private Limited",
     description:
-      "Air-cooled (2–59 TR) and water-cooled (2.7–65.5 TR) industrial chillers, 28 models, for moulding and extrusion. Made by Valnex Industries, Ahmedabad.",
+      "Air-cooled (2–59 TR) and water-cooled (2.7–65.5 TR) industrial chillers, 28 models, for moulding and extrusion. Made by Valnex Industries Private Limited, Ahmedabad.",
   },
   "mould-temp": {
-    title: "Mould Temperature Controller, Oil & Water | Valnex Ahmedabad",
+    title: "Mould Temperature Controller, Oil & Water | Valnex Industries Private Limited",
     description:
-      "Oil (to 180 °C) and water (to 95 °C) mould temperature controllers, 3–18 kW heating, 9 models. Made by Valnex Industries in Ahmedabad, Gujarat.",
+      "Oil (to 180 °C) and water (to 95 °C) mould temperature controllers, 3–18 kW heating, 9 models. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
   },
   "hot-air-dryer": {
-    title: "Hot Air Hopper Dryer for Plastics, 60–800 L | Valnex Ahmedabad",
+    title: "Hot Air Hopper Dryer for Plastics, 60–800 L | Valnex Industries Private Limited",
     description:
-      "Hopper hot air dryers from 60 to 800 litres, 2.7–18 kW heaters, 8 models, for pre-drying resin before moulding or extrusion. Valnex Industries, Ahmedabad.",
+      "Hopper hot air dryers from 60 to 800 litres, 2.7–18 kW heaters, 8 models, for pre-drying resin before moulding or extrusion. Valnex Industries Private Limited, Ahmedabad.",
   },
   "flake-cutter": {
-    title: "Flake Cutter & Granulator, 100–1000 kg/h | Valnex Ahmedabad",
+    title: "Flake Cutter & Granulator, 100–1000 kg/h | Valnex Industries Private Limited",
     description:
-      "Flake cutter granulators for beside-the-press regrind and central granulation: 100–1000 kg/h, 4–57 kW, 10 models. Made by Valnex Industries, Ahmedabad.",
+      "Flake cutter granulators for beside-the-press regrind and central granulation: 100–1000 kg/h, 4–57 kW, 10 models. Made by Valnex Industries Private Limited, Ahmedabad.",
   },
   "laser-marking": {
-    title: "Fibre Laser Marking Machine, 30 W & 50 W | Valnex Ahmedabad",
+    title: "Fibre Laser Marking Machine, 30 W & 50 W | Valnex Industries Private Limited",
     description:
-      "30 W and 50 W pulsed fibre laser marking machines with on-the-fly marking for batch and traceability codes. Made by Valnex Industries, Ahmedabad.",
+      "30 W and 50 W pulsed fibre laser marking machines with on-the-fly marking for batch and traceability codes. Made by Valnex Industries Private Limited, Ahmedabad.",
   },
   "hopper-loader": {
-    title: "Vacuum Hopper Loader, 30–1200 kg/h | Valnex Ahmedabad",
+    title: "Vacuum Hopper Loader, 30–1200 kg/h | Valnex Industries Private Limited",
     description:
-      "Vacuum hopper loaders from 30 to 1200 kg/h, 6–85 L receivers, single and three phase, 6 models. Made by Valnex Industries in Ahmedabad, Gujarat.",
+      "Vacuum hopper loaders from 30 to 1200 kg/h, 6–85 L receivers, single and three phase, 6 models. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
   },
   "volumetric-feeder": {
-    title: "Volumetric Masterbatch Feeder, 0.004–73 kg/h | Valnex Ahmedabad",
+    title: "Volumetric Masterbatch Feeder, 0.004–73 kg/h | Valnex Industries Private Limited",
     description:
-      "Volumetric masterbatch dosing feeders in five screw sizes, 0.004 to 73 kg/h, with a 20 L hopper. Made by Valnex Industries in Ahmedabad, Gujarat.",
+      "Volumetric masterbatch dosing feeders in five screw sizes, 0.004 to 73 kg/h, with a 20 L hopper. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
   },
   dehumidifier: {
-    title: "Industrial Dehumidifier, 200–500 L/day | Valnex Ahmedabad",
+    title: "Industrial Dehumidifier, 200–500 L/day | Valnex Industries Private Limited",
     description:
-      "SS 304 industrial dehumidifiers extracting 200–500 litres a day at 30 °C and 80 % RH, covering up to 3000 sq ft. Made by Valnex Industries, Ahmedabad.",
+      "SS 304 industrial dehumidifiers extracting 200–500 litres a day at 30 °C and 80 % RH, covering up to 3000 sq ft. Made by Valnex Industries Private Limited, Ahmedabad.",
   },
 };
 
@@ -384,7 +384,9 @@ export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((product) => product.slug === canonical);
 }
 
-/** Prefilled inquiry for a specific product, used by the product page CTA. */
+/** Prefilled inquiry for a specific product, used by the product page CTA.
+ *  Uses a fragment rather than `?product=` so crawlers consolidate all product
+ *  CTA links onto canonical `/inquiry` instead of indexing 8 parameter URLs. */
 export function inquiryHref(slug: ProductSlug): string {
-  return `/inquiry?product=${slug}`;
+  return `/inquiry#product=${slug}`;
 }
