@@ -94,7 +94,7 @@ export function Preloader() {
               y: "-100%",
               transition: { duration: 0.6, ease: CURTAIN_EASE },
             }}
-            className="vx-preloader fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0B32C4] overflow-hidden"
+            className="vx-preloader fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[color:var(--brand-ink)] overflow-hidden"
           >
             <PreloaderStage
               progress={progress}

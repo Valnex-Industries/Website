@@ -53,17 +53,17 @@ export const PRIVACY_SUMMARY =
  *  "Manufactures" is owner-confirmed for all eight lines, and the owner wants
  *  both "flake cutter" and "granulator" used. */
 export const SITE_DESCRIPTION =
-  "Valnex Industries Private Limited manufactures air and water cooled industrial chillers, mould temperature controllers, hot air dryers, flake cutters and granulators, hopper loaders, volumetric feeders, dehumidifiers and laser marking machines in Ahmedabad, Gujarat, India, for plastics processing and production lines.";
+  "Valnex Industries Private Limited manufactures industrial chillers, plastic auxiliary machinery and Ethylene Oxide (ETO) gas sterilizers in Ahmedabad, Gujarat, India across its Plastic and Pharmaceutical Divisions, with UK installation and service support through group company VALNEX LTD.";
 
 /** What the home page is, in the words a buyer searches with. The search
  *  result title, ahead of the brand. The tagline says nothing a search
  *  matches. */
-export const SITE_HEADLINE = "Industrial Chiller Manufacturer in Ahmedabad";
+export const SITE_HEADLINE = "Industrial Chiller & Process Equipment Manufacturer in Ahmedabad";
 
 /** The home page's search snippet. Kept under ~155 characters, where Google
  *  truncates; the long SITE_DESCRIPTION was cut off mid-list. */
 export const SITE_META_DESCRIPTION =
-  "Air and water cooled chillers, mould temperature controllers, dryers and plastics auxiliary equipment, made by Valnex Industries Private Limited in Ahmedabad, Gujarat.";
+  "Industrial chillers, plastics auxiliary equipment and pharmaceutical ETO gas sterilizers built in Ahmedabad by Valnex Industries, with UK support via VALNEX LTD.";
 
 /**
  * Facts that tie the website to the Google Business Profile / Maps listing.
@@ -139,3 +139,157 @@ export function whatsappHref(options?: { product?: string; from?: string }) {
 export function whatsappDirectHref(message: string = WHATSAPP.message) {
   return `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Group entities across India and the United Kingdom.
+ *
+ * Unconfirmed fields (UK listing/exchange details, UK telephone, UK email,
+ * UK VAT/EORI, operational office vs. registered office confirmation) stay null
+ * or empty and are omitted from rendered UI, JSON-LD, and llms.txt until the
+ * client confirms them.
+ */
+export interface GroupEntity {
+  id: "valnex-india" | "valnex-uk";
+  legalName: string;
+  shortName: string;
+  countryLabel: string;
+  roleLabel: string;
+  summary: string;
+  href: string;
+  registeredOffice: {
+    street: string;
+    locality: string;
+    region: string;
+    postalCode: string;
+    country: string;
+    full: string;
+    mapsUrl: string;
+  };
+  registration: {
+    companyNumber: string;
+    jurisdiction: string;
+    companyType: string;
+    incorporated: string;
+    registryUrl: string | null;
+  };
+  listing: {
+    status: "private" | "public" | null;
+    exchange: string | null;
+    ticker: string | null;
+    isin: string | null;
+    profileUrl: string | null;
+  };
+  contact: {
+    email: string | null;
+    phones: readonly string[];
+    hours: string | null;
+  };
+  services: readonly string[];
+  /** Optional local path under /assets/uk/ once a verified UK photo is added. */
+  media: {
+    src: string | null;
+    alt: string;
+    caption: string;
+  };
+}
+
+export const GROUP_ENTITIES: Record<"india" | "uk", GroupEntity> = {
+  india: {
+    id: "valnex-india",
+    legalName: SITE_NAME,
+    shortName: "Valnex India",
+    countryLabel: "India · Ahmedabad, Gujarat",
+    roleLabel: "Head Office & Manufacturing",
+    summary:
+      "Engineering, design and manufacturing of industrial chillers, plastics auxiliary machinery and pharmaceutical ETO sterilization systems at our Ahmedabad unit.",
+    href: "/about",
+    registeredOffice: {
+      street: CONTACT.address.street,
+      locality: CONTACT.address.locality,
+      region: CONTACT.address.region,
+      postalCode: CONTACT.address.postalCode,
+      country: CONTACT.address.country,
+      full: CONTACT.address.full,
+      mapsUrl: CONTACT.address.mapsUrl,
+    },
+    registration: {
+      companyNumber: "24AAICV2083K1Z3 (GSTIN)",
+      jurisdiction: "India (Gujarat)",
+      companyType: "Private Limited Company",
+      incorporated: "5 August 2021",
+      registryUrl: null,
+    },
+    listing: {
+      status: "private",
+      exchange: null,
+      ticker: null,
+      isin: null,
+      profileUrl: null,
+    },
+    contact: {
+      email: CONTACT.email,
+      phones: CONTACT.phones,
+      hours: null,
+    },
+    services: [
+      "In-house engineering & R&D",
+      "Industrial chiller & plastics auxiliary manufacturing",
+      "Pharmaceutical ETO sterilizer manufacturing",
+    ],
+    media: {
+      src: "/assets/about/team-group.webp",
+      alt: "The Valnex Industries Private Limited team in Ahmedabad",
+      caption: "Valnex Industries Private Limited · Dhamatvan, Ahmedabad",
+    },
+  },
+  uk: {
+    id: "valnex-uk",
+    legalName: "VALNEX LTD",
+    shortName: "Valnex UK",
+    countryLabel: "United Kingdom · Harrow, England",
+    roleLabel: "UK Group Company",
+    summary:
+      "Our UK group company, providing installation of industrial machinery and equipment, equipment repair and electrical installation.",
+    href: "/uk",
+    registeredOffice: {
+      street: "34 Branksome Way",
+      locality: "Harrow",
+      region: "England",
+      postalCode: "HA3 9SH",
+      country: "GB",
+      full: "34 Branksome Way, Harrow, England, HA3 9SH",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=VALNEX+LTD+34+Branksome+Way+Harrow+England+HA3+9SH",
+    },
+    registration: {
+      companyNumber: "15764515",
+      jurisdiction: "England & Wales",
+      companyType: "Private Limited Company",
+      incorporated: "6 June 2024",
+      registryUrl: null,
+    },
+    listing: {
+      status: "private",
+      exchange: null,
+      ticker: null,
+      isin: null,
+      profileUrl: null,
+    },
+    contact: {
+      email: null,
+      phones: [],
+      hours: null,
+    },
+    services: [
+      "Installation of industrial machinery and equipment",
+      "Repair of equipment",
+      "Electrical installation",
+    ],
+    media: {
+      src: null,
+      alt: "Greater London operations supporting VALNEX LTD in Harrow, England",
+      caption: "United Kingdom Operations · Harrow, Greater London",
+    },
+  },
+};
+

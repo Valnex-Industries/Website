@@ -31,7 +31,12 @@ export function AboutQuestions({ products }: { products: Product[] }) {
     },
     {
       question: `What does ${SITE_NAME} manufacture?`,
-      answer: `Process equipment for plastics plants: ${listOf(titles)}.`,
+      answer: `Plastic auxiliary machinery and pharmaceutical ETO sterilization systems: ${listOf(titles)}.`,
+    },
+    {
+      question: "Does Valnex also operate in the United Kingdom?",
+      answer:
+        "Yes. VALNEX LTD (Company No. 15764515, Harrow, England) is the Valnex UK group company supporting industrial machinery installation, equipment repair, and electrical installation.",
     },
     {
       question: "Does Valnex build its own machines?",

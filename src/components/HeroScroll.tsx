@@ -15,7 +15,7 @@ import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /** Headline that scrolls behind (and inside) the video window. */
-const MARQUEE_TEXT = "Precision That Powers Progress";
+const MARQUEE_TEXT = "Quality . Excellence . Commitment .";
 /** Seconds for one full copy of the marquee to pass. */
 const MARQUEE_CYCLE_MS = 22000;
 
@@ -225,8 +225,8 @@ export function HeroScroll() {
               the page is; the closing statement below is an h2 for the same
               reason. */}
           <h1 className="sr-only">
-            Industrial chillers and plastics auxiliary equipment, made in
-            Ahmedabad, India.
+            Industrial chillers, plastics auxiliary equipment and pharmaceutical
+            ETO sterilizers, made in Ahmedabad, India.
           </h1>
           {/* Broken deliberately, not by wrapping: "Creating" over "new value"
               is the stacked, two-beat reading the reference design uses. */}
@@ -318,8 +318,9 @@ export function HeroScroll() {
             that cannot stop.
           </h2>
           <p className="mt-5 max-w-xl text-[13px] font-light leading-relaxed text-white/70 sm:mt-6 sm:text-sm md:text-base">
-            Advanced chillers, flake cutters, hopper loaders, laser marking machines, volumetric feeders, mould temperature controllers, dehumidifiers and hot air dryers engineered for the
-            world&apos;s most demanding production lines.
+            Advanced chillers, plastics auxiliary machinery and pharmaceutical
+            ETO gas sterilizers engineered for the world&apos;s most demanding
+            production lines.
           </p>
         </motion.div>
 

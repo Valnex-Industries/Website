@@ -9,9 +9,16 @@ import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import { getProduct, getProducts } from "@/services/content";
-import { PRODUCT_SEO, inquiryHref, productHref } from "@/lib/products";
+import {
+  PRODUCT_SEO,
+  canonicalProductSlug,
+  inquiryHref,
+  productHref,
+} from "@/lib/products";
+import { divisionHref, getDivision } from "@/lib/divisions";
 import { getModelTables } from "@/lib/product-models";
 import { ModelTables } from "@/components/ModelTables";
+import { cn } from "@/utils/cn";
 
 /**
  * True now that the catalogue lives in the database. A product added in the
@@ -90,14 +97,21 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const products = await getProducts();
-  const product = products.find((item) => item.slug === slug);
+  const canonical = canonicalProductSlug(slug);
+  const product = products.find((item) => item.slug === canonical);
 
   if (!product) notFound();
 
+  const division = getDivision(product.division ?? "plastic");
+  const isPharma = product.division === "pharmaceutical";
   const modelTables = getModelTables(product.slug);
-  const others = products
-    .filter((item) => item.slug !== product.slug)
-    .slice(0, 3);
+  const sameDivision = products.filter(
+    (item) => item.slug !== product.slug && item.division === product.division,
+  );
+  const otherDivision = products.filter(
+    (item) => item.slug !== product.slug && item.division !== product.division,
+  );
+  const others = [...sameDivision, ...otherDivision].slice(0, 4);
 
   return (
     <div className="relative w-full bg-[color:var(--brand-ink)]">
@@ -107,7 +121,12 @@ export default async function ProductPage({
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Products", path: "/#products" },
+          ...(division
+            ? [
+                { name: "Divisions", path: "/divisions" },
+                { name: division.title, path: divisionHref(division.slug) },
+              ]
+            : [{ name: "Products", path: "/#products" }]),
           { name: product.title, path: productHref(product.slug) },
         ])}
       />
@@ -122,16 +141,34 @@ export default async function ProductPage({
         {/* Intro */}
         <section className="relative mx-auto w-full max-w-[1280px] px-5 pt-28 pb-12 sm:px-6 md:pt-36 md:pb-16 lg:px-10 lg:pt-44">
           <Reveal>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="font-orbitron text-xs font-bold tracking-[0.2em] text-white/35">
                 {product.index}
               </span>
-              <Link
-                href="/#products"
-                className="eyebrow text-white/45 transition-colors hover:text-[#f97316]"
-              >
-                Products
-              </Link>
+              {division ? (
+                <>
+                  <Link
+                    href="/divisions"
+                    className="eyebrow text-white/45 transition-colors hover:text-[#f97316]"
+                  >
+                    Divisions
+                  </Link>
+                  <span className="text-white/25">/</span>
+                  <Link
+                    href={divisionHref(division.slug)}
+                    className="eyebrow text-[#f97316] transition-colors hover:text-orange-400"
+                  >
+                    {division.title}
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  href="/#products"
+                  className="eyebrow text-white/45 transition-colors hover:text-[#f97316]"
+                >
+                  Products
+                </Link>
+              )}
             </div>
 
             <h1 className="mt-4 max-w-3xl text-[clamp(1.9rem,7.5vw,4.25rem)] font-black leading-[1] tracking-tight text-white sm:leading-[0.95]">
@@ -161,16 +198,49 @@ export default async function ProductPage({
         <section className="relative mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-6 md:pb-28 lg:px-10 lg:pb-32">
           <div className="grid gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-7">
-              <div className="relative aspect-square w-full overflow-hidden border border-white/12">
-                <CdnImage
-                  src={product.image}
-                  alt={product.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-[#02102e] via-transparent to-transparent" />
+              <div className="flex flex-col gap-5">
+                <div
+                  className={cn(
+                    "relative aspect-square w-full overflow-hidden border border-white/12",
+                    isPharma ? "bg-white" : "",
+                  )}
+                >
+                  <CdnImage
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className={isPharma ? "object-contain p-8" : "object-cover"}
+                  />
+                  {!isPharma && (
+                    <div className="absolute inset-0 bg-linear-to-t from-[#02102e] via-transparent to-transparent" />
+                  )}
+                </div>
+
+                {product.gallery && product.gallery.length > 1 && (
+                  <div className="grid grid-cols-2 gap-4">
+                    {product.gallery.map((src, i) => (
+                      <div
+                        key={src}
+                        className={cn(
+                          "relative aspect-[4/3] w-full overflow-hidden border border-white/12",
+                          isPharma ? "bg-white" : "bg-[#08131f]",
+                        )}
+                      >
+                        <CdnImage
+                          src={src}
+                          alt={`${product.title} view ${i + 1}`}
+                          fill
+                          sizes="(max-width: 1024px) 50vw, 320px"
+                          className={
+                            isPharma ? "object-contain p-4" : "object-cover"
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </Reveal>
 
@@ -362,40 +432,59 @@ export default async function ProductPage({
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {others.map((item, i) => (
-              <Reveal key={item.slug} delay={i * 0.1}>
-                <Link
-                  href={productHref(item.slug)}
-                  className="group relative flex h-full flex-col overflow-hidden border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-xl shadow-black/10 transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  {/* The orange rule runs in from the left on hover: the card's
-                      one warm mark, as on the sheets above. */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-[#f97316] transition-transform duration-500 group-hover:scale-x-100"
-                  />
-                  <div className="relative aspect-square overflow-hidden bg-[#08131f]">
-                    <CdnImage
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {others.map((item, i) => {
+              const itemIsPharma = item.division === "pharmaceutical";
+              return (
+                <Reveal key={item.slug} delay={i * 0.08}>
+                  <Link
+                    href={productHref(item.slug)}
+                    className="group relative flex h-full flex-col overflow-hidden border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-xl shadow-black/10 transition-transform duration-300 hover:-translate-y-0.5 sm:flex-row"
+                  >
+                    {/* The orange rule runs in from the left on hover: the card's
+                        one warm mark, as on the sheets above. */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-[#f97316] transition-transform duration-500 group-hover:scale-x-100"
                     />
-                  </div>
-                  <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
-                    <h3 className="text-base font-extrabold tracking-tight text-[color:var(--brand-ink)]">
-                      {item.title}
-                    </h3>
-                    <ArrowUpRight
-                      size={18}
-                      className="mt-0.5 shrink-0 text-[color:var(--brand-blue)]/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[color:var(--brand-blue)]"
-                    />
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+                    <div
+                      className={cn(
+                        "relative aspect-square w-full shrink-0 overflow-hidden sm:w-44",
+                        itemIsPharma ? "bg-white" : "bg-[#08131f]",
+                      )}
+                    >
+                      <CdnImage
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 176px"
+                        className={cn(
+                          "transition-transform duration-500 group-hover:scale-105",
+                          itemIsPharma ? "object-contain p-3" : "object-cover",
+                        )}
+                      />
+                    </div>
+                    <div className="flex flex-1 items-start justify-between gap-4 p-5 sm:p-6">
+                      <div>
+                        <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.16em] text-[#f97316]">
+                          {itemIsPharma ? "Pharmaceutical" : "Plastic"}
+                        </span>
+                        <h3 className="mt-1.5 text-base font-extrabold tracking-tight text-[color:var(--brand-ink)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[color:var(--brand-ink)]/65">
+                          {item.summary}
+                        </p>
+                      </div>
+                      <ArrowUpRight
+                        size={18}
+                        className="mt-0.5 shrink-0 text-[color:var(--brand-blue)]/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[color:var(--brand-blue)]"
+                      />
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
       </main>

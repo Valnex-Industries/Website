@@ -35,7 +35,7 @@ export function Manifesto({
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <span className="eyebrow text-white/45">Company profile</span>
+            <span className="eyebrow text-[#f97316]">Company profile</span>
             <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.5rem)] font-black leading-[0.98] tracking-tight text-white">
               Built to respond.
             </h2>
@@ -49,8 +49,9 @@ export function Manifesto({
             <p className="text-base font-light leading-relaxed text-white/75 sm:text-lg md:text-xl">
               Valnex Industries Private Limited engineers the equipment a production line cannot
               afford to lose: the chillers that hold tolerance under thermal
-              load, the volumetric feeders that cannot drift, and the flake
-              cutters that have to keep cycling.
+              load, the volumetric feeders that cannot drift, the flake
+              cutters that keep cycling, and the ETO sterilizers built for
+              healthcare and pharmaceutical plants.
             </p>
             <p className="mt-6 text-sm font-light leading-relaxed text-white/55 md:text-base">
               We keep thermal management, materials processing, and automation

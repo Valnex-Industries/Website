@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-export const alt = `${SITE_NAME} — ${SITE_TAGLINE}`;
+export const alt = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -67,7 +67,7 @@ export default function OpengraphImage() {
               color: "rgba(255,255,255,0.62)",
             }}
           >
-            Chillers · Flake cutters · Hopper loaders · Laser marking · Feeders
+            Chillers · Plastic Auxiliaries · ETO Sterilizers · India & UK
           </div>
         </div>
       </div>

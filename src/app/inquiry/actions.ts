@@ -2,11 +2,17 @@
 
 import {
   makeReference,
+  parseCatalogRequest,
   parseInquiry,
+  type CatalogRequestFormState,
   type InquiryFormState,
 } from "@/lib/inquiry";
-import { CONTACT } from "@/lib/site";
+import {
+  CATALOG_PDF,
+  CONTACT,
+} from "@/lib/site";
 import { deliverInquiry, type StoredInquiry } from "@/services/inquiries";
+import { deliverCatalogDownload } from "@/services/catalog-downloads";
 
 export async function submitInquiry(
   _prevState: InquiryFormState,
@@ -61,6 +67,61 @@ export async function submitInquiry(
     message: "Received. An engineer reads every inquiry that arrives.",
     errors: {},
     reference,
+    values,
+  };
+}
+
+/** Captures Name + Email when downloading the Equipment Catalog PDF directly. */
+export async function submitCatalogDownload(
+  _prevState: CatalogRequestFormState,
+  formData: FormData,
+): Promise<CatalogRequestFormState> {
+  if (typeof formData.get("website") === "string" && formData.get("website")) {
+    return {
+      status: "success",
+      message: "Here is your catalog PDF.",
+      errors: {},
+    };
+  }
+
+  const { values, errors } = parseCatalogRequest(formData);
+
+  if (Object.keys(errors).length > 0) {
+    return {
+      status: "error",
+      message: "Please enter your name and a valid email address.",
+      errors,
+      values,
+    };
+  }
+
+  const rawSourcePath = formData.get("sourcePath");
+  const sourcePath =
+    typeof rawSourcePath === "string" && rawSourcePath.startsWith("/")
+      ? rawSourcePath.slice(0, 200)
+      : null;
+
+  const { configured, delivered } = await deliverCatalogDownload({
+    name: values.name,
+    email: values.email,
+    catalogFilename: CATALOG_PDF.filename,
+    sourcePath,
+    downloadedAt: new Date().toISOString(),
+  });
+
+  if (configured && !delivered) {
+    return {
+      status: "error",
+      message: `Unable to verify request right now. Try again, or email ${CONTACT.email}.`,
+      errors: {},
+      values,
+    };
+  }
+
+  return {
+    status: "success",
+    message: "Here is your catalog PDF.",
+    errors: {},
     values,
   };
 }

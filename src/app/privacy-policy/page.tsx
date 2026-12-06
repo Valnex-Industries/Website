@@ -33,7 +33,7 @@ const SECTIONS = [
     index: "01",
     title: "Our principle: transparency first",
     paragraphs: [
-      `${SITE_NAME} builds and supplies industrial equipment for manufacturing plants from our facility in Ahmedabad, Gujarat, India. Our business is machinery and engineering — not harvesting or monetizing personal data.`,
+      `${SITE_NAME} builds and supplies industrial equipment for manufacturing plants from our facility in Ahmedabad, Gujarat, India. Our business is machinery and engineering, not harvesting or monetizing personal data.`,
       PRIVACY_SUMMARY,
     ],
   },
@@ -42,7 +42,7 @@ const SECTIONS = [
     title: "Cookieless first-party analytics & Web Vitals",
     paragraphs: [
       "When you browse this site, our first-party beacon (/api/collect) records aggregate traffic, navigation, and performance metrics: page paths visited, page-to-page route transition timing (origin/destination route paths, load latency, viewport dimensions, and reduced-motion preference), page duration, Core Web Vitals (LCP, CLS, INP, FCP, TTFB), referring domain, device/browser class, and approximate edge-derived country/region/city.",
-      "We do not write tracking cookies or localStorage profiles to your device. Visitor uniqueness is computed server-side using a daily-rotating SHA-256 hash combining a server secret, the calendar date (IST), IP address, and user-agent — so the identifier resets every midnight and cannot link visits across separate days. Raw IP addresses are never written to our analytics tables.",
+      "We do not write tracking cookies or localStorage profiles to your device. Visitor uniqueness is computed server-side using a daily-rotating SHA-256 hash combining a server secret, the calendar date (IST), IP address, and user-agent, so the identifier resets every midnight and cannot link visits across separate days. Raw IP addresses are never written to our analytics tables.",
       "The browser stores only a single temporary sessionStorage key (vx-intro) so the opening brand animation does not replay while you stay in the same browser tab. We also mount Vercel Analytics and Vercel Speed Insights to observe aggregate traffic and performance trends.",
     ],
   },
@@ -50,7 +50,7 @@ const SECTIONS = [
     index: "03",
     title: "Technical inquiries & quote requests",
     paragraphs: [
-      "When you submit the inquiry form (/inquiry), we collect the contact and technical details you enter — name, company, work email, optional phone number, requested machine, application notes, expected volume, timeline, optional drawing URL, and your message.",
+      "When you submit the inquiry form (/inquiry), we collect the contact and technical details you enter: name, company, work email, optional phone number, requested machine, application notes, expected volume, timeline, optional drawing URL, and your message.",
       "These details are stored in our database (Supabase) and delivered via email (Resend / SMTP) strictly so an engineer can review your specification, send an automated acknowledgment with our equipment catalog PDF, and respond with feasibility notes or a formal quote.",
     ],
   },
@@ -71,10 +71,10 @@ const SECTIONS = [
   },
   {
     index: "06",
-    title: "What we do not do — and future changes",
+    title: "What we do not do, and future changes",
     paragraphs: [
       "We do not sell, rent, or trade your personal or company details to data brokers, ad networks, or unrelated third parties. We do not run cross-site retargeting or behavioral ad profiling.",
-      "We do not engage in any unlawful data practices today. Looking ahead, if our platform introduces new capabilities in the future — such as customer portals, CRM integrations, WhatsApp Business Cloud API messaging, or optional analytics tools — any resulting change in how data is collected or used will comply with applicable law (including India's Digital Personal Data Protection Act, 2023) and will be clearly documented on this page before or as those changes take effect.",
+      "We do not engage in any unlawful data practices today. Looking ahead, if our platform introduces new capabilities in the future (such as customer portals, CRM integrations, WhatsApp Business Cloud API messaging, or optional analytics tools), any resulting change in how data is collected or used will comply with applicable law (including India's Digital Personal Data Protection Act, 2023) and will be clearly documented on this page before or as those changes take effect.",
     ],
   },
   {

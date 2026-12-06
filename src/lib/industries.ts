@@ -82,3 +82,29 @@ export const PROCESSES: readonly Process[] = [
     products: ["flake-cutter", "hot-air-dryer", "hopper-loader"],
   },
 ];
+
+export const PHARMA_APPLICATIONS: readonly Process[] = [
+  {
+    name: "Medical Device & Hospital Sterilization",
+    summary:
+      "ETO sterilization of single-use medical devices and heat- or moisture-sensitive hospital instruments in sealed final packs.",
+    products: ["eto-sterilizer-vertical", "eto-sterilizer-horizontal"],
+  },
+  {
+    name: "Pharmaceutical & Biotech Manufacturing",
+    summary:
+      "Low-temperature ETO sterilization of packaging and components, SS 304 humidity control, and process water cooling.",
+    products: [
+      "eto-sterilizer-vertical",
+      "eto-sterilizer-horizontal",
+      "dehumidifier",
+      "chillers",
+    ],
+  },
+  {
+    name: "Laboratory, Food, Cosmetics & Electronics",
+    summary:
+      "ETO sterilization for research labs, cosmetics, electronics, aerospace parts, and dry food ingredients where locally permitted.",
+    products: ["eto-sterilizer-horizontal", "eto-sterilizer-vertical", "dehumidifier"],
+  },
+];

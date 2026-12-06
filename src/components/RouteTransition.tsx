@@ -363,7 +363,7 @@ export function RouteTransition() {
                 }
           }
           exit={{ opacity: 0, transition: { duration: 0.12 } }}
-          className={`fixed inset-0 z-[9500] flex flex-col items-center justify-center overflow-hidden bg-[#0B32C4] ${
+          className={`fixed inset-0 z-[9500] flex flex-col items-center justify-center overflow-hidden bg-[color:var(--brand-ink)] ${
             isExiting ? "pointer-events-none" : "pointer-events-auto"
           }`}
         >

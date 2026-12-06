@@ -32,7 +32,7 @@ export interface LogoAnimationProps {
  * Waits for the logo asset to decode before starting the animation cycle.
  */
 export default function LogoAnimation({
-  background = "#0B32C4",
+  background = "#02102e",
   duration = 1.6,
   loop = true,
   showHint = false,

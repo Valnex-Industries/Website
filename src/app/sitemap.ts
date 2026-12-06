@@ -22,6 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: siteUrl("/") },
+    { url: siteUrl("/divisions") },
+    { url: siteUrl("/divisions/plastic") },
+    { url: siteUrl("/divisions/pharmaceutical") },
+    { url: siteUrl("/uk") },
     { url: siteUrl("/about") },
     { url: siteUrl("/inquiry") },
     { url: siteUrl("/privacy-policy") },

@@ -39,6 +39,11 @@ export interface DeliveryResult {
 
 /** camelCase app shape → snake_case table columns. */
 function toRow(inquiry: StoredInquiry) {
+  const taggedApplication =
+    inquiry.region === "uk"
+      ? [inquiry.application, "Region: UK (VALNEX LTD)"].filter(Boolean).join(" | ")
+      : inquiry.application || null;
+
   return {
     reference: inquiry.reference,
     submitted_at: inquiry.submittedAt,
@@ -47,7 +52,7 @@ function toRow(inquiry: StoredInquiry) {
     company: inquiry.company,
     phone: inquiry.phone || null,
     product: inquiry.product || null,
-    application: inquiry.application || null,
+    application: taggedApplication,
     volume: inquiry.volume || null,
     timeline: inquiry.timeline || null,
     drawing_url: inquiry.drawingUrl || null,
@@ -304,7 +309,7 @@ function buildHtml(inquiry: StoredInquiry): string {
           <tr>
             <td style="background-color:#f8fafc;padding:24px 32px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.6;">
               <p style="margin:0 0 6px;font-weight:600;color:#334155;">${SITE_NAME} &bull; Industrial Machinery & Cooling Systems</p>
-              <p style="margin:0 0 6px;"><a href="${CONTACT.address.mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#0047e1;text-decoration:none;">📍 ${escapeHtml(CONTACT.address.full)} (View on Maps &rarr;)</a></p>
+              <p style="margin:0 0 6px;"><a href="${CONTACT.address.mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#0047e1;text-decoration:none;">${escapeHtml(CONTACT.address.full)} (View on Maps &rarr;)</a></p>
               <p style="margin:0;color:#94a3b8;font-size:11px;">This inquiry was captured automatically by the ${SITE_NAME} website form and delivered via Resend.</p>
             </td>
           </tr>
@@ -335,6 +340,7 @@ function buildText(inquiry: StoredInquiry): string {
     inquiry.phone ? `Phone:       ${inquiry.phone}` : "Phone:       Not provided",
     "",
     "--- EQUIPMENT & SCOPE ---",
+    ...(inquiry.region === "uk" ? ["Region:      United Kingdom (VALNEX LTD)"] : []),
     `Equipment:   ${prod}`,
     `Application: ${app}`,
     `Volume:      ${vol}`,
@@ -355,11 +361,12 @@ function buildText(inquiry: StoredInquiry): string {
 async function notify(inquiry: StoredInquiry): Promise<DeliveryResult> {
   const to = process.env.INQUIRY_TO_EMAIL || "inquiry@valnexindustries.com";
 
+  const regionPrefix = inquiry.region === "uk" ? "[UK Group] " : "";
   return sendMail({
     to,
     fromName: `${SITE_NAME} Portal`,
     replyTo: inquiry.email,
-    subject: `New Inquiry [${inquiry.reference}] — ${inquiry.company} (${inquiry.name})`,
+    subject: `${regionPrefix}New Inquiry [${inquiry.reference}] | ${inquiry.company} (${inquiry.name})`,
     text: buildText(inquiry),
     html: buildHtml(inquiry),
   });
@@ -367,7 +374,7 @@ async function notify(inquiry: StoredInquiry): Promise<DeliveryResult> {
 
 /* --- Catalog Attachment Loader ------------------------------------------- */
 
-function getCatalogAttachments(): EmailAttachment[] | undefined {
+export function getCatalogAttachments(): EmailAttachment[] | undefined {
   try {
     const catalogPath = path.join(
       process.cwd(),
@@ -403,7 +410,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
-  <title>Your Inquiry Has Been Registered — ${SITE_NAME}</title>
+  <title>Your Inquiry Has Been Registered | ${SITE_NAME}</title>
   <style>
     @media only screen and (max-width: 600px) {
       .email-wrapper {
@@ -466,7 +473,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                     </div>
                     <div style="margin-top:8px;">
                       <span style="display:inline-block;padding:4px 10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.12em;color:#e0f2fe;text-transform:uppercase;">
-                        MANUFACTURER OF PLASTIC AUXILIARIES
+                        PLASTIC AUXILIARIES &amp; PHARMA ETO STERILIZERS
                       </span>
                     </div>
                   </td>
@@ -596,17 +603,17 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                       <tr>
                         <td class="stack-col" width="50%" valign="top" style="padding-right:8px;">
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Air Cooled Chiller</td></tr>
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Water Cooled Chiller</td></tr>
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Hooper Loader</td></tr>
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Hot Air Dryer</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Air &amp; Water Cooled Chillers</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Mould Temperature Controllers</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Hot Air Dryers &amp; Dehumidifiers</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Vacuum Hopper Loaders</td></tr>
                           </table>
                         </td>
                         <td class="stack-col" width="50%" valign="top" style="padding-left:8px;">
                           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Mould Temperature Controller</td></tr>
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Dozer</td></tr>
-                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Dehumidifier (Refri)</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Volumetric Masterbatch Feeders</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Flake Cutters &amp; Laser Markers</td></tr>
+                            <tr><td style="padding:5px 0;font-size:13px;font-weight:600;color:#1e293b;"><span style="color:#0047e1;font-size:15px;margin-right:6px;">&bull;</span> Vertical &amp; Horizontal ETO Sterilizers</td></tr>
                           </table>
                         </td>
                       </tr>
@@ -658,7 +665,7 @@ function buildCustomerHtml(inquiry: StoredInquiry, catalogUrl: string): string {
                             </div>
                             <div style="color:#475569;">${CONTACT.address.full.toUpperCase()}</div>
                             <div style="margin-top:6px;font-size:11px;font-weight:700;color:#0047e1;">
-                              📍 View Location on Google Maps &rarr;
+                              View Location on Google Maps &rarr;
                             </div>
                           </td>
                         </tr>
@@ -700,7 +707,7 @@ function buildCustomerText(
   return [
     `=== ${SITE_NAME.toUpperCase()} ===`,
     "QUALITY · EXCELLENCE · COMMITMENT",
-    "MANUFACTURER OF PLASTIC AUXILIARIES",
+    "PLASTIC AUXILIARIES & PHARMA ETO STERILIZERS",
     "",
     `Dear ${inquiry.name},`,
     "",
@@ -724,13 +731,12 @@ function buildCustomerText(
     catalogUrl,
     "",
     "--- TYPES OF PRODUCTS WE MANUFACTURE ---",
-    "• Air Cooled Chiller",
-    "• Water Cooled Chiller",
-    "• Hooper Loader",
-    "• Hot Air Dryer",
-    "• Mould Temperature Controller",
-    "• Dozer",
-    "• Dehumidifier (Refri)",
+    "• Air & Water Cooled Chillers",
+    "• Mould Temperature Controllers",
+    "• Hot Air Dryers & Dehumidifiers",
+    "• Vacuum Hopper Loaders & Volumetric Feeders",
+    "• Flake Cutters & Fibre Laser Marking Machines",
+    "• Vertical & Horizontal ETO Sterilizers",
     "",
     "--- CONTACT & SUPPORT ---",
     `• Email: ${CONTACT.email}`,
@@ -764,7 +770,7 @@ async function sendCustomerConfirmation(
     to: inquiry.email,
     fromName: SITE_NAME,
     replyTo: CONTACT.email,
-    subject: `Your Inquiry Has Been Registered — ${SITE_NAME} [${inquiry.reference}]`,
+    subject: `Your Inquiry Has Been Registered | ${SITE_NAME} [${inquiry.reference}]`,
     text: buildCustomerText(inquiry, catalogUrl),
     html: buildCustomerHtml(inquiry, catalogUrl),
     attachments,

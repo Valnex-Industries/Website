@@ -74,6 +74,8 @@ function toProduct(row: ProductRow, ordinal: number): Product {
   return {
     slug: row.slug as ProductSlug,
     index: String(ordinal + 1).padStart(2, "0"),
+    division: catalogue?.division ?? "plastic",
+    subDivisions: catalogue?.subDivisions,
     title: row.title,
     summary: row.summary,
     description: row.description,
@@ -108,7 +110,15 @@ export async function getProducts(): Promise<Product[]> {
      install looking like the site it is replacing. */
   if (!rows || rows.length === 0) return PRODUCTS;
 
-  return rows.map(toProduct);
+  const mapped = rows.map(toProduct);
+  const existingSlugs = new Set(mapped.map((p) => p.slug));
+  const missingCatalogue = PRODUCTS.filter((p) => !existingSlugs.has(p.slug));
+  if (missingCatalogue.length === 0) return mapped;
+
+  return [...mapped, ...missingCatalogue].map((product, i) => ({
+    ...product,
+    index: String(i + 1).padStart(2, "0"),
+  }));
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {

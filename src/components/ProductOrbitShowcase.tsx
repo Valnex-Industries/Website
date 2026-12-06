@@ -283,6 +283,60 @@ const CURATED_SHOWCASE_DATA: Record<
       },
     ],
   },
+  "eto-sterilizer-vertical": {
+    titleOverride: "Vertical ETO Sterilizer",
+    subtitle:
+      "Floor-standing Ethylene Oxide gas sterilizers with Warm (55 °C) and Cold (38 °C) six-stage cycles.",
+    specs: [
+      {
+        icon: Box,
+        label: "Chamber Volume",
+        value: "55 – 250 L (2.0 – 9.0 FT)",
+      },
+      {
+        icon: Thermometer,
+        label: "Cycle Modes",
+        value: "Warm 55 °C · Cold 38 °C",
+      },
+      {
+        icon: Plug,
+        label: "Power Supply",
+        value: "230 V, 1.5 – 3.0 kW",
+      },
+      {
+        icon: ShieldCheck,
+        label: "Vacuum & Traceability",
+        value: "Oil-Free Pump · USB · Printer",
+      },
+    ],
+  },
+  "eto-sterilizer-horizontal": {
+    titleOverride: "Horizontal ETO Sterilizer",
+    subtitle:
+      "Compact horizontal Ethylene Oxide gas sterilizers built for hospitals, CSSDs, and laboratories.",
+    specs: [
+      {
+        icon: Box,
+        label: "Chamber Volume",
+        value: "55 – 125 L (2.0 – 4.5 FT)",
+      },
+      {
+        icon: Thermometer,
+        label: "Cycle Modes",
+        value: "Warm 55 °C · Cold 38 °C",
+      },
+      {
+        icon: Plug,
+        label: "Power Supply",
+        value: "230 V, 1.5 – 2.0 kW",
+      },
+      {
+        icon: ShieldCheck,
+        label: "Vacuum & Traceability",
+        value: "Oil-Free Pump · USB · Printer",
+      },
+    ],
+  },
 };
 
 interface ProductOrbitShowcaseProps {
@@ -1051,9 +1105,8 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
         <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           <article className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <div className="flex items-center gap-2.5">
-                <span className="h-0.5 w-6 rounded-full bg-[#f97316] sm:w-7" />
-                <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.24em] text-[#02102e] sm:text-xs">
+              <div>
+                <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.24em] text-[#f97316] sm:text-xs">
                   Our Products
                 </span>
               </div>
@@ -1212,7 +1265,9 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                       priority={idx === 0}
                       loading={idx === 0 ? undefined : "eager"}
                       className={cn(
-                        "object-cover",
+                        prod.slug.startsWith("eto-sterilizer")
+                          ? "object-contain p-4"
+                          : "object-cover",
                         isActive ? "opacity-100" : "pointer-events-none opacity-0",
                       )}
                     />
@@ -1247,14 +1302,24 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                         : "opacity-100 hover:shadow-[0_0_0_2px_rgba(249,115,22,0.72),0_10px_24px_-7px_rgba(2,16,46,0.45)]"
                     )}
                   >
-                    <div className="relative h-full w-full overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-110">
+                    <div
+                      className={cn(
+                        "relative h-full w-full overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-110",
+                        prod.slug.startsWith("eto-sterilizer") && "bg-white",
+                      )}
+                    >
                       <CdnImage
                         src={prod.image}
                         alt={prod.title}
                         fill
                         loading="eager"
                         sizes="80px"
-                        className="object-cover drop-shadow-[0_2px_4px_rgba(2,16,46,0.1)]"
+                        className={cn(
+                          "drop-shadow-[0_2px_4px_rgba(2,16,46,0.1)]",
+                          prod.slug.startsWith("eto-sterilizer")
+                            ? "object-contain p-1.5"
+                            : "object-cover",
+                        )}
                       />
                     </div>
                   </button>
@@ -1280,7 +1345,12 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                       fill
                       loading="eager"
                       sizes={CENTER_IMAGE_SIZES}
-                      className="object-cover opacity-0"
+                      className={cn(
+                        "opacity-0",
+                        prod.slug.startsWith("eto-sterilizer")
+                          ? "object-contain p-4"
+                          : "object-cover",
+                      )}
                     />
                   ))}
                 </div>
@@ -1302,7 +1372,12 @@ export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowca
                       fill
                       loading="eager"
                       sizes={CENTER_IMAGE_SIZES}
-                      className="object-cover opacity-0"
+                      className={cn(
+                        "opacity-0",
+                        prod.slug.startsWith("eto-sterilizer")
+                          ? "object-contain p-4"
+                          : "object-cover",
+                      )}
                     />
                   ))}
                 </div>

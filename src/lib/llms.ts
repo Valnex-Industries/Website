@@ -1,9 +1,11 @@
+import { DIVISIONS, divisionHref } from "@/lib/divisions";
 import { inquiryHref, productHref, type Product } from "@/lib/products";
 import { getModelTables, type ModelTable } from "@/lib/product-models";
-import { PROCESSES, SECTORS } from "@/lib/industries";
+import { PHARMA_APPLICATIONS, PROCESSES, SECTORS } from "@/lib/industries";
 import {
   CATALOG_PDF,
   CONTACT,
+  GROUP_ENTITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
@@ -60,7 +62,8 @@ function industryLines(products: Product[]): string[] {
   return [
     "## Industries served",
     "",
-    `- Process cooling (chillers) for the ${new Intl.ListFormat("en-GB").format(SECTORS.map((s) => s.name.toLowerCase()))} industries.`,
+    "- Process cooling (chillers) for the " +
+      `${new Intl.ListFormat("en-GB").format(SECTORS.map((s) => s.name.toLowerCase()))} industries.`,
     ...PROCESSES.map((process) => {
       const machines = process.products
         .filter((slug) => titles.has(slug))
@@ -68,6 +71,37 @@ function industryLines(products: Product[]): string[] {
         .join(", ");
       return `- ${process.name}: ${machines}.`;
     }),
+    ...PHARMA_APPLICATIONS.map((app) => {
+      const machines = app.products
+        .filter((slug) => titles.has(slug))
+        .map((slug) => titles.get(slug))
+        .join(", ");
+      return `- ${app.name}: ${machines}.`;
+    }),
+    "",
+  ];
+}
+
+function divisionLines(): string[] {
+  return [
+    "## Manufacturing Divisions",
+    "",
+    ...DIVISIONS.map(
+      (d) => `- [${d.title}](${siteUrl(divisionHref(d.slug))}): ${d.summary}`,
+    ),
+    "",
+  ];
+}
+
+function ukGroupLines(): string[] {
+  const uk = GROUP_ENTITIES.uk;
+  return [
+    "## Valnex UK Group",
+    "",
+    `- [${uk.legalName} (${uk.countryLabel})](${siteUrl(uk.href)}): ${uk.summary}`,
+    `- Company Number: ${uk.registration.companyNumber} (${uk.registration.companyType}, incorporated ${uk.registration.incorporated}).`,
+    `- Registered Office: ${uk.registeredOffice.full}`,
+    `- Services: ${uk.services.join("; ")}.`,
     "",
   ];
 }
@@ -85,10 +119,14 @@ export function llmsIndex(products: Product[]): string {
       (p) => `- [${p.title}](${siteUrl(productHref(p.slug))}): ${p.summary}`,
     ),
     "",
+    ...divisionLines(),
+    ...ukGroupLines(),
     ...industryLines(products),
     "## Key pages",
     "",
     `- [Home](${siteUrl("/")}): Company overview and full product range.`,
+    `- [Divisions](${siteUrl("/divisions")}): Plastic Division and Pharmaceutical & Medical Division overview.`,
+    `- [Valnex UK Group](${siteUrl("/uk")}): ${GROUP_ENTITIES.uk.legalName} UK registration, services, and equipment support.`,
     `- [About](${siteUrl("/about")}): Company background, plant location in Ahmedabad, manufacturing standards and team.`,
     `- [Inquiry](${siteUrl("/inquiry")}): Technical inquiry form. Accepts a drawing link, duty cycle, target volume and timeline.`,
     `- [Download Portfolio (PDF)](${siteUrl(CATALOG_PDF.href)}): Full equipment showcase and catalog PDF.`,
@@ -190,6 +228,8 @@ export function llmsFull(products: Product[]): string {
     "",
     ...contactLines(),
     "",
+    ...divisionLines(),
+    ...ukGroupLines(),
     "## What is published",
     "",
     ...specCoverageLines(products),

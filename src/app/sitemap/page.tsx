@@ -5,9 +5,10 @@ import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { CatalogDownloadTrigger } from "@/components/CatalogDownloadModal";
 import { productHref } from "@/lib/products";
 import { breadcrumbSchema } from "@/lib/schema";
-import { CATALOG_PDF, SITE_NAME } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 import { getProducts } from "@/services/content";
 
 export const revalidate = 300;
@@ -38,6 +39,26 @@ const CORE_PAGES = [
     label: "Home",
     href: "/",
     note: "Company overview, interactive product showcase, engineering strengths, and industries served.",
+  },
+  {
+    label: "Manufacturing Divisions",
+    href: "/divisions",
+    note: "Overview of Valnex Plastic Division and Pharmaceutical & Medical Division.",
+  },
+  {
+    label: "Plastic Division",
+    href: "/divisions/plastic",
+    note: "Chillers, mould temperature controllers, dryers, loaders, feeders, granulators, and laser markers.",
+  },
+  {
+    label: "Pharmaceutical & Medical Division",
+    href: "/divisions/pharmaceutical",
+    note: "Vertical & Horizontal ETO gas sterilizers (55–250 L), 6-stage cycles, and cleanroom utilities.",
+  },
+  {
+    label: "Valnex UK Group · VALNEX LTD",
+    href: "/uk",
+    note: "UK group registration (Co. No. 15764515, Harrow), installation, repair, and electrical engineering.",
   },
   {
     label: `About ${SITE_NAME}`,
@@ -182,11 +203,7 @@ export default async function SitemapPage() {
               </h2>
               <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
                 <li>
-                  <a
-                    href={CATALOG_PDF.href}
-                    download={CATALOG_PDF.filename}
-                    className="group flex items-start justify-between gap-4 py-4 transition-colors"
-                  >
+                  <CatalogDownloadTrigger className="group flex items-start justify-between gap-4 py-4 transition-colors">
                     <div>
                       <span className="text-base font-bold text-white transition-colors group-hover:text-[#f97316]">
                         Download Portfolio (PDF)
@@ -200,7 +217,7 @@ export default async function SitemapPage() {
                       size={16}
                       className="mt-1 shrink-0 text-white/40 transition-transform group-hover:translate-y-0.5 group-hover:text-[#f97316]"
                     />
-                  </a>
+                  </CatalogDownloadTrigger>
                 </li>
               </ul>
             </Reveal>

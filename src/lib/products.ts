@@ -11,6 +11,8 @@
  * for, so an unfinished entry looks unfinished instead of looking wrong.
  */
 
+import type { DivisionSlug } from "@/lib/divisions";
+
 /** Declared as a literal tuple so `ProductSlug` stays a union rather than
  *  widening to `string`. The inquiry form's `InquiryProduct` builds on it. */
 export const PRODUCT_SLUGS = [
@@ -22,6 +24,8 @@ export const PRODUCT_SLUGS = [
   "mould-temp",
   "dehumidifier",
   "hot-air-dryer",
+  "eto-sterilizer-vertical",
+  "eto-sterilizer-horizontal",
   "hot-air-hopper-loader",
 ] as const;
 
@@ -44,6 +48,10 @@ export interface Product {
   slug: ProductSlug;
   /** Zero-padded position, shown on the homepage cards. */
   index: string;
+  /** Primary manufacturing division. */
+  division?: DivisionSlug;
+  /** Divisions where this line is applicable (e.g. chillers & dehumidifier serve both). */
+  subDivisions?: readonly DivisionSlug[];
   title: string;
   /** One line. Used on cards and as the page meta description. */
   summary: string;
@@ -107,6 +115,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "chillers",
     index: "01",
+    division: "plastic",
+    subDivisions: ["plastic", "pharmaceutical"],
     title: "Air/Water Cooled Chillers",
     summary:
       "Industrial cooling systems designed for precision temperature control and maximum uptime.",
@@ -137,6 +147,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "flake-cutter",
     index: "02",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Flake Cutter",
     summary:
       "High-performance size reduction equipment for consistent, clean flake processing.",
@@ -164,6 +176,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "hopper-loader",
     index: "03",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Vacuum Hopper Loader",
     summary:
       "Vacuum hopper loaders from 30 to 1200 kg/h for conveying granules straight to the machine.",
@@ -190,6 +204,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "laser-marking",
     index: "04",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Laser Marking Machine",
     summary:
       "High-speed, precision marking systems for permanent part identification and traceability.",
@@ -218,6 +234,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "volumetric-feeder",
     index: "05",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Volumetric Feeder",
     summary:
       "Volumetric masterbatch dosing from 0.004 to 73 kg/h, in five screw sizes.",
@@ -240,11 +258,13 @@ export const PRODUCTS: Product[] = [
   {
     slug: "mould-temp",
     index: "06",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Temperature Control Unit",
     summary:
       "Critical thermal regulation units to maintain precise mould conditions.",
     description:
-      "Two series on one frame: five oil-circulating models reaching 180 °C and four water-circulating models reaching 95 °C. Choice of medium is set by the temperature the process needs rather than by unit size — a water model and an oil model of the same heating capacity share their pump, flow and tank.",
+      "Two series on one frame: five oil-circulating models reaching 180 °C and four water-circulating models reaching 95 °C. Choice of medium is set by the temperature the process needs rather than by unit size, so a water model and an oil model of the same heating capacity share their pump, flow and tank.",
     image: "/products/product-temperature-control-unit.webp",
     gallery: [],
     tags: ["Thermal", "Regulation"],
@@ -265,6 +285,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "dehumidifier",
     index: "07",
+    division: "plastic",
+    subDivisions: ["plastic", "pharmaceutical"],
     title: "Dehumidifier",
     summary:
       "SS 304 industrial dehumidifiers extracting 200 to 500 litres of moisture a day.",
@@ -292,6 +314,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "hot-air-dryer",
     index: "08",
+    division: "plastic",
+    subDivisions: ["plastic"],
     title: "Hot Air Hopper Dryer",
     summary:
       "Hopper dryers from 60 to 800 litres for consistent pre-drying ahead of the press.",
@@ -310,6 +334,69 @@ export const PRODUCTS: Product[] = [
     ],
     applications: ["Injection moulding", "Extrusion", "Blow moulding"],
     specSheet: "/catalog/spec-sheets/hot-air-dryer.webp",
+  },
+  {
+    slug: "eto-sterilizer-vertical",
+    index: "09",
+    division: "pharmaceutical",
+    subDivisions: ["pharmaceutical"],
+    title: "Vertical ETO Sterilizer",
+    summary:
+      "Floor-standing Ethylene Oxide gas sterilizers from 55 to 250 L with Warm (55 °C) and Cold (38 °C) cycles.",
+    description:
+      "Seven floor-standing Ethylene Oxide gas sterilizer models from VAL-ETO-EDGE 55L to VAL-ETO-PRO 250L (2.0 to 9.0 FT chamber volume) for medical devices, pharmaceuticals, and heat- or moisture-sensitive products. Each 230 V unit runs a pre-programmed six-stage cycle with Warm (55 °C) and Cold (38 °C) modes, an automatic display-locked door, USB batch record storage, a built-in thermal printer, and an oil-free vacuum pump.",
+    image: "/assets/eto/eto-vertical.webp",
+    gallery: [
+      "/assets/eto/eto-vertical.webp",
+      "/assets/eto/eto-vertical-front.webp",
+    ],
+    tags: ["Pharmaceutical", "ETO Sterilization", "Vertical"],
+    specs: [
+      { label: "Models", value: "VAL-ETO-EDGE 55L – VAL-ETO-PRO 250L (7)" },
+      { label: "Chamber volume", value: "55 – 250 L (2.0 – 9.0 FT)" },
+      { label: "Chamber dimension", value: '12" × 12" × 24" – 18" × 18" × 48"' },
+      { label: "Power", value: "1.5 – 3.0 kW" },
+      { label: "Voltage", value: "230 V" },
+      { label: "Sterilization cycles", value: "Warm 55 °C / Cold 38 °C (6 stages)" },
+      { label: "Vacuum & controls", value: "Oil-free vacuum pump · Touch display · USB · Thermal printer" },
+    ],
+    applications: [
+      "Single-use medical device sterilization (syringes, catheters, IV sets, surgical kits)",
+      "Hospital CSSD & surgical centre heat-sensitive instruments",
+      "Pharmaceutical & biotech sterile packaging and closures",
+      "Electronics, cosmetics, research labs & regulated dry food ingredients",
+    ],
+  },
+  {
+    slug: "eto-sterilizer-horizontal",
+    index: "10",
+    division: "pharmaceutical",
+    subDivisions: ["pharmaceutical"],
+    title: "Horizontal ETO Sterilizer",
+    summary:
+      "Compact horizontal Ethylene Oxide gas sterilizers (55–125 L) for hospitals, CSSDs, and laboratories.",
+    description:
+      "Three compact horizontal Ethylene Oxide gas sterilizer models (VAL-ETO-EDGE 55L, 85L, and 125L; 2.0 to 4.5 FT chamber volume) designed for hospitals, central sterile services departments (CSSDs), and laboratories. Built around a 230 V, 1.5–2.0 kW chassis with pre-programmed Warm (55 °C) and Cold (38 °C) six-stage cycles, automatic display-locked door, USB data transfer, built-in thermal printer, and an oil-free vacuum pump.",
+    image: "/assets/eto/eto-horizontal.webp",
+    gallery: [
+      "/assets/eto/eto-horizontal.webp",
+      "/assets/eto/eto-horizontal-front.webp",
+    ],
+    tags: ["Pharmaceutical", "ETO Sterilization", "Horizontal"],
+    specs: [
+      { label: "Models", value: "VAL-ETO-EDGE 55L / 85L / 125L (3)" },
+      { label: "Chamber volume", value: "55 – 125 L (2.0 – 4.5 FT)" },
+      { label: "Chamber dimension", value: '12" × 12" × 24" – 12" × 12" × 54"' },
+      { label: "Power", value: "1.5 – 2.0 kW" },
+      { label: "Voltage", value: "230 V" },
+      { label: "Sterilization cycles", value: "Warm 55 °C / Cold 38 °C (6 stages)" },
+      { label: "Vacuum & controls", value: "Oil-free vacuum pump · Touch display · USB · Thermal printer" },
+    ],
+    applications: [
+      "Hospital CSSD & surgical centres (endoscopes, plastic & electronic instruments)",
+      "Research & laboratory plasticware sterilization",
+      "Pharmaceutical & biotech heat-sensitive components",
+    ],
   },
 ];
 
@@ -366,6 +453,16 @@ export const PRODUCT_SEO: Partial<
     description:
       "SS 304 industrial dehumidifiers extracting 200–500 litres a day at 30 °C and 80 % RH, covering up to 3000 sq ft. Made by Valnex Industries Private Limited, Ahmedabad.",
   },
+  "eto-sterilizer-vertical": {
+    title: "Vertical ETO Sterilizer, 55–250 L | Valnex Industries Private Limited",
+    description:
+      "Floor-standing Ethylene Oxide gas sterilizers from 55 to 250 L (VAL-ETO-EDGE & VAL-ETO-PRO) with 6-stage Warm/Cold cycles, USB & thermal printer. Valnex Industries, Ahmedabad.",
+  },
+  "eto-sterilizer-horizontal": {
+    title: "Horizontal ETO Sterilizer, 55–125 L | Valnex Industries Private Limited",
+    description:
+      "Compact horizontal Ethylene Oxide gas sterilizers (VAL-ETO-EDGE 55L, 85L, 125L) for hospitals, CSSDs, labs, and pharmaceutical plants. Made by Valnex Industries, Ahmedabad.",
+  },
 };
 
 export function productHref(slug: ProductSlug): string {
@@ -387,6 +484,13 @@ export function getProduct(slug: string): Product | undefined {
 /** Prefilled inquiry for a specific product, used by the product page CTA.
  *  Uses a fragment rather than `?product=` so crawlers consolidate all product
  *  CTA links onto canonical `/inquiry` instead of indexing 8 parameter URLs. */
-export function inquiryHref(slug: ProductSlug): string {
-  return `/inquiry#product=${slug}`;
+export function inquiryHref(slug?: ProductSlug, region?: "india" | "uk"): string {
+  const parts: string[] = [];
+  if (slug) parts.push(`product=${slug}`);
+  if (region) parts.push(`region=${region}`);
+  return parts.length > 0 ? `/inquiry#${parts.join("&")}` : "/inquiry";
+}
+
+export function ukInquiryHref(slug?: ProductSlug): string {
+  return inquiryHref(slug, "uk");
 }

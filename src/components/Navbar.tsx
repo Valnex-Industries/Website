@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown, Download } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Globe } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/utils/cn";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -11,15 +11,21 @@ import { SITE_NAME } from "@/lib/site";
 import { useHashNav } from "@/lib/use-hash-nav";
 import { DRAWER_TRANSITION, MENU_IN, MENU_OUT, PANEL_EASE } from "@/lib/motion";
 import { ProductsMegaMenu } from "./ProductsMegaMenu";
+import { DivisionsMegaMenu } from "./DivisionsMegaMenu";
+import { GroupUtilityBar } from "./GroupUtilityBar";
 import { MobileNav } from "./MobileNav";
 import { useWhatsAppHref } from "@/lib/use-whatsapp-href";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { useCatalogModal } from "@/components/CatalogDownloadModal";
+
+type HeaderPanel = "Products" | "Divisions" | "Group" | null;
 
 export function Navbar() {
+  const { openCatalogModal } = useCatalogModal();
   const whatsapp = useWhatsAppHref();
   const [open, setOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [activePanel, setActivePanel] = useState<HeaderPanel>(null);
   /** Hover menus are a mouse affordance. On touch they latch open and swallow
    *  the first tap, so they are only wired up for real pointers. */
   const [canHover, setCanHover] = useState(false);
@@ -33,6 +39,7 @@ export function Navbar() {
   const [menuMounted, setMenuMounted] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const groupTriggerRef = useRef<HTMLButtonElement>(null);
   const navigate = useHashNav();
   const reduceMotion = useReducedMotion();
 
@@ -68,7 +75,19 @@ export function Navbar() {
     return () => query.removeEventListener("change", update);
   }, []);
 
-  const isLightMode = activeDropdown !== null;
+  useEffect(() => {
+    if (activePanel === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const wasGroup = activePanel === "Group";
+      setActivePanel(null);
+      if (wasGroup) groupTriggerRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [activePanel]);
+
+  const isLightMode = activePanel !== null;
   /* Text, icons, white bar, and dropdown sheet all share MENU_IN (380ms) and
      MENU_OUT (240ms) on PANEL_EASE so nothing flashes white ahead of the menu. */
   const tone = isLightMode
@@ -77,7 +96,7 @@ export function Navbar() {
 
   return (
     <header
-      onMouseLeave={() => setActiveDropdown(null)}
+      onMouseLeave={() => setActivePanel(null)}
       className={cn(
         /* No background, filter or transform on the header itself. A
            backdrop-filter here made the header the containing block for the
@@ -162,14 +181,21 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex h-full">
+        <nav className="hidden items-center gap-0.5 xl:flex h-full">
           {NAV_ITEMS.map((link) => {
+            const panelName: HeaderPanel =
+              link.label === "Products" || link.label === "Divisions"
+                ? link.label
+                : null;
+            const isPanelOpen = panelName !== null && activePanel === panelName;
             const linkClass = cn(
-              "group flex items-center gap-1.5 whitespace-nowrap px-3.5 py-7 text-[13.5px] 2xl:text-sm font-bold tracking-wide transition-colors",
+              "group flex items-center gap-1 whitespace-nowrap px-2.5 2xl:px-3.5 py-7 text-[13px] 2xl:text-sm font-bold tracking-wide transition-colors",
               tone,
-              isLightMode
-                ? "text-[color:var(--brand-ink)]/70 hover:text-[#f97316]"
-                : "text-white/85 hover:text-white",
+              isPanelOpen
+                ? "text-[#f97316]"
+                : isLightMode
+                  ? "text-[color:var(--brand-ink)]/75 hover:text-[#f97316]"
+                  : "text-white/85 hover:text-white",
             );
 
             return (
@@ -178,16 +204,18 @@ export function Navbar() {
                 className="h-full flex items-center"
                 onMouseEnter={() => {
                   if (!canHover) return;
-                  setActiveDropdown(link.children ? link.label : null);
+                  setActivePanel(panelName);
                 }}
               >
                 {link.download ? (
-                  <a
-                    href={link.href}
-                    download={link.download}
+                  <button
+                    type="button"
                     aria-label={link.label}
                     title={link.label}
-                    onClick={() => setActiveDropdown(null)}
+                    onClick={() => {
+                      setActivePanel(null);
+                      openCatalogModal();
+                    }}
                     className={linkClass}
                   >
                     {link.shortLabel ?? link.label}
@@ -196,12 +224,13 @@ export function Navbar() {
                       strokeWidth={2.2}
                       className="opacity-70 transition-transform group-hover:translate-y-0.5"
                     />
-                  </a>
+                  </button>
                 ) : (
                   <Link
                     href={link.href}
+                    aria-expanded={panelName ? isPanelOpen : undefined}
                     onClick={(e) =>
-                      navigate(e, link.href, () => setActiveDropdown(null))
+                      navigate(e, link.href, () => setActivePanel(null))
                     }
                     className={linkClass}
                   >
@@ -210,7 +239,10 @@ export function Navbar() {
                       <ChevronDown
                         size={14}
                         strokeWidth={2.2}
-                        className="opacity-65 transition-transform group-hover:translate-y-0.5"
+                        className={cn(
+                          "opacity-65 transition-transform",
+                          isPanelOpen ? "rotate-180" : "group-hover:translate-y-0.5",
+                        )}
                       />
                     )}
                   </Link>
@@ -220,11 +252,48 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 xl:flex">
+        <div className="hidden items-center gap-2 xl:flex">
+          <button
+            ref={groupTriggerRef}
+            type="button"
+            aria-expanded={activePanel === "Group"}
+            aria-controls="group-utility-panel"
+            aria-label="Valnex Group: India and UK operations"
+            onMouseEnter={() => {
+              if (!canHover) return;
+              setActivePanel("Group");
+            }}
+            onClick={() =>
+              setActivePanel((current) => (current === "Group" ? null : "Group"))
+            }
+            className={cn(
+              "group flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] 2xl:text-sm font-semibold transition-colors active:scale-[0.98]",
+              tone,
+              activePanel === "Group"
+                ? "border-[#f97316]/60 bg-[#f97316]/10 text-[#f97316]"
+                : isLightMode
+                  ? "border-[color:var(--brand-ink)]/20 text-[color:var(--brand-ink)] hover:bg-black/5"
+                  : "border-white/35 text-white hover:bg-white/10",
+            )}
+          >
+            <Globe size={14} strokeWidth={2} className="text-[#f97316]" />
+            <span>IN &middot; UK</span>
+            <ChevronDown
+              size={14}
+              strokeWidth={2.2}
+              className={cn(
+                "opacity-70 transition-transform",
+                activePanel === "Group" && "rotate-180",
+              )}
+            />
+          </button>
           <Link
             href="/inquiry"
+            onMouseEnter={() => {
+              if (canHover) setActivePanel(null);
+            }}
             className={cn(
-              "group flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-[13.5px] 2xl:text-sm font-semibold transition-colors",
+              "group flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] 2xl:text-sm font-semibold transition-colors",
               tone,
               isLightMode
                 ? "border-[color:var(--brand-ink)]/20 text-[color:var(--brand-ink)] hover:bg-black/5"
@@ -244,8 +313,11 @@ export function Navbar() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
+            onMouseEnter={() => {
+              if (canHover) setActivePanel(null);
+            }}
             className={cn(
-              "group flex items-center gap-2.5 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] 2xl:text-sm font-bold transition-[transform,background-color,color] hover:-translate-y-0.5",
+              "group flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] 2xl:text-sm font-bold transition-[transform,background-color,color] hover:-translate-y-0.5",
               tone,
               /* Inverted in light mode: the bar turns white behind a mega
                  menu, so a white pill would vanish into it. */
@@ -297,12 +369,26 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Desktop mega menu: mounted from idle (or the first hover, whichever
-          comes first) and kept, so opening it is an animation, not a load. */}
-      {(menuMounted || activeDropdown === "Products") && (
+      {/* Desktop mega menus & collapsible Group drawer: mounted from idle (or
+          first open) and kept, so opening is a pure clip-path reveal. */}
+      {(menuMounted || activePanel === "Divisions") && (
+        <DivisionsMegaMenu
+          open={activePanel === "Divisions"}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+
+      {(menuMounted || activePanel === "Products") && (
         <ProductsMegaMenu
-          open={activeDropdown === "Products"}
-          onClose={() => setActiveDropdown(null)}
+          open={activePanel === "Products"}
+          onClose={() => setActivePanel(null)}
+        />
+      )}
+
+      {(menuMounted || activePanel === "Group") && (
+        <GroupUtilityBar
+          open={activePanel === "Group"}
+          onClose={() => setActivePanel(null)}
         />
       )}
 

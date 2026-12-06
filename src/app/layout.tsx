@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Analytics as PortalAnalytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { CatalogModalProvider } from "@/components/CatalogDownloadModal";
 import { Preloader } from "@/components/Preloader";
 import { RouteTransition } from "@/components/RouteTransition";
 import { JsonLd } from "@/components/JsonLd";
@@ -72,21 +73,26 @@ export const metadata: Metadata = {
     "mould temperature controller",
     "industrial dehumidifier",
     "plastic processing equipment",
+    "ETO sterilizer",
+    "ethylene oxide gas sterilizer",
+    "pharmaceutical sterilizer",
+    "VALNEX LTD UK",
     "Ahmedabad",
     "Gujarat",
     "India",
+    "Harrow United Kingdom",
   ],
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_HEADLINE} | ${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_HEADLINE} | ${SITE_NAME} · ${SITE_TAGLINE}`,
     description: SITE_META_DESCRIPTION,
     url: "/",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_HEADLINE} | ${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_HEADLINE} | ${SITE_NAME} · ${SITE_TAGLINE}`,
     description: SITE_META_DESCRIPTION,
   },
   /* Ownership proof for Google Search Console and Bing Webmaster Tools, which
@@ -151,7 +157,9 @@ export default function RootLayout({
         <JsonLd data={webSiteSchema()} />
         <Preloader />
         <RouteTransition />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <CatalogModalProvider>{children}</CatalogModalProvider>
+        </SmoothScroll>
         {/* Both inject nothing in dev and no-op off Vercel, so they are safe to
             leave mounted everywhere. Speed Insights reports field Core Web
             Vitals from real visitors — the number to watch is LCP. */}

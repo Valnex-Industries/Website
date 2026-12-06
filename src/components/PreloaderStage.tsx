@@ -32,7 +32,7 @@ export function PreloaderStage({
       <div className="w-[min(52vw,220px)] aspect-square">
         <LogoAnimation
           logoColor="#F6F7F9"
-          background="#0B32C4"
+          background="#02102e"
           duration={logoDuration}
           loop={false}
           showHint={false}

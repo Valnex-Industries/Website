@@ -11,11 +11,13 @@ import {
   BUSINESS,
   CONTACT,
   FOUNDING_DATE,
+  GROUP_ENTITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
+import { divisionHref, type Division } from "@/lib/divisions";
 import { inquiryHref, productHref, type Product } from "@/lib/products";
 import { absoluteImageUrl } from "@/lib/imagekit";
 
@@ -134,7 +136,7 @@ export function productSchema(product: Product) {
           primaryImageOfPage: {
             "@type": "ImageObject",
             url: imageUrl,
-            caption: `${product.title} — ${SITE_NAME}`,
+            caption: `${product.title} | ${SITE_NAME}`,
           },
         }
       : {}),
@@ -210,6 +212,96 @@ export function aboutPageSchema() {
       width: 1600,
       height: 1062,
       caption: `The ${SITE_NAME} team in Ahmedabad`,
+    },
+  };
+}
+
+export function divisionsOverviewSchema(divisions: readonly Division[]) {
+  const pageUrl = siteUrl("/divisions");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `Manufacturing Divisions | ${SITE_NAME}`,
+    description:
+      "Plastic Division auxiliary machinery and Pharmaceutical & Medical ETO sterilization systems manufactured by Valnex Industries Private Limited.",
+    isPartOf: { "@id": siteUrl("/#website") },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: divisions.length,
+      itemListElement: divisions.map((division, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: division.title,
+        url: siteUrl(divisionHref(division.slug)),
+      })),
+    },
+  };
+}
+
+export function divisionSchema(division: Division, products: readonly Product[]) {
+  const pageUrl = siteUrl(divisionHref(division.slug));
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `${division.title} | ${SITE_NAME}`,
+    description: division.summary,
+    isPartOf: { "@id": siteUrl("/#website") },
+    mainEntity: {
+      "@type": "ItemList",
+      name: `${division.title} equipment`,
+      numberOfItems: products.length,
+      itemListElement: products.map((product, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: product.title,
+        url: siteUrl(productHref(product.slug)),
+      })),
+    },
+  };
+}
+
+/**
+ * /uk schema grounded strictly in verified VALNEX LTD facts.
+ * Unconfirmed fields (listing profile, phone, email) are omitted.
+ */
+export function ukGroupSchema() {
+  const uk = GROUP_ENTITIES.uk;
+  const pageUrl = siteUrl("/uk");
+  const ukOrgId = `${pageUrl}#organization`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `${uk.legalName} | Valnex UK Group`,
+    description: uk.summary,
+    isPartOf: { "@id": siteUrl("/#website") },
+    about: { "@id": ukOrgId },
+    mainEntity: {
+      "@type": "Organization",
+      "@id": ukOrgId,
+      name: uk.legalName,
+      url: pageUrl,
+      description: uk.summary,
+      foundingDate: "2024-06-06",
+      identifier: uk.registration.companyNumber,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: uk.registeredOffice.street,
+        addressLocality: uk.registeredOffice.locality,
+        addressRegion: uk.registeredOffice.region,
+        postalCode: uk.registeredOffice.postalCode,
+        addressCountry: uk.registeredOffice.country,
+      },
+      areaServed: "GB",
+      ...(uk.contact.email ? { email: uk.contact.email } : {}),
+      ...(uk.contact.phones[0] ? { telephone: uk.contact.phones[0] } : {}),
+      ...(uk.listing.profileUrl ? { sameAs: [uk.listing.profileUrl] } : {}),
     },
   };
 }

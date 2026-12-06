@@ -6,12 +6,13 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight, ChevronRight, Download, Minus, Plus } from "lucide-react";
 import { useLenis } from "lenis/react";
-import { NAV_ITEMS, UTILITY_LINKS, type NavItem } from "@/lib/nav";
+import { GROUP_LINKS, NAV_ITEMS, UTILITY_LINKS, type NavItem } from "@/lib/nav";
 import { useHashNav } from "@/lib/use-hash-nav";
 import { cn } from "@/utils/cn";
 import { DRAWER_TRANSITION, PANEL_EASE } from "@/lib/motion";
 import { useWhatsAppHref } from "@/lib/use-whatsapp-href";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { useCatalogModal } from "@/components/CatalogDownloadModal";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -272,10 +273,18 @@ function DrawerAccordion({
   reduceMotion: boolean;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const drawerItems: NavItem[] = [
+    ...NAV_ITEMS,
+    {
+      label: "Valnex Group · India & UK",
+      href: "/uk",
+      children: GROUP_LINKS,
+    },
+  ];
 
   return (
     <nav className="mt-4">
-      {NAV_ITEMS.map((item) => (
+      {drawerItems.map((item) => (
         <motion.div key={item.label} variants={rowVariants}>
           <DrawerRow
             item={item}
@@ -312,13 +321,17 @@ function DrawerRow({
 }) {
   const panelId = `drawer-${item.label.replace(/\s+/g, "-").toLowerCase()}`;
 
+  const { openCatalogModal } = useCatalogModal();
+
   if (item.download) {
     return (
-      <a
-        href={item.href}
-        download={item.download}
-        onClick={onDownload}
-        className="flex min-h-[64px] items-center justify-between gap-4 border-b border-[color:var(--brand-ink)]/12 py-5 text-base font-bold tracking-wide text-[color:var(--brand-ink)] transition-colors hover:text-[#f97316]"
+      <button
+        type="button"
+        onClick={() => {
+          onDownload();
+          openCatalogModal();
+        }}
+        className="flex min-h-[64px] w-full items-center justify-between gap-4 border-b border-[color:var(--brand-ink)]/12 py-5 text-left text-base font-bold tracking-wide text-[color:var(--brand-ink)] transition-colors hover:text-[#f97316]"
       >
         <span>{item.label}</span>
         <span className="flex shrink-0 items-center gap-2 text-[color:var(--brand-ink)]/55">
@@ -327,7 +340,7 @@ function DrawerRow({
           </span>
           <Download size={18} strokeWidth={1.8} />
         </span>
-      </a>
+      </button>
     );
   }
 
@@ -422,13 +435,25 @@ function DrawerRow({
                   >
                     {child.image ? (
                       <>
-                        <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[#08131f]">
+                        <span
+                          className={cn(
+                            "relative h-16 w-16 shrink-0 overflow-hidden rounded-lg",
+                            child.division === "pharmaceutical"
+                              ? "border border-black/10 bg-white"
+                              : "bg-[#08131f]",
+                          )}
+                        >
                           <CdnImage
                             src={child.image}
                             alt=""
                             fill
                             sizes="64px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            className={cn(
+                              "transition-transform duration-500 group-hover:scale-105",
+                              child.division === "pharmaceutical"
+                                ? "object-contain p-1"
+                                : "object-cover",
+                            )}
                           />
                         </span>
                         <span className="leading-snug">{child.label}</span>

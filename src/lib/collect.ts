@@ -7,10 +7,19 @@ const ENDPOINT = "/api/collect";
  * (pageviews, Core Web Vitals, and page-to-page route transition timing).
  * Not persisted in cookies or localStorage, so closing the tab ends the session.
  */
-export const SESSION_ID =
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : Math.random().toString(36).slice(2);
+function createSessionId(): string {
+  if (typeof crypto === "undefined") {
+    return "no-crypto";
+  }
+  if (typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export const SESSION_ID = createSessionId();
 
 /**
  * Dispatches a non-blocking telemetry payload to `/api/collect`.

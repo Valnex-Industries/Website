@@ -57,7 +57,7 @@ export async function subscribeAction(
   if (result.status === "already") {
     return {
       status: "success",
-      message: "You are already subscribed — nothing more to do.",
+      message: "You are already subscribed; nothing more to do.",
     };
   }
 
@@ -77,6 +77,6 @@ export async function subscribeAction(
 
   return {
     status: "success",
-    message: "Almost there — click the link in the email we just sent.",
+    message: "Almost there: click the link in the email we just sent.",
   };
 }

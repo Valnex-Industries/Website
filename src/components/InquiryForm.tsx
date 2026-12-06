@@ -178,26 +178,45 @@ export function InquiryForm() {
      component survives a failed submit, so the state preserves the pick. */
   const searchParams = useSearchParams();
   const requested = searchParams.get("product");
+  const requestedRegion = searchParams.get("region");
   const [product, setProduct] = useState<string>(
     PRODUCT_OPTIONS.some((o) => o.value === requested) ? requested! : "",
   );
+  const [region, setRegion] = useState<"india" | "uk" | "">(
+    requestedRegion === "uk" || requestedRegion === "india"
+      ? requestedRegion
+      : (state.values?.region ?? ""),
+  );
+  const [phoneCountry, setPhoneCountry] = useState<string>(
+    state.values?.phoneCountry ??
+      (requestedRegion === "uk" ? "GB" : DEFAULT_COUNTRY_CODE),
+  );
 
   useEffect(() => {
-    if (requested) return;
-    const readHashProduct = () => {
-      const hash = window.location.hash;
-      if (!hash.startsWith("#product=")) return;
-      const candidate = decodeURIComponent(hash.slice("#product=".length));
-      if (PRODUCT_OPTIONS.some((o) => o.value === candidate)) {
-        setProduct(candidate);
+    const readHashParams = () => {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) return;
+      const hashParams = new URLSearchParams(rawHash);
+      const hashProduct = hashParams.get("product");
+      if (
+        !requested &&
+        hashProduct &&
+        PRODUCT_OPTIONS.some((o) => o.value === hashProduct)
+      ) {
+        setProduct(hashProduct);
+      }
+      const hashRegion = hashParams.get("region");
+      if (hashRegion === "uk" || hashRegion === "india") {
+        setRegion(hashRegion);
+        if (hashRegion === "uk") setPhoneCountry("GB");
       }
     };
 
-    const frame = window.requestAnimationFrame(readHashProduct);
-    window.addEventListener("hashchange", readHashProduct);
+    const frame = window.requestAnimationFrame(readHashParams);
+    window.addEventListener("hashchange", readHashParams);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", readHashProduct);
+      window.removeEventListener("hashchange", readHashParams);
     };
   }, [requested]);
 
@@ -258,6 +277,7 @@ export function InquiryForm() {
             <a
               href={CATALOG_PDF.href}
               download={CATALOG_PDF.filename}
+              data-catalog-direct="true"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 border border-[color:var(--brand-blue)] bg-[color:var(--brand-blue)] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[color:var(--brand-blue-hover)] shadow-sm"
@@ -343,6 +363,25 @@ export function InquiryForm() {
         aria-hidden="true"
         className="pointer-events-none absolute h-0 w-0 opacity-0"
       />
+      <input type="hidden" name="region" value={region} />
+
+      {region === "uk" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border border-[#f97316]/35 bg-[#f97316]/[0.08] px-4 py-3 text-xs font-semibold text-[color:var(--brand-ink)]">
+          <span>
+            UK Group Inquiry · Tagged for VALNEX LTD, United Kingdom
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setRegion("");
+              setPhoneCountry(DEFAULT_COUNTRY_CODE);
+            }}
+            className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#f97316] hover:underline"
+          >
+            Clear UK tag
+          </button>
+        </div>
+      )}
 
       <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
         <div>
@@ -404,7 +443,8 @@ export function InquiryForm() {
               <select
                 name="phoneCountry"
                 aria-label="Country dialling code"
-                defaultValue={values?.phoneCountry ?? DEFAULT_COUNTRY_CODE}
+                value={phoneCountry}
+                onChange={(e) => setPhoneCountry(e.target.value)}
                 className={cn(
                   fieldClass(),
                   "w-[7.5rem] appearance-none pr-9 sm:w-[9rem]",
@@ -445,7 +485,7 @@ export function InquiryForm() {
         <legend className="eyebrow flex flex-wrap items-center gap-2 text-[color:var(--brand-blue)]">
           Which product
           <span className="normal-case tracking-normal text-[color:var(--brand-ink)]/40">
-            optional — tap again to clear
+            optional, tap again to clear
           </span>
         </legend>
         <div className="mt-4 flex flex-wrap gap-2.5">

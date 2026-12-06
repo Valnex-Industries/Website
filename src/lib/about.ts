@@ -36,7 +36,7 @@ export const ABOUT_PHOTOS: {
 
 export const ABOUT_HERO = {
   title: ["Made in Ahmedabad.", "Since 2021."],
-  lede: "We design and manufacture process equipment for plastics plants, all of it under one roof in Gujarat.",
+  lede: "We design and manufacture industrial process equipment and ETO sterilizers under one roof in Gujarat, with UK service support through VALNEX LTD.",
   /* Read under the photo once it has grown to fill the screen. */
   caption:
     "The Valnex team. Valnex Industries Private Limited was incorporated in Ahmedabad on 5 August 2021.",
@@ -51,10 +51,10 @@ export const ABOUT_HERO = {
 export const ABOUT_STORY = {
   heading: "Built for the lines that cannot stop.",
   paragraphs: [
-    "Valnex Industries Private Limited is an industrial equipment manufacturer in Ahmedabad, Gujarat. The company was incorporated on 5 August 2021 to build the auxiliary equipment that injection moulding, blow moulding and extrusion lines depend on: the machines that cool, dry, feed, regrind and mark around the press.",
+    "Valnex Industries Private Limited is an industrial equipment manufacturer in Ahmedabad, Gujarat. Incorporated on 5 August 2021, we serve both plastics processors and medical/pharmaceutical facilities: building the chillers, dryers, loaders, feeders, granulators, and laser markers around the press alongside Vertical and Horizontal Ethylene Oxide (ETO) gas sterilizers.",
     "Every Valnex machine is designed and manufactured in-house at our plant in Dhamatvan, on the Bakrol road outside Ahmedabad. Nothing in the range is bought in and rebadged, so the engineer who answers a question about a machine works where it is built.",
-    "The range runs from industrial chillers of 2 to 59 TR and mould temperature controllers working to 180 °C, through hot air dryers of 60 to 600 litres and flake cutters handling 100 to 1000 kg/h, to 30 W and 50 W fibre laser marking machines. Hopper loaders, volumetric feeders and dehumidifiers complete the line-up.",
-    "Keeping thermal management, materials processing and automation under one roof means each system is validated before it reaches a customer line. It also means one named contact, from the first drawing to delivery.",
+    "Our Plastic Division spans industrial chillers (2–65.5 TR), mould temperature controllers up to 180 °C, hot air dryers (60–800 L), flake cutters (100–1000 kg/h), hopper loaders, volumetric feeders, dehumidifiers, and 30 W / 50 W fibre laser markers. Our Pharmaceutical Division builds ETO sterilizers from 55 to 250 L with Warm (55 °C) and Cold (38 °C) cycles.",
+    "With group company VALNEX LTD (Harrow, England) handling UK installation, equipment repair, and electrical installation, every system is engineered in Ahmedabad and supported across India and the United Kingdom.",
   ],
 };
 
@@ -72,7 +72,7 @@ export const ABOUT_QUESTIONS_HEADING =
 export const ABOUT_VISION = {
   /* DRAFT: the owner to confirm or rewrite this sentence before merge. */
   statement:
-    "Plastics plants across India running on process equipment designed and built in India.",
+    "Industrial and pharmaceutical plants running on precision process equipment designed and built in India.",
   principles: [
     {
       title: "One roof",

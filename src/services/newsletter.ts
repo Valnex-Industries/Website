@@ -130,7 +130,7 @@ async function sendConfirmation(email: string, token: string): Promise<void> {
       "",
       confirmUrl,
       "",
-      "If you did not sign up, ignore this email — nothing will be sent to you.",
+      "If you did not sign up, ignore this email; nothing will be sent to you.",
       "",
       `${SITE_NAME} · ${CONTACT.address.full}`,
     ].join("\n"),
@@ -149,7 +149,7 @@ async function sendConfirmation(email: string, token: string): Promise<void> {
           </td>
         </tr></table>
         <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#5b6885;">
-          If you did not sign up, ignore this email — nothing will be sent to you.<br />
+          If you did not sign up, ignore this email; nothing will be sent to you.<br />
           ${SITE_NAME} · ${CONTACT.address.full}
         </p>
       </td></tr>

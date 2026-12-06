@@ -20,7 +20,7 @@ const TITLE =
   "About Valnex Industries Private Limited | Manufacturer in Ahmedabad Since 2021";
 
 const DESCRIPTION =
-  "Valnex Industries Private Limited designs and manufactures process equipment for plastics plants in Ahmedabad, Gujarat since 2021. Thermal management, materials processing and automation under one roof.";
+  "Valnex Industries Private Limited designs and manufactures industrial chillers, plastics auxiliary equipment, and pharmaceutical ETO sterilizers in Ahmedabad since 2021, with UK support via VALNEX LTD.";
 
 /* The team photo, whole, on brand-ink side panels. Set explicitly because a
    page-level openGraph object replaces the root one rather than merging

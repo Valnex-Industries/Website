@@ -21,7 +21,7 @@ export function generateImageMetadata({
     {
       id: "og",
       alt: product
-        ? `${product.title} — ${SITE_NAME}`
+        ? `${product.title} | ${SITE_NAME}`
         : `${SITE_NAME} product`,
       size,
       contentType: "image/png",

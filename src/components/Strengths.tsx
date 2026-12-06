@@ -30,8 +30,8 @@ function cards(productCount: number) {
   },
   {
     n: "03",
-    title: `${productCount} lines of production equipment`,
-    body: "Chillers, flake cutters, hopper loaders, laser marking, volumetric feeders, mould temperature controllers, dehumidifiers and hot air dryers.",
+    title: `${productCount} lines across two divisions`,
+    body: "Plastic auxiliaries (chillers, flake cutters, dryers, loaders, feeders, MTCs, dehumidifiers, laser marking) plus Pharmaceutical ETO sterilizers.",
     image: "/strength-section/strength-3.webp",
     alt: "A row of plastics auxiliary machines lined up on a showroom floor",
   },

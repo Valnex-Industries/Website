@@ -18,7 +18,10 @@ export function AboutVision() {
       />
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div>
-          <h2 id="vision-heading" className="eyebrow text-[color:var(--brand-ink)]/50">
+          <h2
+            id="vision-heading"
+            className="font-orbitron text-[clamp(0.95rem,1.4vw,1.125rem)] font-bold uppercase tracking-[0.22em] text-[#f97316]"
+          >
             Our vision
           </h2>
           <p className="font-orbitron mt-6 max-w-5xl text-[clamp(1.7rem,4.4vw,3.6rem)] font-black leading-[1.08] tracking-tight">

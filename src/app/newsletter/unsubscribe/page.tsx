@@ -48,7 +48,7 @@ export default async function UnsubscribePage({
               </h1>
               <p className="mt-4 text-sm leading-relaxed text-white/60">
                 We will not send you any more news or offers. Inquiries you send
-                us are unaffected — we will still reply to those.
+                us are unaffected, and we will still reply to those.
               </p>
             </>
           ) : (

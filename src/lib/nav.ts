@@ -2,18 +2,20 @@
  *  footer, so a link only ever has to be corrected in one place. The product
  *  links are derived from the catalogue in `lib/products.ts`. */
 
+import { DIVISIONS, divisionHref, type DivisionSlug } from "@/lib/divisions";
 import { PRODUCTS, productHref } from "@/lib/products";
-import { CATALOG_PDF } from "@/lib/site";
+import { CATALOG_PDF, GROUP_ENTITIES } from "@/lib/site";
 
 export type NavChild = {
   label: string;
   href: string;
   /** Thumbnail, used by the products lists in the mega menu and the drawer. */
   image?: string;
+  division?: DivisionSlug;
 };
 
 /** A child that is always rendered with artwork. */
-export type ProductLink = NavChild & { image: string };
+export type ProductLink = NavChild & { image: string; division: DivisionSlug };
 
 export type NavItem = {
   label: string;
@@ -29,14 +31,37 @@ export type NavItem = {
  *  with the fixed navbar resting over the section's top padding. */
 export const HEADER_OFFSET = 0;
 
+export const DIVISION_LINKS: NavChild[] = [
+  ...DIVISIONS.map((division) => ({
+    label: division.title,
+    href: divisionHref(division.slug),
+    division: division.slug,
+  })),
+  { label: "All Divisions Overview", href: "/divisions" },
+];
+
+export const GROUP_LINKS: NavChild[] = [
+  {
+    label: `${GROUP_ENTITIES.india.shortName} · Ahmedabad HQ`,
+    href: GROUP_ENTITIES.india.href,
+  },
+  {
+    label: `${GROUP_ENTITIES.uk.shortName} · ${GROUP_ENTITIES.uk.legalName}`,
+    href: GROUP_ENTITIES.uk.href,
+  },
+];
+
 export const PRODUCT_LINKS: ProductLink[] = PRODUCTS.map((product) => ({
   label: product.title,
   href: productHref(product.slug),
   image: product.image,
+  division: product.division ?? "plastic",
 }));
 
 export const COMPANY_LINKS: NavChild[] = [
   { label: "Company profile", href: "/#company" },
+  { label: "All divisions", href: "/divisions" },
+  { label: "Valnex UK · VALNEX LTD", href: "/uk" },
   { label: "About Valnex", href: "/about" },
   { label: "Our story", href: "/about#story" },
   { label: "Processes & applications", href: "/about#processes" },
@@ -49,6 +74,7 @@ export const NAV_ITEMS: NavItem[] = [
      beside it. A plain "Home" item is the link visitors look for, and gives
      every page a text link to the root. */
   { label: "Home", href: "/" },
+  { label: "Divisions", href: "/divisions", children: DIVISION_LINKS },
   { label: "Products", href: "/#products", children: PRODUCT_LINKS },
   { label: "Company Profile", href: "/#company" },
   { label: "About", href: "/about" },

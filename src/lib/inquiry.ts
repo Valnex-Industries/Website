@@ -55,6 +55,8 @@ export interface Inquiry {
   /** Form state only, so a rejected submit keeps the chosen country. Not a
    *  database column — `toRow` in inquiry-store.ts does not carry it. */
   phoneCountry: string;
+  /** Optional region route context ("india" | "uk" | ""), set from #region=uk. */
+  region?: "india" | "uk" | "";
   /** Optional and deselectable, so empty is a legitimate answer. */
   product: InquiryProduct | "";
   application: string;
@@ -80,6 +82,28 @@ export interface InquiryFormState {
 }
 
 export const INITIAL_INQUIRY_STATE: InquiryFormState = {
+  status: "idle",
+  message: "",
+  errors: {},
+};
+
+export interface CatalogRequestValues {
+  name: string;
+  email: string;
+}
+
+export type CatalogRequestErrors = Partial<
+  Record<keyof CatalogRequestValues, string>
+>;
+
+export interface CatalogRequestFormState {
+  status: "idle" | "success" | "error";
+  message: string;
+  errors: CatalogRequestErrors;
+  values?: Partial<CatalogRequestValues>;
+}
+
+export const INITIAL_CATALOG_REQUEST_STATE: CatalogRequestFormState = {
   status: "idle",
   message: "",
   errors: {},
@@ -114,9 +138,12 @@ export interface ParseResult {
  */
 export function parseInquiry(formData: FormData): ParseResult {
   const rawProduct = text(formData, "product");
+  const rawRegion = text(formData, "region");
   const rawVolume = text(formData, "volume");
   const rawTimeline = text(formData, "timeline");
   const consent = formData.get("consent") === "on";
+  const region: "india" | "uk" | "" =
+    rawRegion === "uk" || rawRegion === "india" ? rawRegion : "";
 
   /* Folded to E.164 here, before anything downstream sees it, so the value
      that reaches the table is either "+<digits>" or empty — never whatever a
@@ -135,6 +162,7 @@ export function parseInquiry(formData: FormData): ParseResult {
     company: text(formData, "company"),
     phone: phoneResult.error ? rawPhone : phoneResult.phone,
     phoneCountry,
+    region,
     /* Unrecognised falls back to empty, not to a guess: the field is optional,
        so "nothing chosen" is a truthful answer and beats inventing one. */
     product: isOption(PRODUCT_OPTIONS, rawProduct) ? rawProduct : "",
@@ -176,6 +204,28 @@ export function parseInquiry(formData: FormData): ParseResult {
   return { values, errors, consent };
 }
 
+/** Validates lightweight Name + Email catalog PDF requests. */
+export function parseCatalogRequest(formData: FormData): {
+  values: CatalogRequestValues;
+  errors: CatalogRequestErrors;
+} {
+  const values: CatalogRequestValues = {
+    name: text(formData, "name"),
+    email: text(formData, "email"),
+  };
+
+  const errors: CatalogRequestErrors = {};
+
+  if (values.name.length < 2) {
+    errors.name = "Please enter your name.";
+  }
+  if (!EMAIL_RE.test(values.email)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  return { values, errors };
+}
+
 /** Short, unambiguous reference an engineer can quote back on the phone. */
 export function makeReference(now: number = Date.now()): string {
   const stamp = now.toString(36).toUpperCase().slice(-4);
@@ -188,7 +238,7 @@ export function makeReference(now: number = Date.now()): string {
 
 /** Human label for an inquiry's product, or an em dash when none was chosen. */
 export function productLabel(value: InquiryProduct | ""): string {
-  if (!value) return "—";
+  if (!value) return "-";
   return PRODUCT_OPTIONS.find((o) => o.value === value)?.label ?? value;
 }
 
