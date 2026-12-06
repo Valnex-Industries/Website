@@ -8,9 +8,13 @@ const ENDPOINT = "/api/collect";
  * Not persisted in cookies or localStorage, so closing the tab ends the session.
  */
 export const SESSION_ID =
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : Math.random().toString(36).slice(2);
+  typeof crypto !== "undefined"
+    ? "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : Array.from(crypto.getRandomValues(new Uint8Array(16)))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("")
+    : "no-crypto";
 
 /**
  * Dispatches a non-blocking telemetry payload to `/api/collect`.
