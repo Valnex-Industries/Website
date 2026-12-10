@@ -7,7 +7,6 @@ import "./globals.css";
 import { Analytics as PortalAnalytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CatalogModalProvider } from "@/components/CatalogDownloadModal";
-import { Preloader } from "@/components/Preloader";
 import { RouteTransition } from "@/components/RouteTransition";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, webSiteSchema } from "@/lib/schema";
@@ -53,34 +52,58 @@ export const metadata: Metadata = {
      and still emit absolute ones, which is what crawlers require. */
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: `${SITE_HEADLINE} | ${SITE_NAME}`,
+    default: `${SITE_HEADLINE} | Valnex Industries`,
     /* Child routes set only their own name and inherit the suffix. */
-    template: `%s | ${SITE_NAME}`,
+    template: `%s | Valnex Industries`,
   },
   description: SITE_META_DESCRIPTION,
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   keywords: [
-    SITE_TAGLINE,
-    "Quality Excellence Commitment",
+    "industrial chiller manufacturer in India",
+    "industrial chiller manufacturer in Ahmedabad",
+    "industrial chiller manufacturer in Gujarat",
+    "process chiller manufacturer India",
+    "air cooled chiller manufacturer Ahmedabad",
+    "water cooled chiller manufacturer Gujarat",
     "industrial chillers",
     "air cooled chiller",
     "water cooled chiller",
+    "mould temperature controller",
     "flake cutter",
     "hopper loader",
-    "laser marking machine",
     "volumetric feeder",
-    "mould temperature controller",
+    "laser marking machine",
     "industrial dehumidifier",
-    "plastic processing equipment",
-    "ETO sterilizer",
-    "ethylene oxide gas sterilizer",
-    "pharmaceutical sterilizer",
-    "VALNEX LTD UK",
+    "plastic processing auxiliary equipment",
+    "ETO sterilizer manufacturer India",
+    "water chiller machine Ahmedabad",
+    "industrial chiller Vapi Daman Silvassa",
+    "industrial chiller Ankleshwar Bharuch Surat Vadodara",
+    "industrial chiller Himmatnagar Idar Patan Sidhpur",
+    "industrial chiller Saurashtra Rajkot Morbi Jamnagar",
+    "industrial chiller Prantij Dehgam Chiloda",
     "Ahmedabad",
     "Gujarat",
     "India",
-    "Harrow United Kingdom",
+    "Vapi",
+    "Daman",
+    "Silvassa",
+    "Ankleshwar",
+    "Bharuch",
+    "Idar",
+    "Himmatnagar",
+    "Prantij",
+    "Dehgam",
+    "Chiloda",
+    "Patan",
+    "Sidhpur",
+    "Surat",
+    "Vadodara",
+    "Saurashtra",
+    "Rajkot",
+    "VALNEX LTD UK",
+    SITE_TAGLINE,
   ],
   openGraph: {
     type: "website",
@@ -155,7 +178,6 @@ export default function RootLayout({
             one a crawler or answer engine lands on first. */}
         <JsonLd data={organizationSchema()} />
         <JsonLd data={webSiteSchema()} />
-        <Preloader />
         <RouteTransition />
         <SmoothScroll>
           <CatalogModalProvider>{children}</CatalogModalProvider>

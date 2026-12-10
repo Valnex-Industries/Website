@@ -39,12 +39,6 @@
   font-style: normal;
 }
 
-/* Set by the inline script in Preloader.tsx before the first paint, for a
-   repeat visit in the same session or a reduced-motion visitor. */
-html[data-intro="skip"] .vx-preloader {
-  display: none;
-}
-
 .font-bitcount {
   font-family: var(--font-bitcount);
   font-optical-sizing: auto;
@@ -222,7 +216,7 @@ h1, h2, h3, h4, h5, h6, .display-type {
   margin: 0 0 1.15em;
   font-size: 1rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
 }
 .article-body h2,
 .article-body h3,
@@ -246,7 +240,7 @@ h1, h2, h3, h4, h5, h6, .display-type {
 .article-body ol {
   margin: 0 0 1.15em;
   padding-left: 1.3em;
-  color: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
 }
 .article-body ul {
   list-style: disc;

@@ -153,22 +153,31 @@ export function DivisionCatalogGrid({
                 key={product.slug}
                 className="flex flex-col border border-[color:var(--brand-blue)]/15 bg-[#f8f9fa] shadow-xl shadow-black/15"
               >
-                <div aria-hidden="true" className="h-1 bg-[#f97316]" />
-
                 <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-12 sm:p-6">
                   <div
                     className={cn(
-                      "relative aspect-square w-full overflow-hidden border border-black/10 sm:col-span-5",
+                      "relative flex aspect-square w-full items-center justify-center overflow-hidden border border-black/10 sm:col-span-5",
                       isPharma ? "bg-white p-3" : "bg-[#08131f]",
                     )}
                   >
-                    <CdnImage
-                      src={product.image}
-                      alt={product.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 240px"
-                      className={isPharma ? "object-contain p-2" : "object-cover"}
-                    />
+                    {product.image ? (
+                      <CdnImage
+                        src={product.image}
+                        alt={product.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 240px"
+                        className={isPharma ? "object-contain p-2" : "object-cover"}
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center gap-2 px-4 text-center">
+                        <span className="font-orbitron text-2xl font-black tracking-[0.18em] text-[color:var(--brand-blue)]">
+                          {product.index}
+                        </span>
+                        <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.2em] text-[#f97316]">
+                          {product.tags[0] ?? "Med/Pharma"}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-col justify-between gap-4 sm:col-span-7">

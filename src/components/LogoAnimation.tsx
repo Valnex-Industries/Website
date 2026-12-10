@@ -43,7 +43,6 @@ export default function LogoAnimation({
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const shineRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -68,7 +67,6 @@ export default function LogoAnimation({
       containerRef,
       imageRef,
       shineRef,
-      glowRef,
       labelRef,
     ];
     refs.forEach((r) => {
@@ -98,7 +96,6 @@ export default function LogoAnimation({
         background,
         cursor: "pointer",
         userSelect: "none",
-        overflow: "hidden",
         position: "relative",
       }}
     >
@@ -115,22 +112,6 @@ export default function LogoAnimation({
           justifyContent: "center",
         }}
       >
-        {/* Soft atmospheric aura glow behind the 3D chrome emblem */}
-        <div
-          ref={glowRef}
-          style={{
-            position: "absolute",
-            inset: "-14%",
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle, rgba(0, 162, 255, 0.45) 0%, rgba(0, 71, 225, 0.2) 48%, transparent 72%)",
-            filter: "blur(22px)",
-            pointerEvents: "none",
-            opacity: ready ? undefined : 0,
-            animation: anim("vAura", "ease-in-out"),
-          }}
-        />
-
         {/* 3D Emblem Image with Scale & Shine Reveal */}
         <div
           ref={imageRef}
@@ -149,7 +130,7 @@ export default function LogoAnimation({
             sizes="300px"
             priority
             unoptimized
-            className="object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+            className="object-contain"
           />
 
           {/* Sweeping metallic specular light bar */}

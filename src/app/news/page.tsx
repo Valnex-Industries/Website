@@ -62,7 +62,7 @@ export default async function NewsPage() {
             <h1 className="font-orbitron mt-4 text-4xl leading-[1.05] font-bold md:text-6xl">
               News &amp; Offers
             </h1>
-            <p className="mt-5 max-w-2xl text-base text-white/60 md:text-lg">
+            <p className="mt-5 max-w-2xl text-base text-white md:text-lg">
               Product launches, price offers and announcements. Subscribe and we
               will send them to you as they happen.
             </p>
@@ -75,7 +75,7 @@ export default async function NewsPage() {
               <p className="font-orbitron text-lg font-semibold">
                 Nothing published yet
               </p>
-              <p className="mx-auto mt-3 max-w-md text-sm text-white/50">
+              <p className="mx-auto mt-3 max-w-md text-sm text-white/90">
                 Announcements will appear here. Subscribe below and you will get
                 the first one by email.
               </p>
@@ -174,7 +174,7 @@ function LeadCard({ post }: { post: NewsPost }) {
           {post.title}
         </h2>
         {post.excerpt ? (
-          <p className="text-sm leading-relaxed text-white/60 md:text-base">
+          <p className="text-sm leading-relaxed text-white md:text-base">
             {post.excerpt}
           </p>
         ) : null}
@@ -216,7 +216,7 @@ function PostCard({ post }: { post: NewsPost }) {
           {post.title}
         </h3>
         {post.excerpt ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-white/55">
+          <p className="line-clamp-3 text-sm leading-relaxed text-white">
             {post.excerpt}
           </p>
         ) : null}

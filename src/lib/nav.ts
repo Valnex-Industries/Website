@@ -14,8 +14,12 @@ export type NavChild = {
   division?: DivisionSlug;
 };
 
-/** A child that is always rendered with artwork. */
-export type ProductLink = NavChild & { image: string; division: DivisionSlug };
+/** A product child link preserving division & cross-division membership. */
+export type ProductLink = NavChild & {
+  image: string;
+  division: DivisionSlug;
+  subDivisions: readonly DivisionSlug[];
+};
 
 export type NavItem = {
   label: string;
@@ -56,6 +60,7 @@ export const PRODUCT_LINKS: ProductLink[] = PRODUCTS.map((product) => ({
   href: productHref(product.slug),
   image: product.image,
   division: product.division ?? "plastic",
+  subDivisions: product.subDivisions ?? [product.division ?? "plastic"],
 }));
 
 export const COMPANY_LINKS: NavChild[] = [
@@ -66,7 +71,6 @@ export const COMPANY_LINKS: NavChild[] = [
   { label: "Our story", href: "/about#story" },
   { label: "Processes & applications", href: "/about#processes" },
   { label: "Vision", href: "/about#vision" },
-  { label: "Request a Quote", href: "/inquiry" },
 ];
 
 export const NAV_ITEMS: NavItem[] = [

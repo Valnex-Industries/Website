@@ -49,8 +49,11 @@ export function PreloaderStage({
         className="mt-7 flex flex-col items-center font-orbitron text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black leading-[1.25] text-white uppercase tracking-[0.2em] text-center sm:mt-9"
       >
         <span className="pl-[0.2em]">Valnex Industries</span>
-        <span className="mt-2 pl-[0.28em] text-xs sm:text-sm md:text-base font-bold tracking-[0.28em] text-white/75">
+        <span className="mt-2 pl-[0.28em] text-xs sm:text-sm md:text-base font-bold tracking-[0.28em] text-white">
           Private Limited
+        </span>
+        <span className="mt-2.5 pl-[0.12em] text-[10px] sm:text-xs font-bold tracking-[0.14em] text-[#f97316]">
+          Quality &middot; Excellence &middot; Commitment
         </span>
       </motion.p>
 

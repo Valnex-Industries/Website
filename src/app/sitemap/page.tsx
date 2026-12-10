@@ -43,7 +43,7 @@ const CORE_PAGES = [
   {
     label: "Manufacturing Divisions",
     href: "/divisions",
-    note: "Overview of Valnex Plastic Division and Pharmaceutical & Medical Division.",
+    note: "Overview of Valnex Plastic Division and Med/Pharma Division.",
   },
   {
     label: "Plastic Division",
@@ -51,9 +51,9 @@ const CORE_PAGES = [
     note: "Chillers, mould temperature controllers, dryers, loaders, feeders, granulators, and laser markers.",
   },
   {
-    label: "Pharmaceutical & Medical Division",
+    label: "Med/Pharma Division",
     href: "/divisions/pharmaceutical",
-    note: "Vertical & Horizontal ETO gas sterilizers (55–250 L), 6-stage cycles, and cleanroom utilities.",
+    note: "Vertical & Horizontal ETO gas sterilizers (55–250 L), process chillers, dehumidifiers, ETO cartridges, self-sealing pouches, and packing rolls.",
   },
   {
     label: "Valnex UK Group · VALNEX LTD",
@@ -130,7 +130,7 @@ export default async function SitemapPage() {
             <h1 className="mt-4 max-w-3xl text-[clamp(2rem,6.5vw,4rem)] font-black leading-[1.02] tracking-tight text-white">
               Sitemap.
             </h1>
-            <p className="mt-6 max-w-2xl text-[15px] font-light leading-relaxed text-white/65 sm:text-base md:text-lg">
+            <p className="mt-6 max-w-2xl text-[15px] font-light leading-relaxed text-white sm:text-base md:text-lg">
               Every page, machine specification line, downloadable portfolio,
               and machine-readable index published by {SITE_NAME}.
             </p>
@@ -154,7 +154,7 @@ export default async function SitemapPage() {
                         <span className="text-base font-bold text-white transition-colors group-hover:text-[#f97316]">
                           {page.label}
                         </span>
-                        <p className="mt-1 text-xs font-light leading-relaxed text-white/55">
+                        <p className="mt-1 text-xs font-light leading-relaxed text-white/90">
                           {page.note}
                         </p>
                       </div>
@@ -183,7 +183,7 @@ export default async function SitemapPage() {
                         <span className="text-base font-bold text-white transition-colors group-hover:text-[#f97316]">
                           {product.title}
                         </span>
-                        <p className="mt-1 text-xs font-light leading-relaxed text-white/55">
+                        <p className="mt-1 text-xs font-light leading-relaxed text-white/90">
                           {product.summary}
                         </p>
                       </div>
@@ -208,7 +208,7 @@ export default async function SitemapPage() {
                       <span className="text-base font-bold text-white transition-colors group-hover:text-[#f97316]">
                         Download Portfolio (PDF)
                       </span>
-                      <p className="mt-1 text-xs font-light leading-relaxed text-white/55">
+                      <p className="mt-1 text-xs font-light leading-relaxed text-white/90">
                         Complete {SITE_NAME} product showcase and machinery
                         portfolio catalog.
                       </p>
@@ -237,7 +237,7 @@ export default async function SitemapPage() {
                         <span className="text-base font-bold text-white transition-colors group-hover:text-[#f97316]">
                           {item.label}
                         </span>
-                        <p className="mt-1 text-xs font-light leading-relaxed text-white/55">
+                        <p className="mt-1 text-xs font-light leading-relaxed text-white/90">
                           {item.note}
                         </p>
                       </div>

@@ -53,7 +53,7 @@ export const ABOUT_STORY = {
   paragraphs: [
     "Valnex Industries Private Limited is an industrial equipment manufacturer in Ahmedabad, Gujarat. Incorporated on 5 August 2021, we serve both plastics processors and medical/pharmaceutical facilities: building the chillers, dryers, loaders, feeders, granulators, and laser markers around the press alongside Vertical and Horizontal Ethylene Oxide (ETO) gas sterilizers.",
     "Every Valnex machine is designed and manufactured in-house at our plant in Dhamatvan, on the Bakrol road outside Ahmedabad. Nothing in the range is bought in and rebadged, so the engineer who answers a question about a machine works where it is built.",
-    "Our Plastic Division spans industrial chillers (2–65.5 TR), mould temperature controllers up to 180 °C, hot air dryers (60–800 L), flake cutters (100–1000 kg/h), hopper loaders, volumetric feeders, dehumidifiers, and 30 W / 50 W fibre laser markers. Our Pharmaceutical Division builds ETO sterilizers from 55 to 250 L with Warm (55 °C) and Cold (38 °C) cycles.",
+    "Our Plastic Division spans industrial chillers (2–65.5 TR), mould temperature controllers up to 180 °C, hot air dryers (60–800 L), flake cutters (100–1000 kg/h), hopper loaders, volumetric feeders, dehumidifiers, and 30 W / 50 W fibre laser markers. Our Med/Pharma Division builds ETO sterilizers (55 to 250 L with Warm 55 °C and Cold 38 °C cycles) alongside chillers, dehumidifiers, ETO cartridges, self-sealing pouches, and packing rolls.",
     "With group company VALNEX LTD (Harrow, England) handling UK installation, equipment repair, and electrical installation, every system is engineered in Ahmedabad and supported across India and the United Kingdom.",
   ],
 };

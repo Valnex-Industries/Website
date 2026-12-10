@@ -195,16 +195,16 @@ export function Strengths({
               <article className="overflow-hidden rounded-lg bg-[linear-gradient(180deg,#000_0%,#444_60%)] shadow-[0_40px_90px_-30px_rgba(2,16,46,0.6)]">
                 <div className="p-5 sm:p-6 lg:p-6">
                   <div className="flex items-center gap-3">
-                    <span className="eyebrow text-white/45">( {card.n} )</span>
-                    <span aria-hidden="true" className="h-px w-8 bg-white/25" />
-                    <span className="eyebrow text-white/70">Strengths</span>
+                    <span className="eyebrow text-white/85">( {card.n} )</span>
+                    <span aria-hidden="true" className="h-px w-8 bg-white/40" />
+                    <span className="eyebrow text-white">Strengths</span>
                   </div>
 
                   <h3 className="mt-4 text-[clamp(1.15rem,1.8vw,1.5rem)] font-black leading-[1.25] tracking-tight text-white lg:mt-5">
                     {card.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs font-light leading-relaxed text-white/60 sm:text-sm">
+                  <p className="mt-2.5 text-[13px] font-normal leading-relaxed text-white sm:text-base">
                     {card.body}
                   </p>
                 </div>

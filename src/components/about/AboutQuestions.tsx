@@ -80,7 +80,7 @@ export function AboutQuestions({ products }: { products: Product[] }) {
                   <dt className="text-base font-bold leading-snug text-white md:text-lg">
                     {item.question}
                   </dt>
-                  <dd className="mt-3 text-[15px] font-light leading-relaxed text-white/65">
+                  <dd className="mt-3 text-[15px] font-light leading-relaxed text-white">
                     {item.answer}
                   </dd>
                 </div>
@@ -89,7 +89,7 @@ export function AboutQuestions({ products }: { products: Product[] }) {
                 <dt className="text-base font-bold leading-snug text-white md:text-lg">
                   How do I get a quote?
                 </dt>
-                <dd className="mt-3 text-[15px] font-light leading-relaxed text-white/65">
+                <dd className="mt-3 text-[15px] font-light leading-relaxed text-white">
                   Send an{" "}
                   <Link
                     href="/inquiry"

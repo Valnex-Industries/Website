@@ -12,13 +12,25 @@ import {
   CONTACT,
   FOUNDING_DATE,
   GROUP_ENTITIES,
+  SCHEMA_CITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
   siteUrl,
 } from "@/lib/site";
+
+const AREA_SERVED = [
+  ...SCHEMA_CITIES.map((name) => ({ "@type": "City", name })),
+  { "@type": "AdministrativeArea", name: "Saurashtra" },
+  { "@type": "AdministrativeArea", name: "Kutch" },
+  { "@type": "State", name: "Gujarat" },
+  { "@type": "AdministrativeArea", name: "Dadra and Nagar Haveli and Daman and Diu" },
+  { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "United Kingdom" },
+];
 import { divisionHref, type Division } from "@/lib/divisions";
-import { inquiryHref, productHref, type Product } from "@/lib/products";
+import { PRODUCTS, inquiryHref, productHref, type Product } from "@/lib/products";
+import type { ProductFaq } from "@/lib/product-faqs";
 import { absoluteImageUrl } from "@/lib/imagekit";
 
 /** Stable @id so Product and Breadcrumb nodes can reference the same company. */
@@ -68,6 +80,28 @@ export function organizationSchema() {
       areaServed: "Worldwide",
       availableLanguage: ["English", "Hindi", "Gujarati"],
     })),
+    areaServed: AREA_SERVED,
+    knowsAbout: [
+      "Industrial Chillers",
+      "Air Cooled Chillers",
+      "Water Cooled Chillers",
+      "Process Cooling Systems",
+      "Mould Temperature Controllers",
+      "Plastic Processing Auxiliary Machinery",
+      "Ethylene Oxide Gas Sterilizers",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Industrial Chillers, Plastics Auxiliaries & ETO Sterilizers",
+      itemListElement: PRODUCTS.map((product) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: product.title,
+          url: siteUrl(productHref(product.slug)),
+        },
+      })),
+    },
     /* Everything below is emitted only once verified — see BUSINESS in
        lib/site.ts for why a guessed pin or guessed hours is worse than none. */
     ...(BUSINESS.geo
@@ -151,7 +185,7 @@ export function productSchema(product: Product) {
       url: pageUrl,
       ...(imageUrl ? { image: imageUrl } : {}),
       provider: { "@id": ORGANIZATION_ID },
-      areaServed: "Worldwide",
+      areaServed: AREA_SERVED,
       termsOfService: siteUrl("/terms-of-use"),
       availableChannel: {
         "@type": "ServiceChannel",
@@ -225,7 +259,7 @@ export function divisionsOverviewSchema(divisions: readonly Division[]) {
     url: pageUrl,
     name: `Manufacturing Divisions | ${SITE_NAME}`,
     description:
-      "Plastic Division auxiliary machinery and Pharmaceutical & Medical ETO sterilization systems manufactured by Valnex Industries Private Limited.",
+      "Plastic Division auxiliary machinery and Med/Pharma Division ETO sterilization systems, utilities, and consumables manufactured by Valnex Industries Private Limited.",
     isPartOf: { "@id": siteUrl("/#website") },
     mainEntity: {
       "@type": "ItemList",
@@ -303,6 +337,21 @@ export function ukGroupSchema() {
       ...(uk.contact.phones[0] ? { telephone: uk.contact.phones[0] } : {}),
       ...(uk.listing.profileUrl ? { sameAs: [uk.listing.profileUrl] } : {}),
     },
+  };
+}
+
+export function faqSchema(items: readonly ProductFaq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
 

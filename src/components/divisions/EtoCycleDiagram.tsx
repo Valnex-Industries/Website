@@ -92,7 +92,6 @@ export function EtoCycleDiagram() {
 
         <div className="lg:col-span-5">
           <div className="border border-[color:var(--brand-blue)]/15 bg-[#f8f9fa] shadow-2xl shadow-black/20">
-            <div aria-hidden="true" className="h-1 bg-[#f97316]" />
             <div className="space-y-6 p-6 sm:p-8">
               <div>
                 <span className="font-orbitron text-[11px] font-bold uppercase tracking-[0.2em] text-[#f97316]">

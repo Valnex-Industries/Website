@@ -83,7 +83,7 @@ export function ProductsMegaMenu({
               Products
             </h2>
             <p className="mt-2 text-sm font-medium text-[color:var(--brand-ink)]/50">
-              Plastic &amp; Pharmaceutical Divisions
+              Plastic &amp; Med/Pharma Divisions
             </p>
             <div className="mt-5 flex flex-col gap-2.5">
               <Link
@@ -98,7 +98,7 @@ export function ProductsMegaMenu({
                 onClick={onClose}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--brand-blue)] transition-colors hover:text-[#f97316]"
               >
-                Pharmaceutical Division · ETO
+                Med/Pharma Division · 7 items
               </Link>
             </div>
             <Link
@@ -132,22 +132,30 @@ export function ProductsMegaMenu({
                 </Link>
               </div>
               <div className="grid grid-cols-4 gap-x-4 gap-y-2.5">
-                {PRODUCT_LINKS.filter((p) => p.division !== "pharmaceutical").map((product) => (
+                {PRODUCT_LINKS.filter(
+                  (p) => p.subDivisions.includes("plastic") || p.division !== "pharmaceutical",
+                ).map((product) => (
                   <div key={product.label}>
                     <Link
                       href={product.href}
                       onClick={(e) => navigate(e, product.href, onClose)}
                       className="group flex min-h-20 items-center gap-3 rounded-xl p-2 transition-colors duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2"
                     >
-                      <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-lg bg-[#08131f]">
-                        <CdnImage
-                          src={product.image}
-                          alt={product.label}
-                          fill
-                          loading="eager"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          sizes="64px"
-                        />
+                      <div className="relative flex aspect-square w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#08131f]">
+                        {product.image ? (
+                          <CdnImage
+                            src={product.image}
+                            alt={product.label}
+                            fill
+                            loading="eager"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="64px"
+                          />
+                        ) : (
+                          <span className="font-orbitron text-[10px] font-bold uppercase tracking-wider text-white/75">
+                            PL
+                          </span>
+                        )}
                       </div>
                       <h3 className="text-xs font-bold leading-snug tracking-wide text-[color:var(--brand-ink)] transition-colors group-hover:text-[#f97316]">
                         {product.label}
@@ -161,33 +169,41 @@ export function ProductsMegaMenu({
             <div>
               <div className="mb-2.5 flex items-center justify-between border-b border-black/5 pb-2">
                 <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.2em] text-[#f97316]">
-                  02 · Pharmaceutical &amp; Medical Division
+                  02 · Med/Pharma Division
                 </span>
                 <Link
                   href="/divisions/pharmaceutical"
                   onClick={onClose}
                   className="text-[11px] font-bold text-[color:var(--brand-blue)] hover:text-[#f97316]"
                 >
-                  Open division &amp; cleanroom utilities
+                  Open Med/Pharma Division
                 </Link>
               </div>
               <div className="grid grid-cols-4 gap-x-4 gap-y-2.5">
-                {PRODUCT_LINKS.filter((p) => p.division === "pharmaceutical").map((product) => (
+                {PRODUCT_LINKS.filter((p) =>
+                  p.subDivisions.includes("pharmaceutical"),
+                ).map((product) => (
                   <div key={product.label}>
                     <Link
                       href={product.href}
                       onClick={(e) => navigate(e, product.href, onClose)}
                       className="group flex min-h-20 items-center gap-3 rounded-xl p-2 transition-colors duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2"
                     >
-                      <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-lg border border-black/10 bg-white">
-                        <CdnImage
-                          src={product.image}
-                          alt={product.label}
-                          fill
-                          loading="eager"
-                          className="object-contain p-1 transition-transform duration-500 group-hover:scale-105"
-                          sizes="64px"
-                        />
+                      <div className="relative flex aspect-square w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/10 bg-white">
+                        {product.image ? (
+                          <CdnImage
+                            src={product.image}
+                            alt={product.label}
+                            fill
+                            loading="eager"
+                            className="object-contain p-1 transition-transform duration-500 group-hover:scale-105"
+                            sizes="64px"
+                          />
+                        ) : (
+                          <span className="font-orbitron px-1 text-center text-[9px] font-bold uppercase tracking-wider text-[color:var(--brand-blue)]">
+                            MP
+                          </span>
+                        )}
                       </div>
                       <h3 className="text-xs font-bold leading-snug tracking-wide text-[color:var(--brand-ink)] transition-colors group-hover:text-[#f97316]">
                         {product.label}

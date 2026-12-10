@@ -192,6 +192,19 @@ export function SiteFooter() {
                       {CONTACT.email}
                     </a>
                   </li>
+                  <li className="pl-6">
+                    <Link
+                      href="/inquiry"
+                      className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--brand-blue)] transition-colors hover:text-[#f97316]"
+                    >
+                      Inquiry
+                      <ArrowRight
+                        size={12}
+                        strokeWidth={2.4}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
                 </ul>
               </div>
 

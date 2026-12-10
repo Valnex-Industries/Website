@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS } from "@/lib/products";
 
@@ -46,17 +47,43 @@ export function Manifesto({
                 removed with the stats above: the first is contradicted by the
                 2021 incorporation date, the second is a durability claim no
                 document supports. The voice is unchanged. */}
-            <p className="text-base font-light leading-relaxed text-white/75 sm:text-lg md:text-xl">
-              Valnex Industries Private Limited engineers the equipment a production line cannot
-              afford to lose: the chillers that hold tolerance under thermal
-              load, the volumetric feeders that cannot drift, the flake
-              cutters that keep cycling, and the ETO sterilizers built for
-              healthcare and pharmaceutical plants.
+            <p className="text-base font-normal leading-relaxed text-white md:text-lg">
+              Valnex Industries Private Limited manufactures in Ahmedabad, Gujarat,
+              India the equipment a production line cannot afford to lose: the{" "}
+              <Link
+                href="/products/chillers"
+                className="font-normal text-white underline decoration-[#f97316]/60 underline-offset-4 transition-colors hover:text-[#f97316]"
+              >
+                industrial chillers
+              </Link>{" "}
+              that hold tolerance under thermal load, the{" "}
+              <Link
+                href="/products/volumetric-feeder"
+                className="font-normal text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#f97316]"
+              >
+                volumetric feeders
+              </Link>{" "}
+              that cannot drift, the{" "}
+              <Link
+                href="/products/flake-cutter"
+                className="font-normal text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#f97316]"
+              >
+                flake cutters
+              </Link>{" "}
+              that keep cycling, and the{" "}
+              <Link
+                href="/divisions/pharmaceutical"
+                className="font-normal text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#f97316]"
+              >
+                ETO sterilizers
+              </Link>{" "}
+              built for healthcare and pharmaceutical plants.
             </p>
-            <p className="mt-6 text-sm font-light leading-relaxed text-white/55 md:text-base">
+            <p className="mt-6 text-base font-normal leading-relaxed text-white md:text-lg">
               We keep thermal management, materials processing, and automation
-              under one roof, so every system is validated before it ever reaches
-              a customer line. That is what we mean by the power to respond.
+              under one roof in Dhamatvan, Ahmedabad, so every system is validated
+              before it reaches a customer line across India or the UK. That is
+              what we mean by the power to respond.
             </p>
           </Reveal>
         </div>

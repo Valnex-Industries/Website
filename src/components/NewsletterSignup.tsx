@@ -72,7 +72,7 @@ export function NewsletterSignup({ compact = false }: { compact?: boolean }) {
         </h2>
         <p
           className={cn(
-            "mt-3 text-white/55",
+            "mt-3 text-white",
             compact ? "text-sm" : "text-sm md:text-base",
           )}
         >

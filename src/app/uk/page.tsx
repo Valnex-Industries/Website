@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { CdnImage } from "@/components/CdnImage";
 import { DIVISIONS, divisionHref } from "@/lib/divisions";
 import { getProducts } from "@/services/content";
-import { productHref, ukInquiryHref } from "@/lib/products";
+import { belongsToDivision, productHref, ukInquiryHref } from "@/lib/products";
 import { breadcrumbSchema, ukGroupSchema } from "@/lib/schema";
 import { GROUP_ENTITIES } from "@/lib/site";
 
@@ -39,8 +39,10 @@ export const metadata: Metadata = {
 export default async function UkGroupPage() {
   const { india, uk } = GROUP_ENTITIES;
   const products = await getProducts();
-  const plasticProducts = products.filter((p) => p.division !== "pharmaceutical");
-  const pharmaProducts = products.filter((p) => p.division === "pharmaceutical");
+  const plasticProducts = products.filter((p) => belongsToDivision(p, "plastic"));
+  const pharmaProducts = products.filter((p) =>
+    belongsToDivision(p, "pharmaceutical"),
+  );
 
   return (
     <div className="relative w-full bg-[color:var(--brand-ink)]">
@@ -80,7 +82,7 @@ export default async function UkGroupPage() {
                 Engineering support across the United Kingdom.
               </h1>
 
-              <p className="mt-5 max-w-[65ch] text-[15px] font-light leading-relaxed text-white/75 sm:text-base md:text-lg">
+              <p className="mt-5 max-w-[65ch] text-base font-normal leading-relaxed text-white sm:text-lg md:text-xl">
                 Valnex Industries designs and builds industrial chillers,
                 plastics auxiliary machinery, and pharmaceutical ETO sterilizers
                 in Ahmedabad, India. In the United Kingdom, our group company{" "}
@@ -138,7 +140,6 @@ export default async function UkGroupPage() {
               )}
 
               <div className="border border-[color:var(--brand-blue)]/15 bg-[#f8f9fa] shadow-2xl shadow-black/20">
-                <div aria-hidden="true" className="h-1 bg-[#f97316]" />
                 <div className="p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow text-[color:var(--brand-blue)]">
@@ -228,10 +229,10 @@ export default async function UkGroupPage() {
                 <h3 className="mt-3 text-xl font-black text-white">
                   {india.legalName}
                 </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-white/75">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-white">
                   {india.summary}
                 </p>
-                <p className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed text-white/60">
+                <p className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed text-white/90">
                   <MapPin
                     size={15}
                     strokeWidth={1.75}
@@ -266,10 +267,10 @@ export default async function UkGroupPage() {
                 <h3 className="mt-3 text-xl font-black text-white">
                   {uk.legalName}
                 </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-white/75">
+                <p className="mt-3 text-sm font-normal leading-relaxed text-white">
                   {uk.summary}
                 </p>
-                <p className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed text-white/60">
+                <p className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed text-white/90">
                   <MapPin
                     size={15}
                     strokeWidth={1.75}
@@ -430,7 +431,7 @@ export default async function UkGroupPage() {
               Valnex Machines We Install &amp; Service
             </span>
             <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
-              Supported equipment across Plastic &amp; Pharmaceutical divisions
+              Supported equipment across Plastic &amp; Med/Pharma divisions
             </h2>
           </div>
 

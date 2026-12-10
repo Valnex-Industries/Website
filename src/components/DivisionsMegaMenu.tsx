@@ -47,9 +47,9 @@ const DIVISION_PREVIEWS = [
   },
   {
     href: "/divisions/pharmaceutical",
-    eyebrow: "02 · Pharma & Medical",
-    title: "Pharmaceutical Division",
-    tagline: "ETO gas sterilizers, 55 to 250 L.",
+    eyebrow: "02 · Med/Pharma",
+    title: "Med/Pharma Division",
+    tagline: "ETO sterilizers, utilities & consumables.",
     surface: "light" as const,
     images: [
       { src: "/assets/eto/eto-vertical.webp", alt: "Vertical ETO Sterilizer" },

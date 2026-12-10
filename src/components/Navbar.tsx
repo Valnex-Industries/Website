@@ -14,15 +14,12 @@ import { ProductsMegaMenu } from "./ProductsMegaMenu";
 import { DivisionsMegaMenu } from "./DivisionsMegaMenu";
 import { GroupUtilityBar } from "./GroupUtilityBar";
 import { MobileNav } from "./MobileNav";
-import { useWhatsAppHref } from "@/lib/use-whatsapp-href";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useCatalogModal } from "@/components/CatalogDownloadModal";
 
 type HeaderPanel = "Products" | "Divisions" | "Group" | null;
 
 export function Navbar() {
   const { openCatalogModal } = useCatalogModal();
-  const whatsapp = useWhatsAppHref();
   const [open, setOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
   const [activePanel, setActivePanel] = useState<HeaderPanel>(null);
@@ -172,7 +169,7 @@ export function Navbar() {
           />
           <span className="flex flex-col items-center text-center leading-none">
             <span className="pl-[0.14em] sm:pl-[0.2em]">Valnex Industries</span>
-            <span className="mt-1 pl-[0.18em] text-[7.5px] font-bold tracking-[0.18em] opacity-80 sm:pl-[0.22em] sm:text-[9px] sm:tracking-[0.22em]">
+            <span className="mt-1 pl-[0.18em] text-[7.5px] font-bold tracking-[0.18em] sm:pl-[0.22em] sm:text-[9px] sm:tracking-[0.22em]">
               Private Limited
             </span>
             <span className="mt-1 pl-[0.06em] text-[6.5px] font-bold tracking-[0.06em] text-[#f97316] sm:pl-[0.08em] sm:text-[7.5px] sm:tracking-[0.08em]">
@@ -194,8 +191,8 @@ export function Navbar() {
               isPanelOpen
                 ? "text-[#f97316]"
                 : isLightMode
-                  ? "text-[color:var(--brand-ink)]/75 hover:text-[#f97316]"
-                  : "text-white/85 hover:text-white",
+                  ? "text-[color:var(--brand-ink)]/85 hover:text-[#f97316]"
+                  : "text-white hover:text-[#f97316]",
             );
 
             return (
@@ -307,39 +304,6 @@ export function Navbar() {
               className="transition-transform duration-300 group-hover:translate-x-0.5"
             />
           </Link>
-          {/* Leaves the site, so a plain anchor rather than next/link, and
-              noreferrer alongside the new tab. */}
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => {
-              if (canHover) setActivePanel(null);
-            }}
-            className={cn(
-              "group flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] 2xl:text-sm font-bold transition-[transform,background-color,color] hover:-translate-y-0.5",
-              tone,
-              /* Inverted in light mode: the bar turns white behind a mega
-                 menu, so a white pill would vanish into it. */
-              isLightMode
-                ? "bg-[#25D366] text-white"
-                : "bg-white text-[#25D366]"
-            )}
-          >
-            WhatsApp inquiry
-            <span
-              className={cn(
-                "flex h-5 w-5 items-center justify-center rounded-full transition-colors",
-                tone,
-                isLightMode ? "bg-white" : "bg-[#25D366]"
-              )}
-            >
-              <WhatsAppIcon
-                size={11}
-                className={isLightMode ? "text-[#25D366]" : "text-white"}
-              />
-            </span>
-          </a>
         </div>
 
         {/* Mobile / tablet toggle — 44px target, sits flush with the padding.

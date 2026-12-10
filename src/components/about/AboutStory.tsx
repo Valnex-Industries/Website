@@ -64,7 +64,7 @@ export function AboutStory({ productCount }: { productCount: number }) {
             {ABOUT_STORY.paragraphs.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-base font-light leading-relaxed text-white/70 md:text-lg"
+                className="text-base font-light leading-relaxed text-white md:text-lg"
               >
                 {paragraph}
               </p>

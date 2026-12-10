@@ -150,9 +150,9 @@ export const DIVISIONS: readonly Division[] = [
     summary:
       "Eight core product lines across six functional categories (process cooling, mould temperature control, drying and dehumidification, conveying and dosing, granulation, and on-the-fly laser marking), built in-house in Ahmedabad for injection moulding, blow moulding, extrusion, and recycling lines.",
     seoTitle:
-      "Plastic Division: Chillers, Dryers, Loaders & Auxiliaries | Valnex Industries Private Limited",
+      "Plastic Auxiliary & Chiller Manufacturer, Gujarat | Valnex",
     seoDescription:
-      "Air and water cooled chillers, mould temperature controllers, hot air dryers, dehumidifiers, hopper loaders, volumetric feeders, flake cutters and fibre laser markers made by Valnex Industries.",
+      "Industrial chillers, mould temperature controllers, dryers, dehumidifiers, hopper loaders, feeders, flake cutters & laser markers made in Ahmedabad, Gujarat, India.",
     metrics: [
       { label: "Product lines", value: "8 systems (9 v4 machine families)" },
       { label: "Cooling capacity", value: "2 – 59 TR air / 2.7 – 65.5 TR water" },
@@ -267,37 +267,44 @@ export const DIVISIONS: readonly Division[] = [
   {
     slug: "pharmaceutical",
     index: "02",
-    title: "Pharmaceutical Division",
-    shortLabel: "Pharmaceutical & Medical",
-    eyebrow: "02 · Pharmaceutical & Medical Sterilization",
-    headline: "Low-temperature ETO sterilization and cleanroom process control.",
+    title: "Med/Pharma Division",
+    shortLabel: "Med/Pharma Division",
+    eyebrow: "02 · Med/Pharma Division",
+    headline: "Low-temperature ETO sterilization, process utilities and consumables.",
     summary:
-      "Vertical (55-250 L) and horizontal (55-125 L) Ethylene Oxide (ETO) gas sterilizers engineered for medical devices, hospital CSSDs, and pharmaceutical manufacturing that cannot withstand steam heat or moisture, complemented by SS 304 dehumidifiers and process chillers.",
+      "Vertical (55-250 L) and horizontal (55-125 L) Ethylene Oxide (ETO) gas sterilizers engineered for medical devices, hospital CSSDs, and pharmaceutical manufacturing, categorized alongside process chillers, SS 304 dehumidifiers, ETO cartridges, self-sealing pouches, and packing rolls.",
     seoTitle:
-      "Pharmaceutical & Medical Division: ETO Gas Sterilizers | Valnex Industries Private Limited",
+      "Med/Pharma Division: ETO Sterilizers, Chillers & Consumables | Valnex",
     seoDescription:
-      "Vertical and horizontal Ethylene Oxide (ETO) gas sterilizers (VAL-ETO-EDGE & VAL-ETO-PRO, 55–250 L, 55 °C warm / 38 °C cold cycles), SS 304 dehumidifiers and pharma process chillers.",
+      "Vertical & horizontal ETO gas sterilizers (55-250 L), process chillers, SS 304 dehumidifiers, ETO cartridges, self-sealing pouches & packing rolls built by Valnex, Ahmedabad.",
     metrics: [
       { label: "ETO model ranges", value: "VAL-ETO-EDGE & VAL-ETO-PRO (10 models)" },
       { label: "Chamber volumes", value: "55 – 250 L (2.0 – 9.0 FT)" },
-      { label: "Cycle modes", value: "Warm 55 °C · Cold 38 °C (6 stages)" },
-      { label: "Electrical supply", value: "230 V · 1.5 – 3.0 kW · Oil-free vacuum" },
+      { label: "Process utilities", value: "Air/Water Chillers & SS 304 Dehumidifiers" },
+      { label: "Consumables", value: "ETO Cartridges · Self-Sealing Pouches · Packing Rolls" },
     ],
     categories: [
       {
         id: "eto-sterilization",
-        name: "ETO Gas Sterilization",
+        name: "ETO Gas Sterilizers",
         summary:
           "Floor-standing vertical (7 models, 55–250 L) and compact horizontal (3 models, 55–125 L) Ethylene Oxide sterilizers with touch control, USB export, thermal printer, and oil-free vacuum pump.",
         productSlugs: ["eto-sterilizer-vertical", "eto-sterilizer-horizontal"],
       },
       {
         id: "cleanroom-utilities",
-        name: "Pharma & Biotech Process Utilities",
+        name: "Chillers & Dehumidifiers",
         summary:
           "Cross-division SS 304 dehumidifiers for moisture-sensitive powders, tablets, and capsules, plus Air & Water Cooled Chillers for accurate process water control.",
-        productSlugs: ["dehumidifier", "chillers"],
-        note: "Shared with our Plastic Division thermal & moisture lines.",
+        productSlugs: ["chillers", "dehumidifier"],
+        note: "Categorized for Med/Pharma utilities and shared with Plastic Division.",
+      },
+      {
+        id: "sterilization-consumables",
+        name: "Cartridges, Pouches & Packing Rolls",
+        summary:
+          "Sterilization consumables categorized under Med/Pharma Division: ETO cartridges, self-sealing pouches, and sterilization packing rolls.",
+        productSlugs: ["eto-cartridges", "self-sealing-pouches", "packing-rolls"],
       },
     ],
     processes: [
@@ -306,18 +313,26 @@ export const DIVISIONS: readonly Division[] = [
         name: "Medical Device & Hospital Sterilization",
         summary:
           "Single-use syringes, catheters, IV sets, surgical kits, and heat-sensitive hospital CSSD endoscopes sterilized inside sealed final packs.",
-        productSlugs: ["eto-sterilizer-vertical", "eto-sterilizer-horizontal"],
+        productSlugs: [
+          "eto-sterilizer-vertical",
+          "eto-sterilizer-horizontal",
+          "eto-cartridges",
+          "self-sealing-pouches",
+          "packing-rolls",
+        ],
       },
       {
         id: "pharma-biotech",
         name: "Pharmaceutical & Biotech Manufacturing",
         summary:
-          "Low-temperature EO sterilization of packaging and components paired with SS 304 humidity control and process water cooling.",
+          "Low-temperature EO sterilization of packaging and components paired with SS 304 humidity control, process water cooling, and sterile packaging rolls.",
         productSlugs: [
           "eto-sterilizer-vertical",
           "eto-sterilizer-horizontal",
           "dehumidifier",
           "chillers",
+          "self-sealing-pouches",
+          "packing-rolls",
         ],
       },
       {
@@ -325,11 +340,22 @@ export const DIVISIONS: readonly Division[] = [
         name: "Laboratory, Food, Cosmetics & Electronics",
         summary:
           "Research lab plasticware, cosmetics, electronics, aerospace parts, and dry food ingredients where local food regulations permit ETO.",
-        productSlugs: ["eto-sterilizer-horizontal", "eto-sterilizer-vertical", "dehumidifier"],
+        productSlugs: [
+          "eto-sterilizer-horizontal",
+          "eto-sterilizer-vertical",
+          "dehumidifier",
+          "eto-cartridges",
+        ],
       },
     ],
-    primaryProductSlugs: ["eto-sterilizer-vertical", "eto-sterilizer-horizontal"],
-    crossDivisionProductSlugs: ["dehumidifier", "chillers"],
+    primaryProductSlugs: [
+      "eto-sterilizer-vertical",
+      "eto-sterilizer-horizontal",
+      "eto-cartridges",
+      "self-sealing-pouches",
+      "packing-rolls",
+    ],
+    crossDivisionProductSlugs: ["chillers", "dehumidifier"],
   },
 ];
 

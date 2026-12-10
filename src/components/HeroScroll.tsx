@@ -225,8 +225,9 @@ export function HeroScroll() {
               the page is; the closing statement below is an h2 for the same
               reason. */}
           <h1 className="sr-only">
-            Industrial chillers, plastics auxiliary equipment and pharmaceutical
-            ETO sterilizers, made in Ahmedabad, India.
+            Industrial chiller manufacturer in Ahmedabad, Gujarat, India. Air
+            and water cooled chillers, plastics auxiliary equipment and
+            pharmaceutical ETO sterilizers.
           </h1>
           {/* Broken deliberately, not by wrapping: "Creating" over "new value"
               is the stacked, two-beat reading the reference design uses. */}
@@ -256,7 +257,7 @@ export function HeroScroll() {
             <br />
             &ldquo;power to respond&rdquo;
           </p>
-          <p className="mt-3 text-[clamp(0.72rem,3.4vw,0.9rem)] font-light leading-relaxed tracking-[0.06em] text-white/50 sm:text-[clamp(0.875rem,2vw,1.125rem)] xl:text-[clamp(0.8rem,0.95vw,1rem)]">
+          <p className="mt-3 text-sm font-normal leading-relaxed text-white sm:text-base md:text-lg">
             A dependable response, your engineering solutions partner.
           </p>
         </div>
@@ -317,8 +318,8 @@ export function HeroScroll() {
             <br className="hidden sm:block" />{" "}
             that cannot stop.
           </h2>
-          <p className="mt-5 max-w-xl text-[13px] font-light leading-relaxed text-white/70 sm:mt-6 sm:text-sm md:text-base">
-            Advanced chillers, plastics auxiliary machinery and pharmaceutical
+          <p className="mt-5 max-w-xl text-base font-normal leading-relaxed text-white sm:mt-6 sm:text-lg md:text-xl">
+            Advanced chillers, plastics auxiliary machinery and Med/Pharma
             ETO gas sterilizers engineered for the world&apos;s most demanding
             production lines.
           </p>
@@ -336,7 +337,7 @@ export function HeroScroll() {
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             />
           </span>
-          <span className="eyebrow text-white/55">Scroll more</span>
+          <span className="eyebrow text-white/85">Scroll more</span>
         </motion.div>
       </motion.div>
     </section>

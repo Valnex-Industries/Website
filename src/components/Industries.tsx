@@ -27,19 +27,19 @@ export function Industries({ products = PRODUCTS }: { products?: Product[] }) {
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <span className="eyebrow text-white/45">Industries we serve</span>
+            <span className="eyebrow text-white/85">Industries we serve</span>
             <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.5rem)] font-black leading-[0.98] tracking-tight text-white">
               For every line that runs hot.
             </h2>
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7 lg:pt-2">
-            <p className="text-base font-light leading-relaxed text-white/75 sm:text-lg md:text-xl">
+            <p className="text-lg font-normal leading-relaxed text-white sm:text-xl md:text-[22px]">
               Valnex chillers deliver accurate process temperature control
               across {SECTORS.length} industries, from pharmaceutical and medical
               manufacturing to food, energy and semiconductors.
             </p>
-            <p className="mt-6 text-sm font-light leading-relaxed text-white/55 md:text-base">
+            <p className="mt-6 text-base font-normal leading-relaxed text-white md:text-lg">
               For plastics processors, the full auxiliary range covers every
               stage around the machine: drying, conveying, dosing, mould
               temperature and regrind.
@@ -84,7 +84,7 @@ export function Industries({ products = PRODUCTS }: { products?: Product[] }) {
         <div className="mt-20 md:mt-28">
           <Reveal>
             <div className="border-b border-white/10 pb-6">
-              <span className="eyebrow text-white/45">
+              <span className="eyebrow text-white/85">
                 Plastics processing, by process
               </span>
             </div>
@@ -109,7 +109,7 @@ export function Industries({ products = PRODUCTS }: { products?: Product[] }) {
                         <h3 className="text-lg font-extrabold tracking-tight text-white md:text-xl">
                           {process.name}
                         </h3>
-                        <p className="mt-2 text-sm font-light leading-relaxed text-white/55">
+                        <p className="mt-2 text-xs font-normal leading-relaxed text-white md:text-[13.5px]">
                           {process.summary}
                         </p>
                       </div>
@@ -120,7 +120,7 @@ export function Industries({ products = PRODUCTS }: { products?: Product[] }) {
                         <li key={slug}>
                           <Link
                             href={productHref(slug)}
-                            className="inline-flex rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white/75 transition-colors duration-300 hover:border-[#f97316] hover:text-white"
+                            className="inline-flex rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:border-[#f97316] hover:text-white"
                           >
                             {titles.get(slug)}
                           </Link>

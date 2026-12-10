@@ -7,17 +7,21 @@ import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, productSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import { getProduct, getProducts } from "@/services/content";
 import {
+  PRODUCT_KEYWORDS,
   PRODUCT_SEO,
   canonicalProductSlug,
   inquiryHref,
   productHref,
 } from "@/lib/products";
+import { getProductFaqs } from "@/lib/product-faqs";
 import { divisionHref, getDivision } from "@/lib/divisions";
 import { getModelTables } from "@/lib/product-models";
 import { ModelTables } from "@/components/ModelTables";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { whatsappHref } from "@/lib/site";
 import { cn } from "@/utils/cn";
 
 /**
@@ -54,12 +58,14 @@ export async function generateMetadata({
      A product added in the portal later has no entry, and falls back to a
      derived title that still carries the place buyers search with. */
   const seo = PRODUCT_SEO[product.slug];
-  const title = seo?.title ?? `${product.title} in Ahmedabad, Gujarat`;
+  const keywords = PRODUCT_KEYWORDS[product.slug];
+  const title = seo?.title ?? `${product.title} Manufacturer, Ahmedabad, Gujarat`;
   const description = seo?.description ?? metaDescription(product.summary);
 
   return {
     title: seo ? { absolute: title } : title,
     description,
+    ...(keywords ? { keywords: [...keywords] } : {}),
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -105,6 +111,7 @@ export default async function ProductPage({
   const division = getDivision(product.division ?? "plastic");
   const isPharma = product.division === "pharmaceutical";
   const modelTables = getModelTables(product.slug);
+  const faqs = getProductFaqs(product);
   const sameDivision = products.filter(
     (item) => item.slug !== product.slug && item.division === product.division,
   );
@@ -118,6 +125,7 @@ export default async function ProductPage({
       {/* Product identity and its place in the site, for answer engines that
           cite a specific machine rather than the homepage. */}
       <JsonLd data={productSchema(product)} />
+      {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -174,8 +182,11 @@ export default async function ProductPage({
             <h1 className="mt-4 max-w-3xl text-[clamp(1.9rem,7.5vw,4.25rem)] font-black leading-[1] tracking-tight text-white sm:leading-[0.95]">
               {product.title}
             </h1>
+            <p className="mt-3 font-orbitron text-[11px] font-bold uppercase tracking-[0.18em] text-white/90">
+              Manufactured in Ahmedabad, Gujarat, India &middot; UK support via VALNEX LTD
+            </p>
 
-            <p className="mt-6 max-w-xl text-[15px] font-light leading-relaxed text-white/60 sm:mt-8 sm:text-base md:text-lg">
+            <p className="mt-6 max-w-xl text-base font-normal leading-relaxed text-white sm:mt-7 sm:text-lg md:text-xl">
               {product.summary}
             </p>
 
@@ -201,20 +212,36 @@ export default async function ProductPage({
               <div className="flex flex-col gap-5">
                 <div
                   className={cn(
-                    "relative aspect-square w-full overflow-hidden border border-white/12",
-                    isPharma ? "bg-white" : "",
+                    "relative flex aspect-square w-full items-center justify-center overflow-hidden border border-white/12",
+                    isPharma ? "bg-white" : "bg-[#08131f]",
                   )}
                 >
-                  <CdnImage
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className={isPharma ? "object-contain p-8" : "object-cover"}
-                  />
-                  {!isPharma && (
-                    <div className="absolute inset-0 bg-linear-to-t from-[#02102e] via-transparent to-transparent" />
+                  {product.image ? (
+                    <>
+                      <CdnImage
+                        src={product.image}
+                        alt={product.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className={isPharma ? "object-contain p-8" : "object-cover"}
+                      />
+                      {!isPharma && (
+                        <div className="absolute inset-0 bg-linear-to-t from-[#02102e] via-transparent to-transparent" />
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-3 px-6 text-center">
+                      <span className="font-orbitron text-4xl font-black tracking-[0.2em] text-[color:var(--brand-blue)]">
+                        {product.index}
+                      </span>
+                      <span className="font-orbitron text-xs font-bold uppercase tracking-[0.22em] text-[#f97316]">
+                        {isPharma ? "Med/Pharma Division" : "Plastic Division"}
+                      </span>
+                      <p className="max-w-xs text-sm font-medium text-[color:var(--brand-ink)]/75">
+                        Product specifications &amp; visual media will be added shortly.
+                      </p>
+                    </div>
                   )}
                 </div>
 
@@ -247,15 +274,13 @@ export default async function ProductPage({
             <div className="flex flex-col gap-6 lg:col-span-5">
               {/* The inquiry page's sheets, carried over: square corners, an
                   opaque off-white panel on the dark page, blue labels and
-                  values, with an orange rule along the top as the one warm
-                  mark. Every block renders only when the catalogue has data
+                  values. Every block renders only when the catalogue has data
                   for it, so an unfilled product reads as sparse, not wrong. */}
               {(product.description ||
                 product.specs.length > 0 ||
                 product.applications.length > 0) && (
                 <Reveal delay={0.1}>
                   <div className="border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-2xl shadow-black/10">
-                    <div aria-hidden="true" className="h-1 bg-[#f97316]" />
                     <div className="flex flex-col gap-10 p-5 sm:p-6 md:p-8">
                       {product.description && (
                         <div>
@@ -318,7 +343,7 @@ export default async function ProductPage({
               )}
 
               <Reveal delay={0.16}>
-                <div className="border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] p-5 shadow-xl shadow-black/5 sm:p-6 md:p-8">
+                <div className="border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] p-5 shadow-xl shadow-black/5 sm:p-6 md:p-8 lg:p-6 xl:p-8">
                   <span className="eyebrow text-[color:var(--brand-blue)]/70">
                     Ask about this equipment
                   </span>
@@ -326,18 +351,35 @@ export default async function ProductPage({
                     Send a duty cycle, a drawing, or just the problem. The
                     inquiry arrives tagged to {product.title}.
                   </p>
-                  {/* The inquiry form's own submit button: square, solid blue. */}
-                  <Link
-                    href={inquiryHref(product.slug)}
-                    className="group mt-6 flex items-center justify-between gap-6 bg-[color:var(--brand-blue)] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-[color:var(--brand-blue)]/20 transition-transform duration-300 hover:-translate-y-0.5"
-                  >
-                    Start an inquiry
-                    <ArrowRight
-                      size={16}
-                      strokeWidth={2.5}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </Link>
+                  {/* Side-by-side form and WhatsApp action bars: square, flat-edged. */}
+                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <Link
+                      href={inquiryHref(product.slug)}
+                      className="group flex items-center justify-between gap-2 whitespace-nowrap bg-[color:var(--brand-blue)] px-3.5 py-3.5 text-xs font-bold text-white shadow-md shadow-[color:var(--brand-blue)]/20 transition-transform duration-300 hover:-translate-y-0.5 xl:px-5 xl:text-[13px] 2xl:text-sm"
+                    >
+                      <span>Start an inquiry</span>
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={2.5}
+                        className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                    <a
+                      href={whatsappHref({
+                        product: product.slug,
+                        from: productHref(product.slug),
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-2 whitespace-nowrap bg-[#25D366] px-3.5 py-3.5 text-xs font-bold text-white shadow-md shadow-[#25D366]/20 transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#20bd5a] xl:px-5 xl:text-[13px] 2xl:text-sm"
+                    >
+                      <span>WhatsApp inquiry</span>
+                      <WhatsAppIcon
+                        size={15}
+                        className="shrink-0 text-white transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -353,7 +395,7 @@ export default async function ProductPage({
                 <h2 className="mt-4 text-[clamp(1.5rem,3.4vw,2.25rem)] font-black leading-tight tracking-tight text-white">
                   Every model, as published
                 </h2>
-                <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-white/55">
+                <p className="mt-4 max-w-xl text-base font-normal leading-relaxed text-white md:text-lg">
                   The figures above are the range across the series. These are
                   the figures model by model, from the Valnex New Catalogue
                   2025. Customised versions are built to a client&rsquo;s
@@ -379,7 +421,7 @@ export default async function ProductPage({
                 <h2 className="mt-4 text-[clamp(1.5rem,3.4vw,2.25rem)] font-black leading-tight tracking-tight text-white">
                   Every model, as published
                 </h2>
-                <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-white/55">
+                <p className="mt-4 max-w-xl text-base font-normal leading-relaxed text-white md:text-lg">
                   The figures above are the range across the series. This is the
                   catalogue page they come from, model by model.
                 </p>
@@ -411,6 +453,36 @@ export default async function ProductPage({
           </section>
         )}
 
+        {/* Technical FAQs */}
+        {faqs.length > 0 && (
+          <section className="relative mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-6 lg:px-10 lg:pb-24">
+            <Reveal>
+              <div className="border-b border-white/10 pb-6">
+                <span className="eyebrow text-[#f97316]">Engineering Questions</span>
+                <h2 className="mt-3 text-[clamp(1.4rem,3vw,2rem)] font-black leading-tight tracking-tight text-white">
+                  Frequently asked about {product.title}
+                </h2>
+              </div>
+            </Reveal>
+
+            <dl className="divide-y divide-white/10 border-b border-white/10">
+              {faqs.map((item) => (
+                <div
+                  key={item.question}
+                  className="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:gap-8 md:py-7"
+                >
+                  <dt className="text-base font-bold leading-snug text-white md:col-span-5">
+                    {item.question}
+                  </dt>
+                  <dd className="text-xs font-normal leading-relaxed text-white md:col-span-7 md:text-sm">
+                    {item.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {/* Cross-links */}
         <section className="relative mx-auto w-full max-w-[1280px] px-5 pb-24 sm:px-6 lg:px-10 lg:pb-32">
           <Reveal>
@@ -439,35 +511,35 @@ export default async function ProductPage({
                 <Reveal key={item.slug} delay={i * 0.08}>
                   <Link
                     href={productHref(item.slug)}
-                    className="group relative flex h-full flex-col overflow-hidden border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-xl shadow-black/10 transition-transform duration-300 hover:-translate-y-0.5 sm:flex-row"
+                    className="group relative flex h-full flex-col overflow-hidden border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-xl shadow-black/10 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[color:var(--brand-blue)]/35 sm:flex-row"
                   >
-                    {/* The orange rule runs in from the left on hover: the card's
-                        one warm mark, as on the sheets above. */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-[#f97316] transition-transform duration-500 group-hover:scale-x-100"
-                    />
                     <div
                       className={cn(
-                        "relative aspect-square w-full shrink-0 overflow-hidden sm:w-44",
+                        "relative flex aspect-square w-full shrink-0 items-center justify-center overflow-hidden sm:w-44",
                         itemIsPharma ? "bg-white" : "bg-[#08131f]",
                       )}
                     >
-                      <CdnImage
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 176px"
-                        className={cn(
-                          "transition-transform duration-500 group-hover:scale-105",
-                          itemIsPharma ? "object-contain p-3" : "object-cover",
-                        )}
-                      />
+                      {item.image ? (
+                        <CdnImage
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 176px"
+                          className={cn(
+                            "transition-transform duration-500 group-hover:scale-105",
+                            itemIsPharma ? "object-contain p-3" : "object-cover",
+                          )}
+                        />
+                      ) : (
+                        <span className="font-orbitron text-lg font-black tracking-[0.2em] text-[color:var(--brand-blue)]">
+                          {item.index}
+                        </span>
+                      )}
                     </div>
                     <div className="flex flex-1 items-start justify-between gap-4 p-5 sm:p-6">
                       <div>
                         <span className="font-orbitron text-[10px] font-bold uppercase tracking-[0.16em] text-[#f97316]">
-                          {itemIsPharma ? "Pharmaceutical" : "Plastic"}
+                          {itemIsPharma ? "Med/Pharma" : "Plastic"}
                         </span>
                         <h3 className="mt-1.5 text-base font-extrabold tracking-tight text-[color:var(--brand-ink)]">
                           {item.title}

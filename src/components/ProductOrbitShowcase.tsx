@@ -515,7 +515,9 @@ function routePath(route: CubicRoute, offset = 0) {
 
 export function ProductOrbitShowcase({ products = PRODUCTS }: ProductOrbitShowcaseProps) {
   const items: ShowcaseProduct[] = useMemo(() => {
-    const catalogue = products.length > 0 ? products : PRODUCTS;
+    const catalogue = (products.length > 0 ? products : PRODUCTS).filter((p) =>
+      Boolean(p.image),
+    );
 
     return catalogue.map((prod, idx) => {
       const curated = CURATED_SHOWCASE_DATA[prod.slug];

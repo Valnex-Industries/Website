@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mt-4 max-w-3xl text-[clamp(2rem,6.5vw,4rem)] font-black leading-[1.02] tracking-tight text-white">
               Privacy Policy.
             </h1>
-            <p className="mt-6 max-w-2xl text-[15px] font-light leading-relaxed text-white/65 sm:text-base md:text-lg">
+            <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-white sm:text-lg md:text-xl">
               A plain, factual account of what data this website collects, why
               it is collected, and our commitment to transparent practices now
               and as our services grow.
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
                     {section.paragraphs.map((paragraph, pIdx) => (
                       <p
                         key={pIdx}
-                        className="text-sm font-light leading-relaxed text-white/75 md:text-[15px]"
+                        className="text-sm font-normal leading-relaxed text-white md:text-base"
                       >
                         {paragraph}
                       </p>

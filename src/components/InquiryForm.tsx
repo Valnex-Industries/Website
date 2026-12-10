@@ -14,6 +14,8 @@ import {
 } from "@/lib/inquiry";
 import { COUNTRIES, DEFAULT_COUNTRY_CODE } from "@/lib/countries";
 import { CATALOG_PDF, CONTACT, SITE_NAME, whatsappDirectHref } from "@/lib/site";
+import { useWhatsAppHref } from "@/lib/use-whatsapp-href";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/utils/cn";
 
 /** The form sits on a milk white card, so everything here is ink-on-white with
@@ -223,6 +225,7 @@ export function InquiryForm() {
   const errors = state.errors;
   const values = state.values;
   const field = (name: string) => `${uid}-${name}`;
+  const whatsappUrl = useWhatsAppHref(product || undefined);
 
   if (state.status === "success") {
     const customerEmail = state.values?.email;
@@ -633,26 +636,40 @@ export function InquiryForm() {
         <FieldError id={`${field("consent")}-error`} message={errors.consent} />
       </div>
 
-      <div className="flex flex-col items-start gap-4 border-t border-[color:var(--brand-blue)]/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-[color:var(--brand-blue)]/10 pt-8">
         <p className="text-xs font-medium text-[color:var(--brand-ink)]/50">
           An engineer, not a form, reads every inquiry that arrives.
         </p>
-        <button
-          type="submit"
-          disabled={pending}
-          className={cn(
-            "group flex w-full items-center justify-between gap-6 bg-[color:var(--brand-blue)] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-[color:var(--brand-blue)]/20 sm:w-auto sm:justify-start",
-            "transition-transform duration-300 hover:-translate-y-0.5",
-            "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
-          )}
-        >
-          {pending ? "Sending…" : "Send inquiry"}
-          <ArrowRight
-            size={16}
-            strokeWidth={2.5}
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </button>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <button
+            type="submit"
+            disabled={pending}
+            className={cn(
+              "group flex items-center justify-between gap-4 bg-[color:var(--brand-blue)] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[color:var(--brand-blue)]/20",
+              "transition-transform duration-300 hover:-translate-y-0.5",
+              "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
+            )}
+          >
+            <span>{pending ? "Sending…" : "Send inquiry"}</span>
+            <ArrowRight
+              size={16}
+              strokeWidth={2.5}
+              className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </button>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-4 bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#25D366]/20 transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#20bd5a]"
+          >
+            <span>WhatsApp inquiry</span>
+            <WhatsAppIcon
+              size={16}
+              className="shrink-0 text-white transition-transform duration-300 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
       </div>
     </form>
   );

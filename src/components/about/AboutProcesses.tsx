@@ -52,7 +52,7 @@ export function AboutProcesses({ products }: { products: Product[] }) {
           >
             Built for moulding and extrusion lines.
           </h2>
-          <p className="mt-6 max-w-[60ch] text-base font-light leading-relaxed text-white/70 md:text-lg">
+          <p className="mt-6 max-w-[60ch] text-base font-light leading-relaxed text-white md:text-lg">
             Valnex equipment works beside the press and the extruder. These are
             the processes each machine is built for, as listed on its own
             product page.
@@ -66,7 +66,7 @@ export function AboutProcesses({ products }: { products: Product[] }) {
                 <h3 className="text-xl font-black tracking-tight text-white md:text-2xl">
                   {row.name}
                 </h3>
-                <p className="max-w-[46ch] text-[15px] font-light leading-relaxed text-white/65">
+                <p className="max-w-[46ch] text-[15px] font-light leading-relaxed text-white">
                   {row.body}
                 </p>
                 <ul className="mt-auto flex flex-wrap gap-2">
@@ -74,7 +74,7 @@ export function AboutProcesses({ products }: { products: Product[] }) {
                     <li key={product.slug}>
                       <Link
                         href={productHref(product.slug)}
-                        className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white/85 transition-colors duration-300 hover:border-[#f97316] hover:text-white"
+                        className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition-colors duration-300 hover:border-[#f97316] hover:text-[#f97316]"
                       >
                         {product.title}
                       </Link>

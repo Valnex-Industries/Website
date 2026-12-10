@@ -85,7 +85,7 @@ export default function InquiryPage() {
               <br className="hidden sm:block" />{" "}
               that keeps failing.
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] font-light leading-relaxed text-white/60 sm:mt-8 sm:text-base md:text-lg">
+            <p className="mt-6 max-w-xl text-base font-normal leading-relaxed text-white sm:mt-8 sm:text-lg md:text-xl">
               Send a drawing, a duty cycle, or just the problem. The more you can
               tell us about where it runs and how it fails, the more useful the
               first reply will be.
@@ -123,7 +123,7 @@ export default function InquiryPage() {
                         <h3 className="text-base font-extrabold tracking-tight text-white">
                           {step.title}
                         </h3>
-                        <p className="mt-2 text-sm font-light leading-relaxed text-white/55">
+                        <p className="mt-2 text-xs font-normal leading-relaxed text-white sm:text-sm">
                           {step.body}
                         </p>
                       </div>

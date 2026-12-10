@@ -53,17 +53,18 @@ export const PRIVACY_SUMMARY =
  *  "Manufactures" is owner-confirmed for all eight lines, and the owner wants
  *  both "flake cutter" and "granulator" used. */
 export const SITE_DESCRIPTION =
-  "Valnex Industries Private Limited manufactures industrial chillers, plastic auxiliary machinery and Ethylene Oxide (ETO) gas sterilizers in Ahmedabad, Gujarat, India across its Plastic and Pharmaceutical Divisions, with UK installation and service support through group company VALNEX LTD.";
+  "Valnex Industries Private Limited manufactures industrial chillers, plastic auxiliary machinery and Ethylene Oxide (ETO) gas sterilizers in Ahmedabad, Gujarat, India across its Plastic Division and Med/Pharma Division, with UK installation and service support through group company VALNEX LTD.";
 
 /** What the home page is, in the words a buyer searches with. The search
  *  result title, ahead of the brand. The tagline says nothing a search
  *  matches. */
-export const SITE_HEADLINE = "Industrial Chiller & Process Equipment Manufacturer in Ahmedabad";
+export const SITE_HEADLINE =
+  "Industrial Chiller Manufacturer in Ahmedabad, Gujarat, India";
 
-/** The home page's search snippet. Kept under ~155 characters, where Google
+/** The home page's search snippet. Kept under ~158 characters, where Google
  *  truncates; the long SITE_DESCRIPTION was cut off mid-list. */
 export const SITE_META_DESCRIPTION =
-  "Industrial chillers, plastics auxiliary equipment and pharmaceutical ETO gas sterilizers built in Ahmedabad by Valnex Industries, with UK support via VALNEX LTD.";
+  "Industrial chiller manufacturer in Ahmedabad, Gujarat, India. Air & water cooled chillers (2-65.5 TR), plastics machinery & ETO sterilizers by Valnex.";
 
 /**
  * Facts that tie the website to the Google Business Profile / Maps listing.
@@ -292,4 +293,104 @@ export const GROUP_ENTITIES: Record<"india" | "uk", GroupEntity> = {
     },
   },
 };
+
+/**
+ * Industrial supply & commissioning coverage across Gujarat belts, neighboring
+ * Daman & Silvassa hubs, pan-India, and UK service via VALNEX LTD. Single
+ * source of truth consumed by structured data, homepage, product pages, and llms.txt.
+ */
+export const SERVICE_REGION_CLUSTERS = [
+  {
+    region: "Ahmedabad & North Gujarat",
+    places: [
+      "Ahmedabad",
+      "Gandhinagar",
+      "Sanand",
+      "Changodar",
+      "Bavla",
+      "Chiloda",
+      "Dehgam",
+      "Prantij",
+      "Himmatnagar",
+      "Idar",
+      "Kalol",
+      "Kadi",
+      "Mehsana",
+      "Patan",
+      "Sidhpur",
+    ],
+  },
+  {
+    region: "South Gujarat, Daman & Silvassa",
+    places: [
+      "Vadodara",
+      "Halol",
+      "Bharuch",
+      "Ankleshwar",
+      "Surat",
+      "Navsari",
+      "Valsad",
+      "Vapi",
+      "Daman",
+      "Silvassa",
+    ],
+  },
+  {
+    region: "Saurashtra & Kutch",
+    places: [
+      "Saurashtra",
+      "Rajkot",
+      "Morbi",
+      "Jamnagar",
+      "Bhavnagar",
+      "Junagadh",
+      "Gandhidham",
+      "Mundra",
+      "Kutch",
+    ],
+  },
+  {
+    region: "Countries & National Reach",
+    places: [
+      "Gujarat",
+      "India (Pan-India supply)",
+      "United Kingdom (VALNEX LTD)",
+    ],
+  },
+] as const;
+
+export const SCHEMA_CITIES = [
+  "Ahmedabad",
+  "Gandhinagar",
+  "Sanand",
+  "Changodar",
+  "Bavla",
+  "Chiloda",
+  "Dehgam",
+  "Prantij",
+  "Himmatnagar",
+  "Idar",
+  "Kalol",
+  "Kadi",
+  "Mehsana",
+  "Patan",
+  "Sidhpur",
+  "Vadodara",
+  "Halol",
+  "Bharuch",
+  "Ankleshwar",
+  "Surat",
+  "Navsari",
+  "Valsad",
+  "Vapi",
+  "Daman",
+  "Silvassa",
+  "Rajkot",
+  "Morbi",
+  "Jamnagar",
+  "Bhavnagar",
+  "Junagadh",
+  "Gandhidham",
+  "Mundra",
+] as const;
 

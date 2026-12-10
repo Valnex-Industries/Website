@@ -130,7 +130,7 @@ export default async function NewsPostPage({
             </h1>
 
             {post.excerpt ? (
-              <p className="mt-5 text-lg leading-relaxed text-white/60">
+              <p className="mt-5 text-lg leading-relaxed text-white">
                 {post.excerpt}
               </p>
             ) : null}

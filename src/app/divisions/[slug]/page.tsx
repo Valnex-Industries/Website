@@ -87,6 +87,10 @@ export default async function DivisionDetailPage({
     division.slug === "pharmaceutical"
       ? getModelTables("eto-sterilizer-horizontal")
       : [];
+  const etoUnits =
+    division.slug === "pharmaceutical"
+      ? primaryProducts.filter((p) => p.slug.startsWith("eto-sterilizer-"))
+      : [];
 
   return (
     <div className="relative w-full bg-[color:var(--brand-ink)]">
@@ -134,7 +138,7 @@ export default async function DivisionDetailPage({
                 {division.title}
               </h1>
 
-              <p className="mt-5 max-w-[65ch] text-[15px] font-light leading-relaxed text-white/75 sm:text-base md:text-lg">
+              <p className="mt-5 max-w-[65ch] text-base font-normal leading-relaxed text-white sm:text-lg md:text-xl">
                 {division.summary}
               </p>
 
@@ -162,7 +166,6 @@ export default async function DivisionDetailPage({
             {/* Key Range Sheet */}
             <div className="lg:col-span-5">
               <div className="border border-[color:var(--brand-blue)]/15 bg-[#f8f9fa] shadow-2xl shadow-black/20">
-                <div aria-hidden="true" className="h-1 bg-[#f97316]" />
                 <div className="p-6 sm:p-8">
                   <span className="eyebrow text-[color:var(--brand-blue)]">
                     Division Snapshot
@@ -226,7 +229,7 @@ export default async function DivisionDetailPage({
                         {process.name}
                       </h3>
                     </div>
-                    <p className="text-sm font-light leading-relaxed text-white/70 lg:col-span-4">
+                    <p className="text-sm font-normal leading-relaxed text-white lg:col-span-4">
                       {process.summary}
                     </p>
                     <div className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
@@ -261,7 +264,6 @@ export default async function DivisionDetailPage({
               </div>
 
               <div className="mt-8 border border-[color:var(--brand-blue)]/15 bg-white shadow-2xl shadow-black/15">
-                <div aria-hidden="true" className="h-1 bg-[#f97316]" />
                 <div className="overflow-x-auto overscroll-x-contain">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
@@ -321,7 +323,15 @@ export default async function DivisionDetailPage({
           </>
         ) : (
           <>
-            {/* Pharmaceutical Division: Vertical vs. Horizontal ETO Comparison */}
+            {/* Med/Pharma Division: Categorized Equipment, Utilities & Consumables */}
+            <section className="relative mx-auto w-full max-w-[1280px] border-t border-white/10 px-5 pt-14 pb-20 sm:px-6 md:pt-20 md:pb-24 lg:px-10">
+              <DivisionCatalogGrid
+                categories={division.categories}
+                products={divisionProducts}
+              />
+            </section>
+
+            {/* Med/Pharma Division: Vertical vs. Horizontal ETO Comparison */}
             <section
               id="eto-sterilization"
               className="relative mx-auto w-full max-w-[1280px] border-t border-white/10 px-5 pt-14 pb-20 sm:px-6 md:pt-20 md:pb-28 lg:px-10"
@@ -336,12 +346,11 @@ export default async function DivisionDetailPage({
               </div>
 
               <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-                {primaryProducts.map((product) => (
+                {etoUnits.map((product) => (
                   <article
                     key={product.slug}
                     className="flex flex-col border border-[color:var(--brand-blue)]/15 bg-[#f8f9fa] shadow-2xl shadow-black/20"
                   >
-                    <div aria-hidden="true" className="h-1 bg-[#f97316]" />
                     <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-black/10 bg-white">
                       <CdnImage
                         src={product.image}
@@ -493,10 +502,10 @@ export default async function DivisionDetailPage({
                   Cross-Division Cleanroom &amp; Process Control
                 </span>
                 <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                  Pharmaceutical &amp; biotech utilities
+                  Med/Pharma utilities &amp; workflows
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-white/70">
-                  Alongside ETO sterilization, pharmaceutical and biotech plants
+                <p className="mt-3 max-w-2xl text-base font-normal leading-relaxed text-white sm:text-lg">
+                  Alongside ETO sterilization and consumables, Med/Pharma facilities
                   deploy our SS 304 dehumidifiers for moisture-sensitive
                   powders, tablets, and capsules, and our chillers for process
                   water cooling.
@@ -517,11 +526,11 @@ export default async function DivisionDetailPage({
                       <h3 className="mt-2 text-xl font-black text-white transition-colors group-hover:text-[#f97316]">
                         {product.title}
                       </h3>
-                      <p className="mt-2 text-sm font-light leading-relaxed text-white/70">
+                      <p className="mt-2 text-sm font-normal leading-relaxed text-white">
                         {product.summary}
                       </p>
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/85 group-hover:text-[#f97316]">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white group-hover:text-[#f97316]">
                       View machine specs
                       <ArrowUpRight size={14} strokeWidth={2.2} />
                     </span>
@@ -529,7 +538,7 @@ export default async function DivisionDetailPage({
                 ))}
               </div>
 
-              {/* 3 Application Verticals */}
+              {/* Application Verticals */}
               <div className="mt-12 divide-y divide-white/10 border-t border-white/10">
                 {division.processes.map((app, i) => (
                   <div
@@ -542,7 +551,7 @@ export default async function DivisionDetailPage({
                       </span>
                       {app.name}
                     </h3>
-                    <p className="text-sm font-light leading-relaxed text-white/70 lg:col-span-5">
+                    <p className="text-xs font-normal leading-relaxed text-white md:text-sm lg:col-span-5">
                       {app.summary}
                     </p>
                     <div className="flex flex-wrap gap-2 lg:col-span-3 lg:justify-end">

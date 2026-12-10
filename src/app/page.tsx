@@ -6,6 +6,7 @@ import { Strengths } from "@/components/Strengths";
 import { Industries } from "@/components/Industries";
 import { CtaBand } from "@/components/CtaBand";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { productListSchema } from "@/lib/schema";
 import { getProducts } from "@/services/content";
@@ -43,6 +44,7 @@ export default async function Home() {
         <CtaBand />
       </main>
       <SiteFooter />
+      <FloatingWhatsAppButton />
     </div>
   );
 }

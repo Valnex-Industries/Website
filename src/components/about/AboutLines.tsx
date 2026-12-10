@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { divisionHref } from "@/lib/divisions";
-import { productHref, type Product } from "@/lib/products";
+import { belongsToDivision, productHref, type Product } from "@/lib/products";
 import { ABOUT_LINES_LEDE } from "@/lib/about";
+import { cn } from "@/utils/cn";
 
 /** The spec that sizes a machine for a buyer, in the order worth trying. */
 const SIZING_SPECS = [
@@ -28,10 +29,16 @@ function sizingFor(product: Product): string | undefined {
   return undefined;
 }
 
-function ProductLineCard({ product }: { product: Product }) {
+function ProductLineCard({
+  product,
+  className,
+}: {
+  product: Product;
+  className?: string;
+}) {
   const sizing = sizingFor(product);
   return (
-    <li className="bg-[color:var(--brand-ink)]">
+    <li className={cn("bg-[color:var(--brand-ink)]", className)}>
       <Link
         href={productHref(product.slug)}
         className="group flex h-full min-h-32 flex-col justify-between gap-5 p-4 transition-colors duration-300 hover:bg-[#071c52] sm:p-6 md:min-h-44 md:p-7"
@@ -52,7 +59,7 @@ function ProductLineCard({ product }: { product: Product }) {
             {product.title}
           </span>
           {sizing && (
-            <span className="mt-1 block text-sm font-light text-white/55">
+            <span className="mt-1 block text-sm font-light text-white/90">
               {sizing}
             </span>
           )}
@@ -64,16 +71,30 @@ function ProductLineCard({ product }: { product: Product }) {
 
 /**
  * Every line the plant builds, grouped cleanly into Plastic Division (8 lines)
- * and Pharmaceutical & Medical Division (2 ETO lines) so no grid leaves empty
- * orphan cells.
+ * and Med/Pharma Division (ETO units, utilities, and consumables).
  */
 export function AboutLines({ products }: { products: Product[] }) {
-  const plasticProducts = products.filter(
-    (p) => p.division !== "pharmaceutical",
+  const plasticProducts = products.filter((p) =>
+    belongsToDivision(p, "plastic"),
   );
-  const pharmaProducts = products.filter(
-    (p) => p.division === "pharmaceutical",
-  );
+  const pharmaOrder = [
+    "eto-sterilizer-vertical",
+    "eto-sterilizer-horizontal",
+    "chillers",
+    "dehumidifier",
+    "eto-cartridges",
+    "self-sealing-pouches",
+    "packing-rolls",
+  ];
+  const pharmaProducts = products
+    .filter((p) => belongsToDivision(p, "pharmaceutical"))
+    .sort((a, b) => {
+      const ia = pharmaOrder.indexOf(a.slug);
+      const ib = pharmaOrder.indexOf(b.slug);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  const pharmaEquipment = pharmaProducts.slice(0, 4);
+  const pharmaConsumables = pharmaProducts.slice(4);
 
   return (
     <section className="relative py-20 md:py-28">
@@ -82,7 +103,7 @@ export function AboutLines({ products }: { products: Product[] }) {
           <h2 className="max-w-3xl text-[clamp(1.9rem,4.2vw,3.25rem)] font-black leading-[1.02] tracking-tight text-white">
             {products.length} lines, one plant.
           </h2>
-          <p className="mt-6 max-w-[60ch] text-base font-light leading-relaxed text-white/70 md:text-lg">
+          <p className="mt-6 max-w-[60ch] text-base font-light leading-relaxed text-white md:text-lg">
             {ABOUT_LINES_LEDE}
           </p>
         </div>
@@ -95,7 +116,7 @@ export function AboutLines({ products }: { products: Product[] }) {
             </span>
             <Link
               href={divisionHref("plastic")}
-              className="group inline-flex items-center gap-1.5 text-xs font-bold text-white/70 transition-colors hover:text-[#f97316]"
+              className="group inline-flex items-center gap-1.5 text-xs font-bold text-white transition-colors hover:text-[#f97316]"
             >
               Explore Plastic Division
               <ArrowRight
@@ -112,18 +133,18 @@ export function AboutLines({ products }: { products: Product[] }) {
           </ul>
         </div>
 
-        {/* 02 · Pharmaceutical & Medical Division (2 ETO lines) */}
+        {/* 02 · Med/Pharma Division (Sterilizers, Utilities & Consumables) */}
         {pharmaProducts.length > 0 && (
           <div className="mt-10 md:mt-12">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
               <span className="font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-[#f97316]">
-                02 &middot; Pharmaceutical &amp; Medical Division
+                02 &middot; Med/Pharma Division
               </span>
               <Link
                 href={divisionHref("pharmaceutical")}
-                className="group inline-flex items-center gap-1.5 text-xs font-bold text-white/70 transition-colors hover:text-[#f97316]"
+                className="group inline-flex items-center gap-1.5 text-xs font-bold text-white transition-colors hover:text-[#f97316]"
               >
-                Explore Pharmaceutical Division
+                Explore Med/Pharma Division
                 <ArrowRight
                   size={13}
                   strokeWidth={2.2}
@@ -131,9 +152,25 @@ export function AboutLines({ products }: { products: Product[] }) {
                 />
               </Link>
             </div>
-            <ul className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
-              {pharmaProducts.map((product) => (
-                <ProductLineCard key={product.slug} product={product} />
+            <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-12">
+              {pharmaEquipment.map((product) => (
+                <ProductLineCard
+                  key={`mp-${product.slug}`}
+                  product={product}
+                  className="lg:col-span-3"
+                />
+              ))}
+              {pharmaConsumables.map((product, index) => (
+                <ProductLineCard
+                  key={`mp-${product.slug}`}
+                  product={product}
+                  className={
+                    index === pharmaConsumables.length - 1 &&
+                    pharmaConsumables.length % 2 === 1
+                      ? "col-span-2 lg:col-span-4"
+                      : "lg:col-span-4"
+                  }
+                />
               ))}
             </ul>
           </div>

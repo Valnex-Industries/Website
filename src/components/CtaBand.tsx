@@ -36,13 +36,13 @@ export function CtaBand() {
 
       <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-5 py-20 sm:px-6 md:py-28 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-32">
         <Reveal className="max-w-2xl">
-          <span className="eyebrow text-white/50">Inquiry</span>
+          <span className="eyebrow text-white/85">Inquiry</span>
           <h2 className="mt-4 text-[clamp(2rem,4.8vw,3.75rem)] font-black leading-[0.98] tracking-tight text-white">
             Bring us the part
             <br />
             that keeps failing.
           </h2>
-          <p className="mt-6 max-w-lg text-sm font-light leading-relaxed text-white/65 md:text-base">
+          <p className="mt-6 max-w-lg text-base font-normal leading-relaxed text-white md:text-xl">
             Send a drawing, a duty cycle, or just the problem. An engineer, not
             a form, reads every inquiry that arrives.
           </p>

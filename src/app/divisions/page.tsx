@@ -16,9 +16,9 @@ import { cn } from "@/utils/cn";
 export const revalidate = 300;
 
 const TITLE =
-  "Manufacturing Divisions: Plastic & Pharmaceutical | Valnex Industries Private Limited";
+  "Manufacturing Divisions: Plastic & Med/Pharma | Valnex Industries";
 const DESCRIPTION =
-  "Explore Valnex Industries' two core divisions: Plastic Processing & Auxiliary Systems (8 product lines) and Pharmaceutical & Medical ETO Sterilization (55–250 L).";
+  "Explore Valnex Industries' two core divisions: Plastic Division (8 auxiliary lines) and Med/Pharma Division (ETO sterilizers, chillers, dehumidifiers & sterilization consumables).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -76,14 +76,14 @@ export default async function DivisionsOverviewPage() {
                 Two industrial divisions. One engineering standard.
               </h1>
 
-              <p className="mt-5 max-w-[65ch] text-[15px] font-light leading-relaxed text-white/70 sm:text-base md:text-lg">
+              <p className="mt-5 max-w-[65ch] text-base font-normal leading-relaxed text-white sm:text-lg md:text-xl">
                 Designed and manufactured in-house at our Ahmedabad plant across{" "}
                 <strong className="font-semibold text-white">
-                  Plastic Processing &amp; Auxiliary Systems
+                  Plastic Division
                 </strong>{" "}
                 and{" "}
                 <strong className="font-semibold text-white">
-                  Pharmaceutical &amp; Medical ETO Sterilization
+                  Med/Pharma Division
                 </strong>
                 , supported in India and across the United Kingdom via{" "}
                 <Link
@@ -103,7 +103,7 @@ export default async function DivisionsOverviewPage() {
                   <Link
                     key={division.slug}
                     href={divisionHref(division.slug)}
-                    className="group inline-flex min-h-[44px] items-center justify-between border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-bold text-white transition-colors hover:border-[#f97316]/60 hover:text-[#f97316]"
+                    className="group inline-flex min-h-[44px] items-center justify-between border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-bold text-white transition-colors hover:border-[color:var(--brand-blue-bright)] hover:bg-[color:var(--brand-blue)]/20 hover:text-[#60a5fa]"
                   >
                     <span>
                       {division.index} &middot; {division.title}
@@ -131,7 +131,7 @@ export default async function DivisionsOverviewPage() {
             return (
               <article
                 key={division.slug}
-                className="border border-white/12 bg-white/[0.03]"
+                className="rounded-none border border-[color:var(--brand-blue)]/10 bg-[#f8f9fa] shadow-2xl shadow-black/10"
               >
                 <div className="grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-10">
                   <div
@@ -144,21 +144,21 @@ export default async function DivisionsOverviewPage() {
                       <span className="font-orbitron text-xs font-bold uppercase tracking-[0.2em] text-[#f97316]">
                         {division.eyebrow}
                       </span>
-                      <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl md:text-4xl">
+                      <h2 className="mt-3 text-2xl font-black tracking-tight text-[color:var(--brand-ink)] sm:text-3xl md:text-4xl">
                         {division.title}
                       </h2>
-                      <p className="mt-4 max-w-[62ch] text-sm font-light leading-relaxed text-white/75 sm:text-base">
+                      <p className="mt-4 max-w-[62ch] text-base font-normal leading-relaxed text-[color:var(--brand-ink)] sm:text-lg md:text-xl">
                         {division.summary}
                       </p>
                     </div>
 
-                    <dl className="grid grid-cols-1 gap-4 border-y border-white/10 py-5 sm:grid-cols-2">
+                    <dl className="grid grid-cols-1 gap-4 border-y border-[color:var(--brand-blue)]/10 py-5 sm:grid-cols-2">
                       {division.metrics.map((metric) => (
                         <div key={metric.label}>
-                          <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">
+                          <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--brand-ink)]/60">
                             {metric.label}
                           </dt>
-                          <dd className="mt-1 text-sm font-bold text-white">
+                          <dd className="mt-1 text-sm font-bold text-[color:var(--brand-blue)]">
                             {metric.value}
                           </dd>
                         </div>
@@ -166,7 +166,7 @@ export default async function DivisionsOverviewPage() {
                     </dl>
 
                     <div>
-                      <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">
+                      <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--brand-ink)]/60">
                         Categories &amp; systems
                       </span>
                       <ul className="mt-3 flex flex-wrap gap-2">
@@ -174,7 +174,7 @@ export default async function DivisionsOverviewPage() {
                           <li key={category.id}>
                             <Link
                               href={`${divisionHref(division.slug)}#${category.id}`}
-                              className="inline-flex min-h-[38px] items-center border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+                              className="inline-flex min-h-[38px] items-center border border-[color:var(--brand-blue)]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[color:var(--brand-ink)] transition-colors hover:border-[color:var(--brand-blue)] hover:bg-[color:var(--brand-blue)]/5 hover:text-[color:var(--brand-blue)]"
                             >
                               {category.name}
                             </Link>
@@ -186,7 +186,7 @@ export default async function DivisionsOverviewPage() {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <Link
                         href={divisionHref(division.slug)}
-                        className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#f97316] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+                        className="group inline-flex min-h-[44px] items-center gap-2 rounded-none bg-[#f97316] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[color:var(--brand-blue)] active:scale-[0.98]"
                       >
                         Explore {division.shortLabel}
                         <ArrowRight
@@ -195,10 +195,10 @@ export default async function DivisionsOverviewPage() {
                           className="transition-transform group-hover:translate-x-1"
                         />
                       </Link>
-                      {featuredProduct && (
+                      {featuredProduct && featuredProduct.image && (
                         <Link
                           href={productHref(featuredProduct.slug)}
-                          className="inline-flex min-h-[44px] items-center text-xs font-bold uppercase tracking-[0.14em] text-white/75 transition-colors hover:text-white"
+                          className="inline-flex min-h-[44px] items-center text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--brand-blue)] underline-offset-4 transition-colors hover:text-[color:var(--brand-blue-bright)] hover:underline"
                         >
                           View {featuredProduct.title}
                         </Link>
@@ -206,7 +206,7 @@ export default async function DivisionsOverviewPage() {
                     </div>
                   </div>
 
-                  {featuredProduct && (
+                  {featuredProduct && featuredProduct.image && (
                     <div
                       className={cn(
                         "lg:col-span-5",
@@ -215,7 +215,7 @@ export default async function DivisionsOverviewPage() {
                     >
                       <div
                         className={cn(
-                          "relative aspect-square w-full overflow-hidden border border-white/15",
+                          "relative aspect-square w-full overflow-hidden border border-[color:var(--brand-blue)]/12",
                           isPharma ? "bg-white p-6" : "bg-[#08131f]",
                         )}
                       >

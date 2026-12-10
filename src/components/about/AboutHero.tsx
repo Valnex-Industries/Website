@@ -192,7 +192,7 @@ export function AboutHero() {
           <br />
           <span className="text-[#f97316]">{lineTwo}</span>
         </h1>
-        <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-white/70 md:mt-6 md:text-lg">
+        <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-white md:mt-6 md:text-lg">
           {ABOUT_HERO.lede}
         </p>
       </div>
@@ -235,7 +235,7 @@ export function AboutHero() {
 
         <div className="about-shade invisible absolute inset-0 bg-linear-to-t from-[#02102e] via-transparent to-transparent opacity-0" />
 
-        <p className="about-caption invisible absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1280px] px-5 pb-8 text-sm font-light leading-relaxed text-white/90 opacity-0 sm:px-6 md:pb-12 md:text-lg lg:px-10">
+        <p className="about-caption invisible absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1280px] px-5 pb-8 text-sm font-light leading-relaxed text-white opacity-0 sm:px-6 md:pb-12 md:text-lg lg:px-10">
           <span className="block max-w-xl">{ABOUT_HERO.caption}</span>
         </p>
       </div>

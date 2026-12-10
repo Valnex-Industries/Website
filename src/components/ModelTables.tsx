@@ -28,9 +28,8 @@ export function ModelTables({ tables }: { tables: readonly ModelTable[] }) {
             </span>
           </figcaption>
 
-          {/* An inquiry-page sheet: square, opaque, an orange rule on top. */}
+          {/* An inquiry-page sheet: square, opaque. */}
           <div className="mt-4 border border-[color:var(--brand-blue)]/10 bg-white shadow-2xl shadow-black/10">
-            <div aria-hidden="true" className="h-1 bg-[#f97316]" />
             <div className="overflow-x-auto overscroll-x-contain">
               {/* No min-w-max: the nowrap figure cells already hold the table
                 open, and a long shared value (the hopper loader's options) is

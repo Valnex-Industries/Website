@@ -26,6 +26,9 @@ export const PRODUCT_SLUGS = [
   "hot-air-dryer",
   "eto-sterilizer-vertical",
   "eto-sterilizer-horizontal",
+  "eto-cartridges",
+  "self-sealing-pouches",
+  "packing-rolls",
   "hot-air-hopper-loader",
 ] as const;
 
@@ -398,6 +401,51 @@ export const PRODUCTS: Product[] = [
       "Pharmaceutical & biotech heat-sensitive components",
     ],
   },
+  {
+    slug: "eto-cartridges",
+    index: "11",
+    division: "pharmaceutical",
+    subDivisions: ["pharmaceutical"],
+    title: "ETO Cartridges",
+    summary:
+      "Single-use Ethylene Oxide gas sterilizer cartridges for medical and pharmaceutical sterilization cycles.",
+    description: "",
+    image: "",
+    gallery: [],
+    tags: ["Med/Pharma", "Consumables", "ETO Sterilization"],
+    specs: [],
+    applications: [],
+  },
+  {
+    slug: "self-sealing-pouches",
+    index: "12",
+    division: "pharmaceutical",
+    subDivisions: ["pharmaceutical"],
+    title: "Self-Sealing Pouches",
+    summary:
+      "Medical-grade self-sealing ETO sterilization pouches with chemical process indicators for sterile packaging.",
+    description: "",
+    image: "",
+    gallery: [],
+    tags: ["Med/Pharma", "Consumables", "Sterile Packaging"],
+    specs: [],
+    applications: [],
+  },
+  {
+    slug: "packing-rolls",
+    index: "13",
+    division: "pharmaceutical",
+    subDivisions: ["pharmaceutical"],
+    title: "Packing Rolls",
+    summary:
+      "Flat and gusseted ETO sterilization packing rolls in medical-grade paper and film for sterile instrument wrapping.",
+    description: "",
+    image: "",
+    gallery: [],
+    tags: ["Med/Pharma", "Consumables", "Sterile Packaging"],
+    specs: [],
+    applications: [],
+  },
 ];
 
 /**
@@ -414,56 +462,132 @@ export const PRODUCT_SEO: Partial<
   Record<ProductSlug, { title: string; description: string }>
 > = {
   chillers: {
-    title: "Industrial Chiller Manufacturer, Ahmedabad (2–65.5 TR) | Valnex Industries Private Limited",
+    title: "Industrial Chiller Manufacturer in Ahmedabad, Gujarat | Valnex",
     description:
-      "Air-cooled (2–59 TR) and water-cooled (2.7–65.5 TR) industrial chillers, 28 models, for moulding and extrusion. Made by Valnex Industries Private Limited, Ahmedabad.",
+      "Industrial chiller manufacturer in Ahmedabad, Gujarat, India. Air-cooled (2-59 TR) & water-cooled (2.7-65.5 TR) process chillers, 28 models by Valnex.",
   },
   "mould-temp": {
-    title: "Mould Temperature Controller, Oil & Water | Valnex Industries Private Limited",
+    title: "Mould Temperature Controller Manufacturer, Gujarat | Valnex",
     description:
-      "Oil (to 180 °C) and water (to 95 °C) mould temperature controllers, 3–18 kW heating, 9 models. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
+      "Oil (to 180 °C) and water (to 95 °C) mould temperature controllers, 3-18 kW heating, 9 models. Manufactured by Valnex Industries in Ahmedabad, Gujarat, India.",
   },
   "hot-air-dryer": {
-    title: "Hot Air Hopper Dryer for Plastics, 60–800 L | Valnex Industries Private Limited",
+    title: "Hot Air Hopper Dryer Manufacturer, Ahmedabad | Valnex",
     description:
-      "Hopper hot air dryers from 60 to 800 litres, 2.7–18 kW heaters, 8 models, for pre-drying resin before moulding or extrusion. Valnex Industries Private Limited, Ahmedabad.",
+      "Hopper hot air dryers from 60 to 800 L, 2.7-18 kW heaters, 8 models for plastic resin pre-drying. Built by Valnex Industries in Ahmedabad, Gujarat, India.",
   },
   "flake-cutter": {
-    title: "Flake Cutter & Granulator, 100–1000 kg/h | Valnex Industries Private Limited",
+    title: "Flake Cutter & Granulator Manufacturer, Gujarat | Valnex",
     description:
-      "Flake cutter granulators for beside-the-press regrind and central granulation: 100–1000 kg/h, 4–57 kW, 10 models. Made by Valnex Industries Private Limited, Ahmedabad.",
+      "Industrial flake cutter granulators (100-1000 kg/h, 4-57 kW, 10 models) for moulding and recycling. Built in Ahmedabad, Gujarat, India by Valnex Industries.",
   },
   "laser-marking": {
-    title: "Fibre Laser Marking Machine, 30 W & 50 W | Valnex Industries Private Limited",
+    title: "Fibre Laser Marking Machine Manufacturer, Gujarat | Valnex",
     description:
-      "30 W and 50 W pulsed fibre laser marking machines with on-the-fly marking for batch and traceability codes. Made by Valnex Industries Private Limited, Ahmedabad.",
+      "30 W and 50 W pulsed fibre laser marking machines for pipe extrusion and packaging traceability. Built in Ahmedabad, Gujarat, India by Valnex Industries.",
   },
   "hopper-loader": {
-    title: "Vacuum Hopper Loader, 30–1200 kg/h | Valnex Industries Private Limited",
+    title: "Vacuum Hopper Loader Manufacturer, Ahmedabad | Valnex",
     description:
-      "Vacuum hopper loaders from 30 to 1200 kg/h, 6–85 L receivers, single and three phase, 6 models. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
+      "Vacuum hopper loaders (30-1200 kg/h, 6-85 L receivers, 6 models) for resin conveying. Manufactured in Ahmedabad, Gujarat, India by Valnex Industries.",
   },
   "volumetric-feeder": {
-    title: "Volumetric Masterbatch Feeder, 0.004–73 kg/h | Valnex Industries Private Limited",
+    title: "Volumetric Feeder Manufacturer in Ahmedabad, India | Valnex",
     description:
-      "Volumetric masterbatch dosing feeders in five screw sizes, 0.004 to 73 kg/h, with a 20 L hopper. Made by Valnex Industries Private Limited in Ahmedabad, Gujarat.",
+      "Volumetric masterbatch dosing feeders (0.004-73 kg/h, 20 L hopper) for moulding and extrusion. Built in Ahmedabad, Gujarat, India by Valnex Industries.",
   },
   dehumidifier: {
-    title: "Industrial Dehumidifier, 200–500 L/day | Valnex Industries Private Limited",
+    title: "Industrial Dehumidifier Manufacturer, Ahmedabad | Valnex",
     description:
-      "SS 304 industrial dehumidifiers extracting 200–500 litres a day at 30 °C and 80 % RH, covering up to 3000 sq ft. Made by Valnex Industries Private Limited, Ahmedabad.",
+      "SS 304 industrial dehumidifiers extracting 200-500 L/day at 30 °C / 80 % RH. Built for pharma & cleanrooms in Ahmedabad, Gujarat, India by Valnex.",
   },
   "eto-sterilizer-vertical": {
-    title: "Vertical ETO Sterilizer, 55–250 L | Valnex Industries Private Limited",
+    title: "Vertical ETO Sterilizer Manufacturer in India | Valnex",
     description:
-      "Floor-standing Ethylene Oxide gas sterilizers from 55 to 250 L (VAL-ETO-EDGE & VAL-ETO-PRO) with 6-stage Warm/Cold cycles, USB & thermal printer. Valnex Industries, Ahmedabad.",
+      "Vertical Ethylene Oxide (ETO) gas sterilizers (55-250 L, 6-stage Warm/Cold cycles) for pharma & hospitals. Built in Ahmedabad, Gujarat, India by Valnex.",
   },
   "eto-sterilizer-horizontal": {
-    title: "Horizontal ETO Sterilizer, 55–125 L | Valnex Industries Private Limited",
+    title: "Horizontal ETO Sterilizer Manufacturer in India | Valnex",
     description:
-      "Compact horizontal Ethylene Oxide gas sterilizers (VAL-ETO-EDGE 55L, 85L, 125L) for hospitals, CSSDs, labs, and pharmaceutical plants. Made by Valnex Industries, Ahmedabad.",
+      "Horizontal Ethylene Oxide (ETO) gas sterilizers (55-125 L) for hospitals, CSSDs, and medical devices. Built in Ahmedabad, Gujarat, India by Valnex.",
+  },
+  "eto-cartridges": {
+    title: "ETO Cartridges | Med/Pharma Division | Valnex Industries",
+    description:
+      "Ethylene Oxide (ETO) sterilizer cartridges for medical and pharmaceutical sterilization cycles from Valnex Med/Pharma Division, Ahmedabad, Gujarat, India.",
+  },
+  "self-sealing-pouches": {
+    title: "Self-Sealing ETO Pouches | Med/Pharma Division | Valnex",
+    description:
+      "Medical-grade self-sealing sterilization pouches for ETO sterilization cycles from Valnex Med/Pharma Division in Ahmedabad, Gujarat, India.",
+  },
+  "packing-rolls": {
+    title: "ETO Sterilization Packing Rolls | Med/Pharma Division | Valnex",
+    description:
+      "Medical-grade ETO sterilization packing rolls from Valnex Med/Pharma Division in Ahmedabad, Gujarat, India.",
   },
 };
+
+export const PRODUCT_KEYWORDS: Partial<
+  Record<ProductSlug, readonly string[]>
+> = {
+  chillers: [
+    "industrial chiller manufacturer in India",
+    "industrial chiller manufacturer in Ahmedabad",
+    "industrial chiller manufacturer in Gujarat",
+    "air cooled chiller manufacturer Ahmedabad",
+    "water cooled chiller manufacturer Gujarat",
+    "process chiller manufacturer India",
+    "plastic chiller manufacturer Gujarat",
+    "water chiller machine Ahmedabad",
+    "industrial chiller Vapi Daman Silvassa",
+    "industrial chiller Ankleshwar Bharuch Surat Vadodara",
+    "industrial chiller Himmatnagar Idar Patan Sidhpur",
+    "industrial chiller Saurashtra Rajkot",
+  ],
+  "mould-temp": [
+    "mould temperature controller manufacturer India",
+    "oil mould temperature controller Ahmedabad",
+    "water mould temperature controller Gujarat",
+  ],
+  "flake-cutter": [
+    "flake cutter manufacturer Ahmedabad",
+    "plastic granulator manufacturer Gujarat India",
+    "plastic scrap grinder Ahmedabad",
+  ],
+  "eto-sterilizer-vertical": [
+    "ETO sterilizer manufacturer India",
+    "vertical ethylene oxide sterilizer Ahmedabad",
+    "pharmaceutical ETO sterilizer Gujarat",
+  ],
+  "eto-sterilizer-horizontal": [
+    "horizontal ETO sterilizer manufacturer India",
+    "hospital CSSD ETO gas sterilizer Ahmedabad",
+  ],
+  "eto-cartridges": [
+    "ETO gas cartridges India",
+    "ethylene oxide cartridge Ahmedabad Gujarat",
+    "Med/Pharma sterilization consumables",
+  ],
+  "self-sealing-pouches": [
+    "self-sealing ETO sterilization pouches India",
+    "medical sterilization pouch Ahmedabad Gujarat",
+  ],
+  "packing-rolls": [
+    "ETO sterilization packing rolls India",
+    "medical sterilization reel roll Ahmedabad Gujarat",
+  ],
+};
+
+/** Returns true when a product belongs to a division primarily or as a shared cross-division line. */
+export function belongsToDivision(
+  product: Pick<Product, "division" | "subDivisions">,
+  divisionSlug: DivisionSlug,
+): boolean {
+  if (product.subDivisions?.includes(divisionSlug)) return true;
+  if (product.division === divisionSlug) return true;
+  return !product.division && divisionSlug === "plastic";
+}
 
 export function productHref(slug: ProductSlug): string {
   return `/products/${slug}`;
