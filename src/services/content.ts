@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   canonicalProductSlug,
+  HIDDEN_PRODUCT_SLUGS,
   PRODUCTS,
   type Product,
   type ProductSlug,
@@ -110,7 +111,9 @@ export async function getProducts(): Promise<Product[]> {
      install looking like the site it is replacing. */
   if (!rows || rows.length === 0) return PRODUCTS;
 
-  const mapped = rows.map(toProduct);
+  const mapped = rows
+    .map(toProduct)
+    .filter((product) => !HIDDEN_PRODUCT_SLUGS.has(product.slug));
   const existingSlugs = new Set(mapped.map((p) => p.slug));
   const missingCatalogue = PRODUCTS.filter((p) => !existingSlugs.has(p.slug));
   if (missingCatalogue.length === 0) return mapped;

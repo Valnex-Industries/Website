@@ -49,7 +49,7 @@ const DIVISION_PREVIEWS = [
     href: "/divisions/pharmaceutical",
     eyebrow: "02 · Med/Pharma",
     title: "Med/Pharma Division",
-    tagline: "ETO sterilizers, utilities & consumables.",
+    tagline: "ETO sterilizers & process utilities.",
     surface: "light" as const,
     images: [
       { src: "/assets/eto/eto-vertical.webp", alt: "Vertical ETO Sterilizer" },

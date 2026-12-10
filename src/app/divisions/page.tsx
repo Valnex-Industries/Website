@@ -18,7 +18,7 @@ export const revalidate = 300;
 const TITLE =
   "Manufacturing Divisions: Plastic & Med/Pharma | Valnex Industries";
 const DESCRIPTION =
-  "Explore Valnex Industries' two core divisions: Plastic Division (8 auxiliary lines) and Med/Pharma Division (ETO sterilizers, chillers, dehumidifiers & sterilization consumables).";
+  "Explore Valnex Industries' two core divisions: Plastic Division (8 auxiliary lines) and Med/Pharma Division (ETO sterilizers, chillers & dehumidifiers).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

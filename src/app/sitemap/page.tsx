@@ -53,7 +53,7 @@ const CORE_PAGES = [
   {
     label: "Med/Pharma Division",
     href: "/divisions/pharmaceutical",
-    note: "Vertical & Horizontal ETO gas sterilizers (55–250 L), process chillers, dehumidifiers, ETO cartridges, self-sealing pouches, and packing rolls.",
+    note: "Vertical & Horizontal ETO gas sterilizers (55–250 L), process chillers, and SS 304 dehumidifiers.",
   },
   {
     label: "Valnex UK Group · VALNEX LTD",

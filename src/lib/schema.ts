@@ -259,7 +259,7 @@ export function divisionsOverviewSchema(divisions: readonly Division[]) {
     url: pageUrl,
     name: `Manufacturing Divisions | ${SITE_NAME}`,
     description:
-      "Plastic Division auxiliary machinery and Med/Pharma Division ETO sterilization systems, utilities, and consumables manufactured by Valnex Industries Private Limited.",
+      "Plastic Division auxiliary machinery and Med/Pharma Division ETO sterilization systems and process utilities manufactured by Valnex Industries Private Limited.",
     isPartOf: { "@id": siteUrl("/#website") },
     mainEntity: {
       "@type": "ItemList",

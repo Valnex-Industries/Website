@@ -34,6 +34,13 @@ export const PRODUCT_SLUGS = [
 
 export type ProductSlug = (typeof PRODUCT_SLUGS)[number];
 
+/** Product slugs kept hidden until final details and assets are ready. */
+export const HIDDEN_PRODUCT_SLUGS: ReadonlySet<ProductSlug> = new Set<ProductSlug>([
+  "eto-cartridges",
+  "self-sealing-pouches",
+  "packing-rolls",
+]);
+
 export interface ProductImage {
   file_path: string;
   alt: string;
@@ -114,7 +121,7 @@ export interface Product {
  * product page. Every seeded image is square, so each surface can preserve the
  * complete frame without maintaining a second crop or gallery.
  */
-export const PRODUCTS: Product[] = [
+const ALL_PRODUCTS: Product[] = [
   {
     slug: "chillers",
     index: "01",
@@ -447,6 +454,10 @@ export const PRODUCTS: Product[] = [
     applications: [],
   },
 ];
+
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter(
+  (product) => !HIDDEN_PRODUCT_SLUGS.has(product.slug),
+);
 
 /**
  * Search-result text for each product page: the `<title>` and meta

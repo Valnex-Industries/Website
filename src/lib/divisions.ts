@@ -270,18 +270,18 @@ export const DIVISIONS: readonly Division[] = [
     title: "Med/Pharma Division",
     shortLabel: "Med/Pharma Division",
     eyebrow: "02 · Med/Pharma Division",
-    headline: "Low-temperature ETO sterilization, process utilities and consumables.",
+    headline: "Low-temperature ETO sterilization and process utilities.",
     summary:
-      "Vertical (55-250 L) and horizontal (55-125 L) Ethylene Oxide (ETO) gas sterilizers engineered for medical devices, hospital CSSDs, and pharmaceutical manufacturing, categorized alongside process chillers, SS 304 dehumidifiers, ETO cartridges, self-sealing pouches, and packing rolls.",
+      "Vertical (55-250 L) and horizontal (55-125 L) Ethylene Oxide (ETO) gas sterilizers engineered for medical devices, hospital CSSDs, and pharmaceutical manufacturing, categorized alongside process chillers and SS 304 dehumidifiers.",
     seoTitle:
-      "Med/Pharma Division: ETO Sterilizers, Chillers & Consumables | Valnex",
+      "Med/Pharma Division: ETO Sterilizers, Chillers & Dehumidifiers | Valnex",
     seoDescription:
-      "Vertical & horizontal ETO gas sterilizers (55-250 L), process chillers, SS 304 dehumidifiers, ETO cartridges, self-sealing pouches & packing rolls built by Valnex, Ahmedabad.",
+      "Vertical & horizontal ETO gas sterilizers (55-250 L), process chillers & SS 304 dehumidifiers built by Valnex, Ahmedabad.",
     metrics: [
       { label: "ETO model ranges", value: "VAL-ETO-EDGE & VAL-ETO-PRO (10 models)" },
       { label: "Chamber volumes", value: "55 – 250 L (2.0 – 9.0 FT)" },
       { label: "Process utilities", value: "Air/Water Chillers & SS 304 Dehumidifiers" },
-      { label: "Consumables", value: "ETO Cartridges · Self-Sealing Pouches · Packing Rolls" },
+      { label: "Sterilization cycles", value: "Warm 55 °C / Cold 38 °C (6 stages)" },
     ],
     categories: [
       {
@@ -299,13 +299,6 @@ export const DIVISIONS: readonly Division[] = [
         productSlugs: ["chillers", "dehumidifier"],
         note: "Categorized for Med/Pharma utilities and shared with Plastic Division.",
       },
-      {
-        id: "sterilization-consumables",
-        name: "Cartridges, Pouches & Packing Rolls",
-        summary:
-          "Sterilization consumables categorized under Med/Pharma Division: ETO cartridges, self-sealing pouches, and sterilization packing rolls.",
-        productSlugs: ["eto-cartridges", "self-sealing-pouches", "packing-rolls"],
-      },
     ],
     processes: [
       {
@@ -316,23 +309,18 @@ export const DIVISIONS: readonly Division[] = [
         productSlugs: [
           "eto-sterilizer-vertical",
           "eto-sterilizer-horizontal",
-          "eto-cartridges",
-          "self-sealing-pouches",
-          "packing-rolls",
         ],
       },
       {
         id: "pharma-biotech",
         name: "Pharmaceutical & Biotech Manufacturing",
         summary:
-          "Low-temperature EO sterilization of packaging and components paired with SS 304 humidity control, process water cooling, and sterile packaging rolls.",
+          "Low-temperature EO sterilization of packaging and components paired with SS 304 humidity control and process water cooling.",
         productSlugs: [
           "eto-sterilizer-vertical",
           "eto-sterilizer-horizontal",
           "dehumidifier",
           "chillers",
-          "self-sealing-pouches",
-          "packing-rolls",
         ],
       },
       {
@@ -344,16 +332,12 @@ export const DIVISIONS: readonly Division[] = [
           "eto-sterilizer-horizontal",
           "eto-sterilizer-vertical",
           "dehumidifier",
-          "eto-cartridges",
         ],
       },
     ],
     primaryProductSlugs: [
       "eto-sterilizer-vertical",
       "eto-sterilizer-horizontal",
-      "eto-cartridges",
-      "self-sealing-pouches",
-      "packing-rolls",
     ],
     crossDivisionProductSlugs: ["chillers", "dehumidifier"],
   },

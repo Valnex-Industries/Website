@@ -71,7 +71,7 @@ function ProductLineCard({
 
 /**
  * Every line the plant builds, grouped cleanly into Plastic Division (8 lines)
- * and Med/Pharma Division (ETO units, utilities, and consumables).
+ * and Med/Pharma Division (ETO units and process utilities).
  */
 export function AboutLines({ products }: { products: Product[] }) {
   const plasticProducts = products.filter((p) =>
@@ -133,7 +133,7 @@ export function AboutLines({ products }: { products: Product[] }) {
           </ul>
         </div>
 
-        {/* 02 · Med/Pharma Division (Sterilizers, Utilities & Consumables) */}
+        {/* 02 · Med/Pharma Division (Sterilizers & Process Utilities) */}
         {pharmaProducts.length > 0 && (
           <div className="mt-10 md:mt-12">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">

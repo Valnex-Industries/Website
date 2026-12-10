@@ -323,7 +323,7 @@ export default async function DivisionDetailPage({
           </>
         ) : (
           <>
-            {/* Med/Pharma Division: Categorized Equipment, Utilities & Consumables */}
+            {/* Med/Pharma Division: Categorized Equipment & Utilities */}
             <section className="relative mx-auto w-full max-w-[1280px] border-t border-white/10 px-5 pt-14 pb-20 sm:px-6 md:pt-20 md:pb-24 lg:px-10">
               <DivisionCatalogGrid
                 categories={division.categories}
@@ -505,10 +505,9 @@ export default async function DivisionDetailPage({
                   Med/Pharma utilities &amp; workflows
                 </h2>
                 <p className="mt-3 max-w-2xl text-base font-normal leading-relaxed text-white sm:text-lg">
-                  Alongside ETO sterilization and consumables, Med/Pharma facilities
-                  deploy our SS 304 dehumidifiers for moisture-sensitive
-                  powders, tablets, and capsules, and our chillers for process
-                  water cooling.
+                  Alongside ETO sterilization, Med/Pharma facilities deploy our
+                  SS 304 dehumidifiers for moisture-sensitive powders, tablets,
+                  and capsules, and our chillers for process water cooling.
                 </p>
               </div>
 
