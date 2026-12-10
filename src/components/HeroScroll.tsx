@@ -19,15 +19,14 @@ const MARQUEE_TEXT = "Quality . Excellence . Commitment .";
 /** Seconds for one full copy of the marquee to pass. */
 const MARQUEE_CYCLE_MS = 22000;
 
-/* The poster is the page's LCP element; the video is decoration over it.
-   The poster is the video's own first frame, so there is no jump when
-   playback starts. The footage is a 720p/30fps re-encode (2.3 MB, was a
-   6.2 MB 1080p60 master). Regenerate both from a new master with:
+/* The poster is the page's LCP element; the video is decoration over it,
+   loaded from ImageKit after the window's load event so it does not compete
+   with first paint. Regenerate a faststart local poster/encode if needed with:
      ffmpeg -i master.mp4 -an -vf "scale=1280:-2,fps=30" -c:v libx264 \
        -preset veryslow -crf 30 -pix_fmt yuv420p -movflags +faststart movie.mp4
-     ffmpeg -i movie.mp4 -frames:v 1 -c:v libwebp -quality 72 hero-poster.webp */
+     ffmpeg -ss 1.5 -i movie.mp4 -frames:v 1 -c:v libwebp -quality 75 hero-poster.webp */
 const HERO_POSTER = "/assets/hero-poster.webp";
-const HERO_VIDEO = "/videos/movie.mp4";
+const HERO_VIDEO = "https://ik.imagekit.io/pdey4wsq5/Video/Website-Hero-Video";
 
 /** Scroll choreography: every value below is a fraction of hero progress.
  *  The video only ever grows: it opens from the centre card to full bleed by
